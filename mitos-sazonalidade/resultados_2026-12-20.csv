@@ -1,0 +1,49 @@
+estrategia,cagr_pct,cagr_sem2020_pct,sharpe,drawdown_pct,observacao
+menor_ev_ebit_por_setor,15.9,2.8,,,dilui sinal; abaixo do BOVA11 16.9
+10_menores_ev_ebit_geral,21.2,8.3,,,earnings yield puro
+premio_anuncio_dfp_vaga10,10.7,,0.11,-31.2,exposicao 7%
+premio_anuncio_itr_dfp_vaga10,18.8,,0.54,-31.6,exposicao 36%
+premio_anuncio_itr_dfp_vaga20,19.6,,0.52,-32.8,exposicao 38%
+premio_anuncio_gb_vaga10_data_real,20.9,,1.06,-6.9,exposicao 14%; lookahead de data
+premio_anuncio_gb_vaga20_data_real,27.5,,1.22,-8.9,exposicao 19%; lookahead de data
+premio_anuncio_gb_vaga10_data_assumida,16.9,,0.63,-7.8,ITR assumido em 43 dias
+premio_anuncio_gb_vaga20_data_assumida,22.7,,0.89,-12.1,ITR assumido em 43 dias
+gb_logistica_base,27.0,17.0,,,rerun 2026-12-20
+gb_logistica_inclinacao_5d,27.4,16.7,,,ganho so com 2020
+gb_logistica_inclinacao_longa_volume,27.6,16.3,,,piora sem 2020; nao adotada
+2_menores_ev_ebit_por_setor,14.9,3.9,,,variante setorial
+menor_ev_ebit_por_setor_roe_positivo,13.5,2.9,,,variante setorial
+evento_dividendo_ex_menos5_a_menos1,,,,,"excesso medio +0.96% vs BOVA11; dia ex -2.06%; 829 eventos; dividend capture classico"
+evento_anuncio_dfp_menos5_a_mais5,,,,,"excesso medio +2.30% vs BOVA11; 58% positivos; 303 anuncios DFP"
+premio_anuncio_dfp_vaga20,11.2,,0.15,-39.1,exposicao 9%
+premio_anuncio_dfp_vaga50,12.5,,0.21,-42.3,exposicao 11%
+premio_anuncio_itr_dfp_vaga50,6.8,,0.02,-50.5,exposicao 44%; dependencia de caminho
+premio_anuncio_gb_vaga50_data_real,33.5,,1.09,-13.0,exposicao 23%; lookahead de data e dependencia de caminho
+premio_anuncio_gb_vaga50_data_assumida,33.8,,1.17,-13.7,ITR assumido em 43 dias; dependencia de caminho
+gb_puro_top5_equiponderado_anual,30.4,10.7,,,"anos +196/-5/-24/+49/+6/+46; sem filtro tecnico; base da VLPA ADVFN"
+gb_puro_top6_equiponderado_anual,24.1,6.5,,,"anos +167/-3/-26/+40/-1/+37; pior dos tamanhos testados"
+gb_puro_top10_equiponderado_anual,29.4,9.2,,,"anos +201/0/-11/+41/-4/+29"
+gb_puro_top20_equiponderado_anual,21.9,7.9,,,"anos +124/+1/-12/+24/-3/+36; diferente do drift top20 31.4 sem rebalancear"
+bova11_recorte_2020_2026,16.9,10.8,,,"benchmark da comparacao top5/6/10/20"
+varejo_festivo_so_maio,12.0,,0.22,-17.0,"cesta varejo 8 papeis jan/2015-abr/2026; caixa 10%/ano fora; excesso maio +3.78%/mes vs BOVA11; sem custos"
+varejo_festivo_nov_dez,12.0,,0.19,-47.5,"mesma cesta/recorte; excesso nov-dez +0.16%/mes; Natal precificado"
+varejo_festivo_so_dezembro,12.1,,0.23,-21.8,"mesma cesta/recorte; excesso dezembro +1.40%/mes"
+varejo_festivo_maio_dezembro,14.2,,0.32,-25.7,"mesma cesta/recorte; BOVA11 ano todo 13.4% no recorte"
+sazonal_sell_in_may_bova11,10.6,,0.12,-46.9,"BOVA11 2009-abr/2026; dentro nov-abr; exposicao 49%; caixa 10%/ano fora; buy and hold 9.7%"
+sazonal_efeito_janeiro_bova11,10.4,,0.09,-13.5,"BOVA11 2009-abr/2026; exposicao 9%"
+sazonal_santa_rally_bova11,10.1,,0.04,-14.2,"BOVA11 2009-abr/2026; so dezembro; exposicao 8%"
+sazonal_turn_of_month_bova11,14.8,,0.44,-14.9,"BOVA11 2009-abr/2026; dias corridos 28-31 e 1-3; exposicao 21%; sem custos de giro mensal"
+sazonal_fora_segundas_bova11,12.2,,0.20,-31.3,"BOVA11 2009-abr/2026; exposicao 80%"
+sazonal_so_segundas_bova11,7.5,,-0.13,-29.4,"BOVA11 2009-abr/2026; exposicao 20%"
+sazonal_fora_outubro_bova11,8.3,,0.05,-54.6,"BOVA11 2009-abr/2026; outubro e bom no Brasil +2.01%/mes medio"
+vmcm_termometro_bova11_binaria,18.8,,0.61,-12.2,exposicao 63%; z expansivo da razao mediana VM/PSBe; 97 meses; BOVA11 sempre 10.5
+vmcm_termometro_bova11_linear,17.9,,0.59,-11.7,exposicao 61%; idem
+vm_pl_mediano_bova11_linear,20.6,,0.93,-9.6,termometro generico P/VP mediano supera o PSBe na mesma regra
+gb_logistica_filtro_tendencia_freio_005atr,12.6,10.0,,,exposicao media ~14%; piora excesso
+gb_logistica_filtro_tendencia_freio_010atr,13.0,11.4,,,sensibilidade; exposicao ~8%
+insider_cluster_2mais_cargos_63pregoes,,,,excesso medio +1.17% mediana +0.75% n=455 data publica assumida dia 10 mes seguinte
+insider_compra_isolada_63pregoes,,,,excesso medio -0.48% n=1420
+ranking_cadu4_top20,20.8,10.4,,-11.8,Greenblatt adaptado PenseRico P/L+P/VP+ROE+DY soma de posicoes; excesso +3.9pp vs BOVA11; sem financeiras
+ranking_cadu4_top10,17.2,3.2,,-18.8,idem top10
+ranking_cadu3_sem_dy_top20,19.6,7.9,,-16.6,P/L+ROE+P/VP
+dy_isolado_top10,22.4,9.0,,-13.4,maior DY trailing top10 supera o ranking composto
