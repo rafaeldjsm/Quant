@@ -7,8 +7,7 @@ Material preparado em 20/12/2026 a partir dos testes feitos nos scripts  (`varej
 
 Todo mundo já ouviu: "compra varejo antes do Natal", "sell in May
 and go away", "efeito janeiro". Testei cada mito com a mesma régua
-e as ressalvas na mesa. Um deles sobrevive melhor que os outros —
-e não é o do Natal.
+e as ressalvas na mesa. Um deles sobrevive melhor que os outros, e não é o do Natal.
 
 ## Método
 
