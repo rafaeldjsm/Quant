@@ -19,13 +19,25 @@ e as ressalvas na mesa. Um deles sobrevive melhor que os outros, e não é o do 
 
 ## Resultados
 
-Varejo festivo — excesso mensal contra o BOVA11: nov–dez +0,16%,
-dezembro +1,40%, maio +3,78%, junho −0,57%. Como estratégia
-(cesta só no mês, caixa no resto): maio 12,0% de CAGR, nov–dez
-12,0% com drawdown de −47,5%, maio+dezembro 14,2%, contra 13,4%
-do BOVA11 o ano todo no recorte. Lição: o "maio mágico" é em boa
-parte o índice indo mal em maio — excesso relativo não é retorno
-absoluto.
+Varejo festivo. Cesta equiponderada de oito varejistas, retorno
+mensal geométrico médio de 2015 a 2026:
+
+| Data festiva | Intervalo | Cesta | BOVA11 no intervalo | Excesso |
+|---|---|---:|---:|---:|
+| Natal | novembro–dezembro | +1,67%/mês | +1,58%/mês | +0,09%/mês |
+| Natal | só dezembro | +2,70%/mês | +1,39%/mês | +1,29%/mês |
+| Dia das Mães | maio | +2,70%/mês | −1,00%/mês | +3,74%/mês |
+| Dia dos Namorados | junho | +0,66%/mês | +1,24%/mês | −0,57%/mês |
+
+A tabela mostra o truque do "maio mágico": a cesta rende em maio
+o mesmo que em dezembro, +2,70% no mês. O excesso de maio é
+grande porque o BOVA11 cai −1,00% em maio, não porque o varejo
+suba mais. Excesso relativo não é retorno absoluto. Como
+estratégia, cesta só nos meses festivos e caixa no resto do ano,
+maio sozinho rendeu 12,1% de CAGR e novembro–dezembro 12,0% com
+drawdown de −47,5%, contra 13,4% do BOVA11 o ano todo no
+recorte. Só maio mais dezembro, 14,2%, passou o índice, e é
+justamente a combinação escolhida depois de ver os dados.
 
 Sazonalidades no BOVA11 (buy & hold 9,7% de CAGR): sell in May
 10,6% ficando metade do tempo fora; efeito janeiro 10,4% e Santa
