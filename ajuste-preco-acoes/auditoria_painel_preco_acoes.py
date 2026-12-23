@@ -1,6 +1,6 @@
 """Auditoria preço x ações de todo o painel de treino (21/12/2026).
 
-Decisão de Rafael: auditar preço vezes ações de todo o painel e
+Decisão registrada: auditar preço vezes ações de todo o painel e
 reexecutar a cadeia, em vez de só registrar ressalva sobre UGPA3.
 
 Diagnóstico (verificado nos arquivos):

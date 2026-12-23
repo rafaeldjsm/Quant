@@ -1,6 +1,6 @@
 # Auditoria de saltos extremos no yfinance — 21/12/2026
 
-Pedido: Rafael, 21/12/2026, a partir do erro de ajuste de splits em outra
+Pedido registrado em 21/12/2026, a partir do erro de ajuste de splits em outra
 base (FMP/Ceta): auditar saltos extremos na base do laboratório antes de
 confiar nela. Script: `auditoria_saltos_yfinance.py`; eventos em
 `auditoria_saltos_yfinance_resultado.csv`; cobertura em
@@ -67,7 +67,7 @@ evento. O risco real é outro e mais traiçoeiro: **emendas de série**
 raras (4 casos claros em 71 séries × 12 anos), mas uma delas está
 dentro do top 10 do paper que estreou hoje.
 
-## Decisão pendente de Rafael
+## Decisão pendente
 
 O que fazer com o sinal da RAIZ55 no paper, cuja feature está
 contaminada pelos saltos artificiais de novembro/2026:

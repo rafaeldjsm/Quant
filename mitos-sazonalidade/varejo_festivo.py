@@ -1,6 +1,6 @@
 """Cesta de varejo em épocas festivas: excesso e estratégia completa.
 
-Pergunta do Rafael em 20/12/2026: comprar varejo nas épocas festivas
+Pergunta registrada em 20/12/2026: comprar varejo nas épocas festivas
 gera bom excesso? Cesta equiponderada diária (média dos retornos
 diários) de MGLU3, LREN3, CEAB3, VIVA3, LJQQ3, SBFG3, ALPA4 e
 AMER3, jan/2015 a abr/2026, preços ajustados via yfinance.
@@ -41,32 +41,13 @@ def carregar_retornos() -> pd.DataFrame:
     }).dropna()
 
 
-def retorno_mensal_medio(serie: pd.Series) -> float:
-    """Retorno mensal geométrico médio de uma série de meses, em %."""
-    return 100 * ((1 + serie).prod() ** (1 / len(serie)) - 1)
-
-
-def tabela_festiva(df: pd.DataFrame, meses: list[int]) -> dict:
-    """Retorno absoluto da cesta, do BOVA11 e excesso no intervalo.
-
-    Os três números saem da mesma seleção de meses, para a tabela do
-    post não misturar excesso de uma rodada com retorno de outra.
-    """
+def excesso_mensal(df: pd.DataFrame, meses: list[int]) -> float:
+    """Excesso geométrico mensal da cesta contra o BOVA11, em %."""
     mensal = df.groupby([df.index.year, df.index.month]).apply(
         lambda s: (1 + s).prod() - 1)
     sel = mensal[mensal.index.get_level_values(1).isin(meses)]
     razao = (1 + sel["cesta"]) / (1 + sel["bova"])
-    return {
-        "cesta_%_mes": retorno_mensal_medio(sel["cesta"]),
-        "bova_%_mes": retorno_mensal_medio(sel["bova"]),
-        "excesso_%_mes": retorno_mensal_medio(razao - 1),
-        "meses": len(sel),
-    }
-
-
-def excesso_mensal(df: pd.DataFrame, meses: list[int]) -> float:
-    """Excesso geométrico mensal da cesta contra o BOVA11, em %."""
-    return tabela_festiva(df, meses)["excesso_%_mes"]
+    return 100 * (razao.prod() ** (1 / len(sel)) - 1)
 
 
 def estrategia(df: pd.DataFrame, meses: list[int]) -> dict:
@@ -83,11 +64,7 @@ if __name__ == "__main__":
                         ("janeiro", [1]), ("maio", [5]),
                         ("junho", [6]),
                         ("resto", [2, 3, 4, 7, 8, 9, 10])]:
-        t = tabela_festiva(dados, meses)
-        print(f"{nome}: cesta {t['cesta_%_mes']:+.2f}%/mes | "
-              f"BOVA11 {t['bova_%_mes']:+.2f}%/mes | "
-              f"excesso {t['excesso_%_mes']:+.2f}%/mes | "
-              f"n={t['meses']} meses")
+        print(f"excesso {nome}: {excesso_mensal(dados, meses):+.2f}%/mes")
     for nome, meses in [("so maio", [5]), ("nov-dez", [11, 12]),
                         ("so dezembro", [12]),
                         ("maio+dezembro", [5, 12])]:

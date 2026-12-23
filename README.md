@@ -1,6 +1,6 @@
 # Quant — análise quantitativa de investimentos
 
-Estudos quantitativos de Rafael Monteiro sobre métodos de investimento
+Estudos quantitativos sobre métodos de investimento
 na B3: auditoria de dados, backtests, teste nulo e sazonalidades.
 Pesquisa sem dinheiro real. **Nada aqui é recomendação de
 investimento.**

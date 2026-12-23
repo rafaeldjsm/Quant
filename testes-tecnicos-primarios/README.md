@@ -1,6 +1,6 @@
 # Análise quantitativa
 
-Diretório de estudo dos métodos quantitativos de investimento do Rafael:
+Diretório de estudo dos métodos quantitativos de investimento:
 artigos, notas e os testes que sustentam cada conclusão. Pesquisa sem
 dinheiro real, sem recomendação de investimento.
 

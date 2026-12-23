@@ -1,6 +1,6 @@
 # Auditoria preço x ações do painel de treino — 21/12/2026
 
-Decisão de Rafael: auditar preço vezes ações de todo o painel e
+Decisão registrada: auditar preço vezes ações de todo o painel e
 reexecutar a cadeia, em vez de só registrar ressalva sobre UGPA3.
 
 ## Diagnóstico
@@ -86,7 +86,7 @@ Sharpe sobre caixa 0,66; drawdown -17,23%; exposição 41,98%.
 Excesso completo +2,93 p.p. vs BOVA11 e -3,51 p.p. vs buy & hold
 do top10 corrigido (23,57%); sem 2020 +1,96 e +5,42 p.p. O teste
 nulo ajustado (p=0,852) vale para o top10 antigo; refazê-lo sobre
-o corrigido é o próximo passo se Rafael quiser manter a leitura.
+o corrigido é o próximo passo para manter a leitura.
 
 ## Seleção 2026 e paper
 
@@ -101,5 +101,5 @@ preço errado das linhas de 2026.
 
 Nenhuma operação nem alteração na ADVFN foi feita. Trocar a
 seleção do paper (e do espelho Paper_Trade e da agressiva top5,
-que também carrega RAIZ55/LJQQ3) é decisão de Rafael.
+que também carrega RAIZ55/LJQQ3) é decisão registrada.
 Pesquisa sem dinheiro real, não é recomendação de investimento.
