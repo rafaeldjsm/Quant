@@ -1,4 +1,4 @@
-# Rascunho — Mitos sazonais testados na B3
+# Mitos sazonais testados na B3
 
 Material preparado em 20/12/2026 a partir dos testes feitos nos scripts  (`varejo_festivo.py`, `sazonalidades.py`; números em
 `resultados_2026-12-20.csv`, seção própria no placar consolidado).
@@ -10,7 +10,7 @@ and go away", "efeito janeiro". Testei cada mito com a mesma régua
 e as ressalvas na mesa. Um deles sobrevive melhor que os outros —
 e não é o do Natal.
 
-## Método (para o leitor reproduzir)
+## Método
 
 - Varejo: cesta equiponderada de MGLU3, LREN3, CEAB3, VIVA3,
   LJQQ3, SBFG3, ALPA4, AMER3, jan/2015–abr/2026, preços ajustados.
