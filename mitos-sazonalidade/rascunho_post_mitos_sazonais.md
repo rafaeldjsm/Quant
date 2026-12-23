@@ -2,7 +2,6 @@
 
 Material preparado em 20/12/2026 a partir dos testes feitos nos scripts  (`varejo_festivo.py`, `sazonalidades.py`; números em
 `resultados_2026-12-20.csv`, seção própria no placar consolidado).
-Para o repo/site GitHub no futuro. Nada publicado.
 
 ## Gancho
 
