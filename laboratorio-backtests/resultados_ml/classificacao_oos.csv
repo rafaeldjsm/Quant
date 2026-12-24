@@ -1,0 +1,5 @@
+,auc_oos,acuracia_%,taxa_base_%,precisao_entrada_%,recall_entrada_%,brier,dias_sinal_entrada_%
+logistica_C0.1,0.537,51.9,50.6,53.7,49.9,0.2554,47.0
+logistica_C1,0.533,52.1,50.6,53.6,50.8,0.2573,47.9
+random_forest,0.556,52.3,50.6,55.6,53.7,0.2517,48.8
+grad_boosting,0.532,51.2,50.6,52.6,52.6,0.2677,50.5

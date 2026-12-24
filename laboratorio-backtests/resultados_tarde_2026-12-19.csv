@@ -1,0 +1,35 @@
+teste,variante,metrica,valor,unidade,recorte,script,observacao
+duracao_operacoes_logistica_top10,media_6_carteiras,duracao_media_trade,25,pregoes,abr/2020-abr/2026,duracao_operacoes.py,mediana ~14 pregoes; 47-100 dias ativos/ano; exposicao 28-61%
+hurdle_top10,0.2%,anos_melhores_que_0.5pct,5,de 6 carteiras,abr/2020-abr/2026,hurdle_05.py,hurdle 0.5% so venceu em 2021/22 (+17.3% vs +12.8%)
+hurdle_top20_10pct_por_sinal,0.2%,CAGR,23.6,%,abr/2020-abr/2026,hurdle_top20.py,sem 2020: 10.5%; exposicao 70-95%
+hurdle_top20_10pct_por_sinal,0.5%,CAGR,21.0,%,abr/2020-abr/2026,hurdle_top20.py,sem 2020: 11.4% (melhor sem 2020)
+hurdle_top20_10pct_por_sinal,1.0%,CAGR,15.2,%,abr/2020-abr/2026,hurdle_top20.py,sem 2020: 8.2%; exposicao 18-73%
+campeas_mensais_50_liquidas,classificador_top10_prob,CAGR,-1.2,%,mensal walk-forward,campeas_mensais.py,sem custos de giro; acertos 2.49/10 vs 2.0 acaso; meses positivos 45%
+campeas_mensais_50_liquidas,momentum_campeas_anteriores,CAGR,9.2,%,mensal,campeas_mensais.py,meses positivos 53%
+campeas_mensais_50_liquidas,universo_equiponderado,CAGR,9.9,%,mensal,campeas_mensais.py,meses positivos 59%
+campeas_mensais_50_liquidas,BOVA11,CAGR,14.8,%,mensal,campeas_mensais.py,meses positivos 63%
+varredura_cauda_universo70,vaga_10pct,CAGR,9.7,%,abr/2020-abr/2026,varredura_universo.py,Sharpe -0.06; DD -2.7%; exposicao 4.0%; 293 trades
+varredura_cauda_universo70,vaga_20pct,CAGR,10.1,%,abr/2020-abr/2026,varredura_universo.py,Sharpe 0.04; DD -6.2%; exposicao 7.8%; 288 trades
+varredura_cauda_universo70,vaga_30pct,CAGR,10.4,%,abr/2020-abr/2026,varredura_universo.py,Sharpe 0.09; DD -11.3%; exposicao 11.2%; 280 trades
+varredura_cauda_universo70,vaga_50pct,CAGR,11.6,%,abr/2020-abr/2026,varredura_universo.py,Sharpe 0.17; DD -18.3%; exposicao 16.4%; 252 trades
+varredura_cauda_universo70,vaga_100pct,CAGR,14.2,%,abr/2020-abr/2026,varredura_universo.py,Sharpe 0.28; DD -26.0%; exposicao 27.1%; 217 trades; BOVA11 16.9%
+varredura_universo70_vaga10pct,tendencia_20_100,CAGR,19.5,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe 0.56; DD -15.5%; exposicao 94%
+varredura_universo70_vaga10pct,ema_9_21,CAGR,18.0,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe 0.47; DD -28.2%; exposicao 95%
+varredura_universo70_vaga10pct,logistica,CAGR,16.8,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe 0.41; DD -18.7%; exposicao 93%
+varredura_universo70_vaga10pct,fibonacci_382,CAGR,14.0,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe 0.29; DD -30.9%; exposicao 93%
+varredura_universo70_vaga10pct,cruzamento_inclinacao,CAGR,12.4,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe 0.21; DD -22.7%; exposicao 89%
+varredura_universo70_vaga10pct,aceleracao_fracional,CAGR,11.7,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe 0.21; DD -11.6%; exposicao 36%
+varredura_universo70_vaga10pct,cauda_canguru,CAGR,9.7,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe -0.06; DD -2.7%; exposicao 4%
+varredura_universo70_vaga10pct,reversao_z20,CAGR,1.6,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe -0.26; DD -35.8%; exposicao 79%
+varredura_universo70_vaga10pct,BOVA11,CAGR,16.9,%,abr/2020-abr/2026,varredura_todos.py / varredura_logistica.py / varredura_universo.py,Sharpe 0.4; DD -26.4%; exposicao 100%
+varredura_universo70_melhor_vaga_entre_10_20_30_50_100,ema_9_21,CAGR_melhor_vaga,48.8,%,abr/2020-abr/2026,varredura_todos_pesos.py,melhor vaga 50%; Sharpe 1.23; DD -21.4%; CAGR vaga 100% 28.7%; NAO comparavel sem teste de dependencia de caminho
+varredura_universo70_melhor_vaga_entre_10_20_30_50_100,fibonacci_382,CAGR_melhor_vaga,37.2,%,abr/2020-abr/2026,varredura_todos_pesos.py,melhor vaga 100%; Sharpe 0.78; DD -60.5%; CAGR vaga 100% 37.2%; NAO comparavel sem teste de dependencia de caminho
+varredura_universo70_melhor_vaga_entre_10_20_30_50_100,tendencia_20_100,CAGR_melhor_vaga,25.2,%,abr/2020-abr/2026,varredura_todos_pesos.py,melhor vaga 20%; Sharpe 0.75; DD -23.4%; CAGR vaga 100% 7.1%; NAO comparavel sem teste de dependencia de caminho
+varredura_universo70_melhor_vaga_entre_10_20_30_50_100,cruzamento_inclinacao,CAGR_melhor_vaga,24.8,%,abr/2020-abr/2026,varredura_todos_pesos.py,melhor vaga 100%; Sharpe 0.53; DD -43.0%; CAGR vaga 100% 24.8%; NAO comparavel sem teste de dependencia de caminho
+varredura_universo70_melhor_vaga_entre_10_20_30_50_100,aceleracao,CAGR_melhor_vaga,17.1,%,abr/2020-abr/2026,varredura_todos_pesos.py,melhor vaga 100%; Sharpe 0.4; DD -28.8%; CAGR vaga 100% 17.1%; NAO comparavel sem teste de dependencia de caminho
+varredura_universo70_melhor_vaga_entre_10_20_30_50_100,cauda_canguru,CAGR_melhor_vaga,14.2,%,abr/2020-abr/2026,varredura_todos_pesos.py,melhor vaga 100%; Sharpe 0.28; DD -26.0%; CAGR vaga 100% 14.2%; NAO comparavel sem teste de dependencia de caminho
+varredura_universo70_melhor_vaga_entre_10_20_30_50_100,reversao_z20,CAGR_melhor_vaga,1.7,%,abr/2020-abr/2026,varredura_todos_pesos.py,melhor vaga 10%; Sharpe -0.25; DD -35.8%; CAGR vaga 100% -6.2%; NAO comparavel sem teste de dependencia de caminho
+dependencia_caminho_ema50,prioridade_liquidez,CAGR,48.1,%,abr/2020-abr/2026,dependencia_caminho.py,48.8% na varredura anterior; diferenca compativel com revisao de precos/execucao
+dependencia_caminho_ema50,prioridade_alfabetica,CAGR,10.1,%,abr/2020-abr/2026,dependencia_caminho.py,"mesmos sinais, so muda desempate da fila"
+dependencia_caminho_ema50,30_prioridades_aleatorias_mediana,CAGR,12.2,%,abr/2020-abr/2026,dependencia_caminho.py,min -6.0%; max +30.3%; liquidez acima do maximo aleatorio
+grafico_ema50_vs_bova11,ema_9_21_vaga50_liquidez,patrimonio_final_base1,10.5,x,abr/2020-abr/2026,grafico_ema50.py,"BOVA11 2.6x; caminho especifico da fila por liquidez, ver dependencia_caminho"

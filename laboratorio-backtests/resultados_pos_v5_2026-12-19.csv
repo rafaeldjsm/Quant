@@ -1,0 +1,73 @@
+teste,variante,metrica,valor,unidade,recorte,script,observacao
+tecnicos_outros_mercados,USD/BRL|buy_and_hold,CAGR,3.4,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,USD/BRL|ema_9_21,CAGR,1.3,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,USD/BRL|tendencia_20_100,CAGR,4.9,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,USD/BRL|reversao_z20,CAGR,4.1,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Ouro|buy_and_hold,CAGR,20.0,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Ouro|ema_9_21,CAGR,13.1,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Ouro|tendencia_20_100,CAGR,20.9,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Ouro|reversao_z20,CAGR,10.2,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Petroleo WTI|buy_and_hold,CAGR,9.7,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Petroleo WTI|ema_9_21,CAGR,20.5,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Petroleo WTI|tendencia_20_100,CAGR,8.3,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Petroleo WTI|reversao_z20,CAGR,-4.2,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Bitcoin|buy_and_hold,CAGR,32.5,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Bitcoin|ema_9_21,CAGR,42.6,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Bitcoin|tendencia_20_100,CAGR,32.1,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,Bitcoin|reversao_z20,CAGR,15.6,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,S&P 500|buy_and_hold,CAGR,15.2,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,S&P 500|ema_9_21,CAGR,14.6,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,S&P 500|tendencia_20_100,CAGR,9.9,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,S&P 500|reversao_z20,CAGR,7.6,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,BOVA11|buy_and_hold,CAGR,11.6,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,BOVA11|ema_9_21,CAGR,9.8,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,BOVA11|tendencia_20_100,CAGR,8.7,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+tecnicos_outros_mercados,BOVA11|reversao_z20,CAGR,10.8,%,2019-2026,outros_mercados.py,caixa 10%/ano quando fora
+classificadores_outros_mercados,USD/BRL|buy_and_hold,CAGR,3.4,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,USD/BRL|logistica,CAGR,4.9,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,USD/BRL|random_forest,CAGR,7.4,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,USD/BRL|gradient_boosting,CAGR,9.6,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Ouro|buy_and_hold,CAGR,20.0,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Ouro|logistica,CAGR,13.1,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Ouro|random_forest,CAGR,15.8,%,2019-2026,classificadores_mercados.py,RF ouro: Sharpe 0.75; DD -9%; exposicao 19%
+classificadores_outros_mercados,Ouro|gradient_boosting,CAGR,15.6,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Petroleo WTI|buy_and_hold,CAGR,9.7,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Petroleo WTI|logistica,CAGR,15.2,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Petroleo WTI|random_forest,CAGR,9.2,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Petroleo WTI|gradient_boosting,CAGR,18.3,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Bitcoin|buy_and_hold,CAGR,32.5,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Bitcoin|logistica,CAGR,23.0,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Bitcoin|random_forest,CAGR,27.2,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,Bitcoin|gradient_boosting,CAGR,26.2,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,S&P 500|buy_and_hold,CAGR,15.2,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,S&P 500|logistica,CAGR,15.1,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,S&P 500|random_forest,CAGR,15.8,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,S&P 500|gradient_boosting,CAGR,11.7,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,BOVA11|buy_and_hold,CAGR,11.6,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,BOVA11|logistica,CAGR,10.1,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,BOVA11|random_forest,CAGR,5.5,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+classificadores_outros_mercados,BOVA11|gradient_boosting,CAGR,13.5,%,2019-2026,classificadores_mercados.py,15 variaveis tecnicas; rotulo 5 pregoes
+lstm_entrada_gb_top10,2020/21,retorno_carteira_LSTM,33.5,%,abr/2020-abr/2026,lstm_entrada.py,sequencias 20 pregoes; 3 variaveis; 16 unidades ocultas; sem ajuste fino
+lstm_entrada_gb_top10,2020/21,retorno_carteira_logistica,89.7,%,abr/2020-abr/2026,lstm_entrada.py,mesmo rotulo e histerese
+lstm_entrada_gb_top10,2021/22,retorno_carteira_LSTM,9.9,%,abr/2020-abr/2026,lstm_entrada.py,sequencias 20 pregoes; 3 variaveis; 16 unidades ocultas; sem ajuste fino
+lstm_entrada_gb_top10,2021/22,retorno_carteira_logistica,12.7,%,abr/2020-abr/2026,lstm_entrada.py,mesmo rotulo e histerese
+lstm_entrada_gb_top10,2022/23,retorno_carteira_LSTM,5.1,%,abr/2020-abr/2026,lstm_entrada.py,sequencias 20 pregoes; 3 variaveis; 16 unidades ocultas; sem ajuste fino
+lstm_entrada_gb_top10,2022/23,retorno_carteira_logistica,0.1,%,abr/2020-abr/2026,lstm_entrada.py,mesmo rotulo e histerese
+lstm_entrada_gb_top10,2023/24,retorno_carteira_LSTM,5.7,%,abr/2020-abr/2026,lstm_entrada.py,sequencias 20 pregoes; 3 variaveis; 16 unidades ocultas; sem ajuste fino
+lstm_entrada_gb_top10,2023/24,retorno_carteira_logistica,36.9,%,abr/2020-abr/2026,lstm_entrada.py,mesmo rotulo e histerese
+lstm_entrada_gb_top10,2024/25,retorno_carteira_LSTM,10.0,%,abr/2020-abr/2026,lstm_entrada.py,sequencias 20 pregoes; 3 variaveis; 16 unidades ocultas; sem ajuste fino
+lstm_entrada_gb_top10,2024/25,retorno_carteira_logistica,17.6,%,abr/2020-abr/2026,lstm_entrada.py,mesmo rotulo e histerese
+lstm_entrada_gb_top10,2025/26,retorno_carteira_LSTM,9.9,%,abr/2020-abr/2026,lstm_entrada.py,sequencias 20 pregoes; 3 variaveis; 16 unidades ocultas; sem ajuste fino
+lstm_entrada_gb_top10,2025/26,retorno_carteira_logistica,12.7,%,abr/2020-abr/2026,lstm_entrada.py,mesmo rotulo e histerese
+lstm_entrada_gb_top10,consolidado_LSTM,CAGR,12.1,%,abr/2020-abr/2026,lstm_entrada.py,
+lstm_entrada_gb_top10,consolidado_logistica,CAGR,25.3,%,abr/2020-abr/2026,lstm_entrada.py,
+lstm_entrada_gb_top10,consolidado_LSTM,Sharpe_sobre_caixa,0.3,,abr/2020-abr/2026,lstm_entrada.py,
+lstm_entrada_gb_top10,consolidado_logistica,Sharpe_sobre_caixa,0.9,,abr/2020-abr/2026,lstm_entrada.py,
+lstm_entrada_gb_top10,consolidado_LSTM,drawdown,-7.9,%,abr/2020-abr/2026,lstm_entrada.py,
+lstm_entrada_gb_top10,consolidado_logistica,drawdown,-17.0,%,abr/2020-abr/2026,lstm_entrada.py,
+limiares_logistica_gb_top10,0.50/0.50 sem histerese,CAGR,23.6,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 13.6%; operacoes/ano: 227-462; exploracao sem adocao (hiperparametros fixos por decisao registrada)
+limiares_logistica_gb_top10,0.55/0.45 atual,CAGR,27.0,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 17.0%; operacoes/ano: 54-128; exploracao sem adocao (hiperparametros fixos por decisao registrada)
+limiares_logistica_gb_top10,0.60/0.40,CAGR,25.5,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 14.4%; operacoes/ano: 19-45; exploracao sem adocao (hiperparametros fixos por decisao registrada)
+limiares_logistica_gb_top10,0.55/0.35,CAGR,27.4,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 13.7%; operacoes/ano: 9-22; exploracao sem adocao (hiperparametros fixos por decisao registrada)
+limiares_logistica_gb_top10,0.65/0.45,CAGR,18.9,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 10.7%; operacoes/ano: 6-45; exploracao sem adocao (hiperparametros fixos por decisao registrada)
+limiares_logistica_gb_top10,0.60/0.50,CAGR,17.8,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 11.8%; operacoes/ano: 29-117; exploracao sem adocao (hiperparametros fixos por decisao registrada)
