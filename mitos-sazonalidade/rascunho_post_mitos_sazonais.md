@@ -14,8 +14,10 @@ e as ressalvas na mesa. Um deles sobrevive melhor que os outros, e não é o do 
 - Varejo: cesta equiponderada de MGLU3, LREN3, CEAB3, VIVA3,
   LJQQ3, SBFG3, ALPA4, AMER3, jan/2015–abr/2026, preços ajustados.
 - Sazonalidades: BOVA11, 2009–abr/2026.
-- Fora do mercado = caixa a 10%/ano. Sem custos de giro (ressalva
-  explícita, principalmente no turn of month).
+- Fora do mercado = caixa a 10%/ano. Os números das tabelas são
+  brutos; na seção das curvas, o custo entra: 10 bps por entrada e
+  por saída sobre a posição total, inclusive na entrada inicial do
+  BOVA11, para as duas curvas partirem da mesma origem.
 
 ## Resultados
 
@@ -48,11 +50,46 @@ medo americano, aqui é bom (+2,01% médio) e sair dele piora
 dias do mês, 14,8% de CAGR, Sharpe 0,44, drawdown −14,9%, com 21%
 de exposição.
 
+## As curvas na mesma origem, líquido de custos
+
+Tabela de CAGR não mostra onde a estratégia ganha. A verificação
+visual é a curva da estratégia e a do BOVA11 partindo juntas, base
+100, escala log, com o custo dentro da plotagem
+(`curvas_sazonais.py`, números em `curvas_sazonais_resultado.csv`).
+
+![Sazonalidades no BOVA11 contra buy & hold, líquido de custos](curvas_sazonalidades_bova11.png)
+
+![Varejo festivo contra BOVA11, líquido de custos](curvas_varejo_festivo.png)
+
+A leitura honesta do gráfico:
+
+- O custo separa as estratégias pelo giro, não pelo mito. Quem
+  troca duas vezes por ano perde só 0,22 a 0,23 p.p. de CAGR:
+  sell in May líquido rende 10,4% contra 9,7% do buy & hold,
+  efeito janeiro 10,2% e Santa rally 9,8%, os dois últimos sendo
+  caixa a 10%/ano com um mês de bolsa, como a curva reta denuncia.
+- O turn of month sobrevive ao custo, mas encolhe: de 14,8% bruto
+  para 12,0% líquido, arrasto de 2,76 p.p. com 24 trocas por ano.
+  Continua acima do buy & hold, com excesso de +2,34 p.p., e a
+  curva se separa do índice de forma consistente, não num salto
+  só. É o único painel em que a distância cresce o período todo.
+- Fora às segundas era ilusão de custo zero: 12,2% bruto vira
+  1,4% líquido, arrasto de 10,73 p.p. com 101 trocas por ano. A
+  curva líquida anda de lado por 17 anos enquanto o índice vai de
+  100 a 480. Sem custo, esse mito parecia o segundo melhor.
+- No varejo, nenhuma janela festiva sozinha bate o índice líquido:
+  maio 11,8%, novembro–dezembro 11,8% e dezembro 11,9%, contra
+  13,4% do BOVA11 no recorte. Maio mais dezembro rende 13,7%
+  líquido, excesso de +0,32 p.p., e continua sendo a combinação
+  escolhida depois de ver os dados. A curva mostra ainda o risco
+  escondido no CAGR: novembro–dezembro tem drawdown de −47,6%.
+
 ## Ressalvas honestas
 
 - Turn of month aqui usa dias corridos 28–31 e 1–3, aproximação
-  grosseira da janela usual em pregões; custos de giro mensal não
-  descontados podem comer boa parte do excesso.
+  grosseira da janela usual em pregões. Com custo de 10 bps por
+  troca ele cai de 14,8% para 12,0% de CAGR; janela em pregões e
+  custo real de execução ainda podem mudar a leitura.
 - Amostras de meses são pequenas (11 maios, 17 dezembros): padrão
   sazonal e coincidência são difíceis de separar.
 - Cesta de varejo com composição de hoje tem viés de sobrevivência.
@@ -62,5 +99,7 @@ de exposição.
 
 O mercado precifica o óbvio: Natal não paga prêmio a quem compra
 na época. O que sobra de sazonalidade aproveitável, se sobra, está
-em fluxo (turn of month), não em data festiva — e mesmo esse pede
-custo e janela em pregões antes de virar estratégia.
+em fluxo (turn of month), não em data festiva — e mesmo esse, já
+líquido de custo, pede janela em pregões antes de virar estratégia.
+E mito com giro alto, como sair toda segunda, não sobrevive ao
+primeiro custo que aparece.
