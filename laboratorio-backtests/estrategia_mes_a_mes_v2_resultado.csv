@@ -1,0 +1,7 @@
+estrategia,cagr_%,vol_%,sharpe_caixa,drawdown_%,excesso_bh_pp,alfa_bh,beta_bh,excesso_ibov_pp,alfa_ibov,beta_ibov
+mes_civil,16.84,10.99,0.604,-18.38,-3.35,1.64,0.46,8.39,6.04,0.32
+sobreposto_binario,14.13,10.56,0.402,-14.18,-6.06,0.12,0.38,5.68,3.76,0.27
+sobreposto_fracionario,17.26,9.72,0.707,-12.38,-2.93,2.39,0.41,8.81,6.4,0.29
+ema_9_21,15.32,11.18,0.479,-15.39,-4.87,0.97,0.41,6.87,4.82,0.28
+ema_filtro_aceleracao_civil,13.9,7.01,0.532,-6.58,-6.29,1.57,0.2,5.45,3.42,0.13
+ema_filtro_aceleracao_sobreposto,15.48,7.58,0.68,-9.8,-4.71,2.49,0.25,7.03,4.87,0.17

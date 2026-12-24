@@ -1,0 +1,9 @@
+carteira,cagr_%,cagr_sem_2020_%,vol_anual_%,sharpe_sobre_caixa,drawdown_%
+fundamentalista_puro,28.97,11.765352656734285,27.57,0.715,-32.61
+fundamentalista_aceleracao,19.2,10.769440448055878,15.65,0.591,-22.41
+fundamentalista_ema,22.21,10.497895590759153,17.17,0.699,-24.84
+fundamentalista_logistica,25.32,15.257534666201323,15.98,0.896,-17.02
+fundamentalista_gb_classificador,15.31,5.827990212204215,15.99,0.375,-28.42
+fundamentalista_cruzamento_inclinacao_otimizado,22.42,12.896674737945846,13.61,0.854,-14.22
+fundamentalista_cruzamento_inclinacao_walkforward,19.26,10.59833020566714,14.13,0.643,-14.47
+bova11,16.73,10.815821099494505,19.61,0.401,-26.4

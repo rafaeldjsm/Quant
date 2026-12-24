@@ -1,0 +1,5 @@
+,retorno_total_%,cagr_%,vol_anual_%,sharpe_rf0,sortino_rf0,max_drawdown_%,calmar,exposicao_%,turnover_anual,n_trades,win_rate_trades_%,trade_medio_%
+buy_and_hold,243.85,11.04,23.88,0.559,0.719,-46.93,0.235,100.0,0.08,1.0,100.0,243.85
+tendencia,64.37,4.3,16.7,0.336,0.352,-26.82,0.16,62.1,3.73,22.0,50.0,2.71
+reversao_media,40.11,2.9,15.99,0.26,0.18,-40.7,0.071,30.1,13.4,79.0,75.9,0.66
+combinada_regime,47.94,3.38,13.5,0.314,0.265,-33.36,0.101,39.4,18.15,107.0,59.8,0.55

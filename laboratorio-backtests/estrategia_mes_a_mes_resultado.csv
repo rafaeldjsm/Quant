@@ -1,0 +1,8 @@
+estrategia,cagr_%,vol_%,sharpe_caixa,drawdown_%,excesso_bh_pp,alfa_bh,beta_bh,excesso_ibov_pp,alfa_ibov,beta_ibov
+aceleracao,13.95,10.42,0.391,-12.54,-6.25,-0.3,0.4,5.48,3.6,0.28
+momentum,10.76,14.02,0.12,-31.98,-9.44,-5.03,0.62,2.29,0.9,0.45
+aceleracao_desloc10,19.64,11.45,0.791,-18.57,-0.56,4.02,0.47,11.17,8.47,0.33
+aceleracao_BOVA11,12.14,12.67,0.216,-11.49,-8.06,-0.43,0.29,3.67,2.19,0.28
+aceleracao_AGRO3,3.32,19.57,-0.222,-27.99,-16.88,-7.57,0.3,-5.15,-4.68,0.17
+BENCH_bh_universo,20.2,19.69,0.55,-37.07,,,,,,
+BENCH_bova11,8.47,24.09,0.064,-46.93,,,,,,

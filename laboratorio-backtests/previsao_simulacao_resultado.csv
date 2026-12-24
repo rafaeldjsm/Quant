@@ -1,0 +1,5 @@
+ticker,metodo,origens,pit_medio,cobertura_80,cobertura_95,erro_mediana_medio,largura_80_media
+BOVA11.SA,bootstrap_blocos,89,0.492,0.719,0.921,0.73,16.775
+BOVA11.SA,gbm,89,0.494,0.753,0.933,0.538,18.497
+TIMS3.SA,bootstrap_blocos,89,0.51,0.775,0.933,0.334,22.421
+TIMS3.SA,gbm,89,0.505,0.809,0.933,0.496,24.623

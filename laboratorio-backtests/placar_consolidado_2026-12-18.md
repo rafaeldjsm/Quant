@@ -1,0 +1,593 @@
+# Placar consolidado — 18/12/2026
+
+Objetivo: evitar chamar algo de "o melhor" sem dizer **melhor em quê,
+em qual recorte e contra qual benchmark**. Este arquivo junta tabelas
+que estavam separadas; ele não é um teste novo.
+
+## Fundamentalista (escolha anual de ações, cortes de abril 2020–2025, top 10)
+
+Fonte: `../notebooks-fundamentalistas/valor_intrinseco_resultado.csv` e
+`../notebooks-fundamentalistas/psbe_variaveis_resultado.csv`. Custo de 25 bps
+sobre o giro no rebalanceamento; sem imposto de renda.
+
+| Critério | Método | CAGR | Sem a carteira de 2020 | Excesso vs. universo | Excesso vs. BOVA11 |
+|---|---|---:|---:|---:|---:|
+| Maior excesso no período cheio | Gradient Boosting estimando log(EV), 15 variáveis + setor | 28,8% | 8,8% | +14,3 p.p. | +12,0 p.p. |
+| Maior CAGR sem o rebote de 2020 | Random Forest estimando log(EV) | 11,8% sem 2020 | 11,8% | +9,4 p.p. sem 2020 | +1,0 p.p. sem 2020 |
+| Só variáveis do PSBe | Gradient Boosting (patrimônio, receita, lucro, RNO, margem) | 28,3% | 10,3% | +13,8 p.p. | +11,5 p.p. |
+| Parcimonioso (noite de 18/12) | Gradient Boosting ou OLS com as 4 eleitas >60% dos votos (ROE, dívida líquida/EBIT, log liquidez, log receita) + log do VPL do DCF + setor | 28,7% (GB e OLS) | 9,2% (GB); 8,6% (OLS) | +14,2 p.p. (GB) | +11,8 p.p. (GB e OLS) |
+
+Ressalva central: a carteira de abril/2020 a abril/2021 carrega o
+período cheio. Sem ela, só o Random Forest bateu o BOVA11, e por
+cerca de 1 p.p. ao ano.
+
+## Técnico (exposição diária, 2019 até a data do teste, custo de 10 bps, caixa a 10%/ano)
+
+Fontes: `comparacao_mesma_regua.csv` (15/12/2026) e
+`estrategia_mes_a_mes_v2_resultado.csv` (18/12/2026). A aceleração
+foi testada depois e **ainda não estava** na tabela de mesma régua;
+por isso os dois "melhores" abaixo coexistem sem contradição, desde
+que o critério seja dito.
+
+| Critério | Método | CAGR | Sharpe sobre caixa | Drawdown | Excesso vs. B&H do universo | Excesso vs. BOVA11 |
+|---|---|---:|---:|---:|---:|---:|
+| Maior CAGR / maior excesso | Classificação logística de entrada | 19,5% | 0,66 | −21,9% | −0,8 p.p. | +11,0 p.p. |
+| Maior Sharpe / menor drawdown entre os dois | Aceleração sobreposta fracionária (família mês a mês) | 17,3% | 0,71 | −12,4% | −2,9 p.p. | +8,8 p.p. |
+| Referência | Buy & hold do universo | 20,3% | 0,56 | −37,1% | — | +11,9 p.p. |
+| Referência | BOVA11 | 8,5% | 0,06 | −46,9% | −11,9 p.p. | — |
+
+Leitura: a logística rende mais e tem maior excesso; a aceleração
+fracionária é mais eficiente por unidade de risco e cai menos.
+"Melhor técnico" sem critério é ambíguo.
+
+## Combinação fundamentalista + técnico (18/12/2026)
+
+Desenho: top 10 anual do Gradient Boosting log(EV), exposição diária
+de cada ação modulada pelo sinal técnico, resto em caixa a 10%/ano,
+custo de 10 bps por mudança de exposição. Script:
+`fundamentalista_tecnico.py` (passou a salvar
+`fundamentalista_tecnico_resultado.csv` ao rodar; os números abaixo
+são os da execução de 18/12/2026 registrada no chat).
+
+| Carteira | CAGR | Sem 2020 | Volatilidade | Sharpe sobre caixa | Drawdown |
+|---|---:|---:|---:|---:|---:|
+| Fundamentalista puro | 29,0% | 11,8% | 27,6% | 0,71 | −32,6% |
+| Fundamentalista + logística | 25,7% | 15,6% | 16,0% | 0,91 | −17,0% |
+| Fundamentalista + EMA 9/21 | 22,2% | 10,5% | 17,2% | 0,70 | −24,8% |
+| Fundamentalista + aceleração | 19,2% | 10,8% | 15,7% | 0,59 | −22,4% |
+
+Leitura: só a logística melhorou a eficiência da carteira
+fundamentalista (Sharpe 0,71 → 0,91, drawdown pela metade, CAGR sem
+2020 maior), ao custo de CAGR menor no período cheio. EMA e
+aceleração reduziram risco cobrando retorno na mesma proporção ou
+mais. Amostra pequena: seis carteiras anuais; não é prova de alfa
+futuro nem recomendação de investimento.
+
+## Cauda de canguru de Elder sobre o top 10 do GB (18/12/2026)
+
+Proxy operacional em `cauda_canguru.py`: amplitude ≥ 2× a mediana
+de 20 dias, pavio inferior ≥ metade da amplitude e fechamento no
+terço superior; entrada no fechamento seguinte ao sinal, stop no
+meio do pavio, vaga de 10% por papel e resto em caixa a 10%/ano.
+Resultado completo em `cauda_canguru_resultado.csv`. O texto
+explicativo não chegou na primeira entrega; ao conferir
+o script, o timing e a contagem de trades foram corrigidos antes
+de reportar (a posição rende só depois do fechamento de entrada e
+só contam trades dentro das janelas anuais do top 10).
+
+| Prazo | CAGR | Sem 2020 | Excesso vs. BOVA11 | Sharpe s/ caixa | Drawdown | Exposição média | Trades | Retorno médio/trade |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 dias | 10,2% | 10,0% | −6,6 p.p. | 0,12 | −0,9% | 0,5% | 35 | +0,33% |
+| 5 dias | 9,4% | 9,3% | −7,3 p.p. | −0,35 | −0,9% | 0,7% | 34 | −0,88% |
+| 10 dias | 9,1% | 8,9% | −7,6 p.p. | −0,44 | −1,0% | 1,1% | 34 | −1,30% |
+
+Leitura: o sinal é raro demais para modular a carteira — 35
+trades em seis carteiras anuais, exposição média abaixo de 1,1%,
+então o CAGR é basicamente o caixa. Exigir divergência de alta do
+MACD deixou um único trade, sem valor estatístico. Como gatilho
+de entrada sobre as escolhas do GB, nesta definição, não compete
+com a logística (CAGR 25,3%, Sharpe 0,90, exposição muito maior).
+
+## Rodadas da noite de 18/12/2026 (pacotes v18–v23, consolidadas depois)
+
+Mesma régua fundamentalista: cortes de abril 2020–2025, top 10 salvo
+indicação contrária, custo de 25 bps sobre o giro, sem imposto de
+renda. Fontes: `../notebooks-fundamentalistas/valor_com_vpl_dcf.csv`,
+`valor_eleitas_60.csv`, `multiplo_setor_roic.csv`,
+`multiplo_cluster_roic.csv`, `pares_descorrelacionados_resultado.csv`
+e `qualidade_statusinvest_resultado.csv` (os quatro últimos CSVs
+foram gerados na consolidação, reexecutando os scripts; os números
+conferem com os reportados no chat).
+
+| Teste | Melhor variante do teste | CAGR | Sem 2020 | Excesso vs. BOVA11 | Leitura |
+|---|---|---:|---:|---:|---|
+| Base 15 var. + log do VPL do DCF (nível) | Ridge 17,2% (único que ganha); GB cai para 26,6% e RF para 24,8% | — | 7,2% (GB) | +9,7 p.p. (GB) | VPL em nível é redundante (correlação 0,80 com log(EV)) e carrega ruído das premissas do DCF |
+| Base 15 var. + desconto do DCF (VPL/preço) | Random Forest | 31,3% | 14,2% | +14,5 p.p. | **Não entra no placar de "melhor"**: o desconto contém o preço no denominador e o alvo log(EV) também, risco de vazamento mecânico |
+| Eleitas >60% dos votos + log VPL DCF | GB e OLS empatados | 28,7% | 9,2% (GB) | +11,8 p.p. | Empata o modelo completo (28,8%) com 5 variáveis em vez de 15; candidato parcimonioso |
+| EV/EBIT estimado dentro do setor (ROIC/ROE) | Regressão só ROIC, top 10 | 15,8% | 2,9% | −1,1 p.p. | Mediana de 3 empresas por setor-ano: regressão instável. A variante um-por-setor com ROIC fez 20,1% mas beta 4,16 e −10,2% sem 2020, não comparável |
+| EV/EBIT dentro de 10 clusters, maior desconto de cada um | Regressão ROIC+ROE | 15,4% | 2,1% | −1,5 p.p. | Forçar um papel por cluster dilui o sinal de valor |
+| 5 pares mais descorrelacionados do ano anterior (curiosidade) | — | 9,9% | 0,6% | −7,0 p.p. | Descorrelação passada é diversificação, não sinal de retorno |
+| Checklist de qualidade estilo Status Invest (12 votos) | Top 10 por votos | 12,6% | −0,5% | −4,3 p.p. | Quanto mais qualidade, pior: 9+ votos 9,9%, 10+ votos 0,7%. Qualidade sem desconto é consenso precificado |
+
+Conclusão da noite: nenhum teste novo superou os dois modelos
+fundamentalistas da tabela inicial — o completo (GB, 15 variáveis,
+28,8%, excesso +12,0 p.p. vs. BOVA11) e o parcimonioso (eleitas
+>60% + log VPL do DCF, 28,7%, excesso +11,8 p.p.). O único número
+acima deles, base + desconto do DCF (RF 31,3%), fica fora do placar
+pela ressalva de vazamento mecânico acima. Sem a carteira de 2020,
+o maior CAGR continua sendo o do Random Forest completo (11,8%),
+único acima do BOVA11 nesse recorte (+1,0 p.p.).
+
+## Rodadas finais da noite de 18/12/2026 (pacotes v24–v26, consolidadas depois)
+
+| Teste | Resultado | Leitura |
+|---|---|---|
+| Transformações tipo Box-Cox e interações em OLS/Ridge (`../notebooks-fundamentalistas/transformacoes_boxcox.csv`) | Único ganho claro: base 15 variáveis, Ridge com todas as potências, CAGR 24,6% → 26,8%; nas eleitas, linear continua melhor (OLS 27,7%, Ridge 27,9%) | Não supera os dois modelos fundamentalistas (28,7–28,8%). Fica para estudar Box-Cox/Yeo-Johnson mais a fundo depois, não agora (18/12/2026) |
+| Top 20 do GB, vaga de 10% por sinal até acabar o saldo (`fundamentalista_top20_10pct.csv`) | Logística 23,5% de CAGR, Sharpe 0,63, exposição média 82%, 8,2 posições médias | Ampliar o funil não ajudou a logística (top 10 com 10%: 25,3%, Sharpe 0,90): diluição pelos ranks 11–20 |
+| Fundamentalista puro sem rebalancear para equiponderado, pesos derivando, venda só ao sair do top 20 (mesmo CSV, linha `pura_top5`) | CAGR 31,4%, sem 2020 11,6%, Sharpe 0,80, drawdown −35,9% | **Régua diferente** da tabela fundamentalista anual (execução diária da família fundamentalista+técnico, sem rebalanceamento anual): não substitui o "melhor fundamentalista" de 28,8% na régua anual; é o melhor número da família de execução diária e operacionalmente mais simples, ao custo de concentração nos vencedores |
+| Fibonacci sistematizado com placebos (`fibonacci_sistematico.csv`, janela de 60 pregões) | Placebo 30%: 17,3%, Sharpe 0,68; 38,2%: 16,4%; 50%: 14,2%; 61,8%: 11,7% | Nenhum nível de Fibonacci vence os placebos vizinhos: é filtro genérico de pullback, abaixo da logística (Sharpe 0,90) |
+
+Resumo registrado no fim da noite de 18/12/2026, com critério
+e recorte: melhor fundamentalista na régua anual é o GB completo
+(28,8%), empatado na prática com o parcimonioso (28,7%); melhor
+combinação fundamentalista+técnico é GB top 10 + logística de
+entrada com vaga de 10% (Sharpe 0,90–0,91, drawdown −17,0%); deixar
+os pesos derivarem rendeu mais que rebalancear para equiponderado
+na execução diária (31,4% vs. 29,0%), com a ressalva de concentração.
+
+## Teste nulo de entradas GB + logística (19/12/2026)
+
+Conceito trazido a partir do `nulls.random_trade_null`
+da biblioteca `overfit-audit` 0.4.0 (alpha, publicada em
+18/12/2026, https://pypi.org/project/overfit-audit/): fixar as
+regras da operação e sortear só as entradas, para separar timing
+de deriva de mercado. A biblioteca não foi usada (alpha, código
+não auditado aqui); o conceito foi implementado de forma própria
+e auditável em `teste_nulo_entradas.py`, sobre o desenho já
+existente da combinação GB top 10 + classificação logística de
+entrada (vaga de 10% por papel, caixa a 10%/ano, custo de 10 bps
+por mudança de exposição, cortes de abril 2020–2025).
+
+Desenho do nulo: para cada papel e cada janela anual, a série de
+exposição (0/1) é deslocada circularmente por um número aleatório
+de pregões (uniforme entre 1 e n−1, independente por papel-ano,
+seed 42, 1.000 repetições). Isso preserva exatamente os dias
+expostos de cada papel-ano (logo a exposição média), a duração e
+a ordem dos blocos de exposição e o número de transições (logo o
+custo total de giro, calculado circularmente no nulo); quebra só
+o alinhamento entre exposição e retornos. Limitação: o sorteio
+independente por papel também quebra a sincronia de exposição
+entre papéis, então o nulo é um pouco mais aleatório que um nulo
+de timing puro com deslocamento comum no ano.
+
+| Métrica | Real | Nulo: média | Nulo: mediana | Nulo: p5 | Nulo: p95 | Percentil do real | P-valor unilateral |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CAGR | 25,83% | 19,05% | 18,94% | 13,72% | 24,49% | 97,8 | 0,022 |
+| Sharpe sobre caixa | 0,920 | 0,606 | 0,602 | 0,298 | 0,906 | 95,3 | 0,047 |
+| Drawdown | −17,02% | −20,08% | −19,62% | −26,80% | −14,82% | 78,0 | 0,220 |
+| Exposição média | 44,97% | 44,97% | 44,97% | 44,97% | 44,97% | — | — |
+
+Fonte: `teste_nulo_entradas_resultado.csv` (distribuição completa
+em `teste_nulo_entradas_distribuicao.csv`). A exposição média
+idêntica prova a mesma dose de mercado: real e nulos diferem só
+por onde os blocos de exposição caem no calendário. Nota de
+reprodução: a reexecução de 19/12 deu CAGR 25,83% e Sharpe 0,920,
+contra 25,32% e 0,896 registrados em 18/12
+(`fundamentalista_tecnico_resultado.csv`), com drawdown idêntico
+(−17,02%); a diferença pequena é compatível com revisão de
+preços ajustados no yfinance entre as execuções, já que desenho,
+escolhas e fórmulas são os mesmos.
+
+Leitura honesta: há evidência moderada de timing de verdade na
+logística sobre estas seis carteiras — entradas deslocadas ao
+acaso, com a mesma exposição, renderam mediana de 18,94% de CAGR
+e Sharpe 0,602, e só 2,2% dos nulos igualaram ou superaram o CAGR
+real (4,7% no Sharpe). Ou seja, boa parte do resultado é deriva
+mais seleção fundamentalista (o nulo já rende ~19% ao ano), mas o
+alinhamento das entradas acrescentou cerca de 7 p.p. de CAGR
+sobre a mediana do acaso neste recorte. O drawdown real, porém,
+não é excepcional contra o acaso (p = 0,220): cair menos foi em
+boa parte efeito de estar só 45% exposto, não de escolher os dias
+certos. O que o teste não prova: não corrige a seleção da
+logística entre as várias técnicas testadas nesta semana (quem
+escolhe o vencedor depois do fato infla qualquer p-valor), não
+amplia a amostra (seis carteiras anuais, com 2020 pesando), e não
+diz nada sobre retorno futuro. Pesquisa sem dinheiro real, não é
+recomendação de investimento.
+
+
+## Rodadas da tarde de 19/12/2026 (consolidadas depois, pacote v5)
+
+Fonte única desta seção: `resultados_tarde_2026-12-19.csv`
+(transcrição dos valores reportados no chat em 19/12/2026, com o
+script de cada teste; os scripts de varredura imprimem no terminal
+e ainda não salvam CSV próprio). Recorte salvo indicação contrária:
+abr/2020–abr/2026, caixa a 10%/ano, custo de 10 bps.
+
+| Teste | Resultado | Leitura |
+|---|---|---|
+| Duração das operações da logística no top 10 GB (`duracao_operacoes.csv`) | Trade médio ~25 pregões, mediana ~14; 47–100 dias ativos/ano | O rótulo já é retorno total de 5 pregões > +0,20%, não ganho do dia; o peso operacional é olhar o sinal todo dia |
+| Hurdle 0,5% vs. 0,2% no top 10 | 0,5% rende menos em 5 de 6 carteiras | 0,2% cobre caixa+custos em 5 pregões (~0,19%); subir o hurdle perde movimentos moderados |
+| Hurdle no top 20 GB, vaga de 10% por sinal (`hurdle_top20.py`) | CAGR 23,6% (0,2%), 21,0% (0,5%), 15,2% (1,0%); sem 2020, 0,5% lidera por pouco (11,4% vs. 10,5%) | Pelo maior excesso no período cheio, 0,2% continua; dias ativos não caem (52–126/ano) |
+| Campeãs mensais, 50 mais líquidas (`campeas_mensais_resultado.csv`) | Classificador CAGR −1,2% sem custos de giro; momentum 9,2%; universo 9,9%; BOVA11 14,8%; acertos 2,49/10 vs. 2,0 do acaso | Rótulo relativo e extremo premia volatilidade; sinalzinho de persistência sem valor econômico |
+| Varredura da cauda de canguru nas 70 empresas, vagas de 10% a 100% (`varredura_universo.py`) | CAGR 9,7% → 14,2%; exposição 4,0% → 27,1%; BOVA11 16,9% | Ampliar universo e vaga não salva: sinal raro demais e, fora do filtro GB, de pior qualidade |
+| Varredura de todos os técnicos nas 70, vaga de 10% (`varredura_todos.py`, `varredura_logistica.py`) | Tendência 20/100 19,5% (excesso +2,6 p.p. vs. BOVA11), EMA 9/21 18,0%, logística 16,8%, Fibonacci 14,0%, cruzamento+inclinação 12,4%, aceleração 11,7%, cauda 9,7%, reversão z20 1,6% | Sem filtro fundamentalista, técnica vira momentum diversificado (exposição 89–95%, exceto aceleração e cauda); nenhuma chega aos 25,3% de GB top 10 + logística |
+| Varredura concentrada, vagas de 10%–100% (`varredura_todos_pesos.py`) | Melhor vaga por método: EMA 9/21 a 50% com 48,8%, Fibonacci a 100% com 37,2%, tendência a 20% com 25,2% | **Não entra no placar de "melhor"** sem o teste abaixo: vaga grande é dependência de caminho |
+| Dependência de caminho da EMA 9/21 a 50% (`dependencia_caminho.py`) | Liquidez 48,1%; alfabética 10,1%; 30 filas aleatórias: mediana 12,2%, de −6,0% a +30,3% | Os 48,8% eram propriedade da fila por liquidez, não do método; o típico fica abaixo do BOVA11. O gráfico EMA 50% vs. BOVA11 (10,5x vs. 2,6x) mostra esse caminho específico |
+
+Conclusão da tarde: nada desloca o placar anterior. Pelo maior
+excesso, o melhor continua sendo GB top 10 + logística de entrada
+com vaga de 10% (CAGR 25,3%, Sharpe 0,90, drawdown −17,0% no
+recorte abr/2020–abr/2026), e o fundamentalista puro segue o maior
+CAGR da família diária sem rebalanceamento equiponderado (31,4%,
+régua diferente, ver seção de 18/12). Concentrar vaga para
+competição compra variância, não método: a mediana da fila
+aleatória da EMA concentrada (12,2%) é o número honesto para
+comparar, não os 48,8% da fila vencedora.
+
+
+## Rodada pós-v5 de 19/12/2026 (consolidada à noite, pacote v6)
+
+Fonte única desta seção: `resultados_pos_v5_2026-12-19.csv`
+(transcrição dos valores reportados no chat em 19/12/2026 depois do
+pacote v5; os quatro scripts imprimem no terminal e ainda não salvam
+CSV próprio). Caixa a 10%/ano quando fora, salvo indicação contrária.
+
+| Teste | Resultado | Leitura |
+|---|---|---|
+| Técnicos em outros mercados, 2019–2026 (`outros_mercados.py`) | EMA 9/21: bitcoin 42,6% (B&H 32,5%), petróleo 20,5% (9,7%); tendência 20/100: ouro 20,9% (20,0%), USD/BRL 4,9% (3,4%); nenhum método bateu B&H em S&P 500 (15,2%) nem BOVA11 (11,6%) | Tendência simples funciona onde há tendência persistente; reversão z20 foi a pior em quase tudo |
+| Classificadores em outros mercados, 2019–2026 (`classificadores_mercados.py`) | Logística/RF/GB atrás da EMA em bitcoin (23,0/27,2/26,2% vs. 42,6%) e petróleo; GB liderou em USD/BRL (9,6%) e BOVA11 (13,5% vs. B&H 11,6%); RF no ouro defensivo (15,8%, Sharpe 0,75, drawdown −9%, exposição 19%) | Rótulo de 5 pregões é curto demais para tendências de meses; classificador adiciona onde o sinal é fraco e multidimensional, como nas ações brasileiras |
+| LSTM como entrada no GB top 10 (`lstm_entrada.py`) | CAGR 12,1%, Sharpe sobre caixa 0,30, drawdown −7,9%, contra 25,3%, 0,90 e −17,0% da logística | Defensiva demais, perto do caixa; implementação enxuta (16 unidades, 3 variáveis, sem ajuste fino) — direção esperada com amostra pequena |
+| Limiares da logística, entrada/saída (`limiares_logistica.py`) | Atual 0,55/0,45: CAGR 27,0%, sem 2020 17,0% (melhor sem 2020), 54–128 ops/ano; 0,55/0,35 empata no cheio (27,4%) com 9–22 ops/ano, mas cai sem 2020 (13,7%); sem histerese piora (23,6%, 227–462 ops/ano) | Exploração registrada, sem adoção: hiperparâmetros seguem fixos por decisão registrada; pelo maior excesso sem 2020, 0,55/0,45 continua |
+
+Conclusão pós-v5: nada desloca o placar. Pelo maior excesso, o melhor
+segue GB top 10 + logística de entrada com vaga de 10% (CAGR 25,3%
+no recorte abr/2020–abr/2026; 27,0% na reexecução dos limiares, mesma
+configuração 0,55/0,45 — diferença compatível com revisão de preços
+ajustados, como já registrado no teste nulo).
+
+
+## Rodada de 20/12/2026 (manhã, pacote de 20/12; placar atualizado depois)
+
+Fonte única desta seção: `resultados_2026-12-20.csv` (transcrição
+dos valores reportados no chat em 20/12/2026; os scripts imprimem
+no terminal e ainda não salvam CSV próprio). Recorte salvo
+indicação contrária: cortes anuais de abril, caixa a 10%/ano,
+custo de 10 bps; BOVA11 CAGR 16,9% (10,8% sem 2020) no recorte
+abr/2020–abr/2026.
+
+| Teste | Resultado | Leitura |
+|---|---|---|
+| Menor EV/EBIT por setor (`menor_ev_ebit_setor.py`) | CAGR 15,9% (2,8% sem 2020); 2 menores/setor 14,9%; com ROE positivo 13,5%; 10 menores EV/EBIT geral 21,2% (8,3% sem 2020) | Forçar diversificação setorial dilui o sinal, como nos testes de cluster/setor; o desconto mora concentrado |
+| Evento dividendo (`evento_dividendos.py`) | 829 datas ex das 50 mais líquidas: excesso médio +0,96% em −5 a −1 pregões, −2,06% no dia ex, nada depois | Dividend capture clássico; ganho líquido provável pequeno após custos/IR |
+| Evento anúncio DFP (`evento_resultados.py`) | 303 anúncios: excesso +2,30% em −5 a +5 pregões, 58% positivos; alta antes (+1,14%) e drift depois | Prêmio do anúncio existe no recorte; ressalvas: sazonalidade fev–abr, data CVM nem sempre é quando o mercado soube, sobrevivência |
+| Backtest anúncio só DFP (`backtest_anuncio.py`) | Vaga 10%: CAGR 10,7%, exposição 7%, drawdown −31,2% | Prêmio por evento não vira carteira: exposição baixa e concentração na temporada |
+| Backtest anúncio ITR+DFP (`backtest_anuncio_itr.py`) | 2.691 eventos; vaga 10%: 18,8%, Sharpe 0,54, exposição 36%; vaga 20%: 19,6%; vaga 50%: 6,8% (dependência de caminho) | Melhor que varredura técnica pura, abaixo de GB + logística; data real conhecida só depois |
+| Anúncio só no top 10 GB (`backtest_anuncio_gb.py`) | 211 eventos; vaga 10%: CAGR 20,9%, Sharpe 1,06, drawdown −6,9%, exposição 14%; vaga 20%: 27,5%, Sharpe 1,22; vaga 50%: 33,5% | Candidato complementar mais sério até aqui, **com lookahead de data**; vaga 50% carrega dependência de caminho e não entra como "melhor" sem esse registro |
+| Anúncio GB com data assumida (`backtest_anuncio_gb_data_assumida.py`) | ITR assumido 43 dias após o trimestre (mediana real; 84% entregam antes do prazo legal de 45 dias): vaga 10% cai para 16,9% (Sharpe 0,63, drawdown −7,8%); vaga 20%: 22,7% | Cerca de metade do excesso da vaga de 10% era precisão de data; resultado prático com calendário divulgado ficaria entre data assumida e data real. Complementar de baixa exposição, não substituta |
+| Inclinação das médias na logística (`logistica_inclinacao.py`) | Inclinação 5d de EMA9/21/50 e SMA20: CAGR 27,4% vs. 26,8–27,0% da base; sem 2020, 16,7% vs. 16,8–17,0% | Ganho pequeno e só com 2020; sinal já capturado por variáveis correlacionadas |
+| Inclinação longa + volume (`logistica_inclinacao_longa.py`) | Inclinações 10/20d + inclinação do volume: CAGR 27,6%; sem 2020, 16,3% | Piora sem 2020; tendência pagou em 2020–2021 e cobrou depois |
+
+Decisão registrada em 20/12/2026: **manter a estratégia anterior**
+(GB top 10 + logística base, sem inclinação), que é a do paper
+trading a partir de 21/12/2026. Conclusão da rodada: pelo maior
+excesso, o melhor segue GB top 10 + logística com vaga de 10%
+(CAGR 25,3% no recorte original; 27,0% na reexecução de
+20/12/2026, diferença compatível com revisão de preços
+ajustados). O prêmio do anúncio com filtro GB entra como
+candidato complementar registrado, com a ressalva de data; a
+inclinação fica registrada como não adotada.
+
+
+## ADVFN e fundamentalista puro por tamanho, 20/12/2026 (pacote v3)
+
+Comparação pedida depois da rodada da manhã:
+fundamentalista puro GB, equiponderado, rebalanceamento anual em
+abril, sem filtro técnico, abr/2020–abr/2026. Fonte:
+`resultados_2026-12-20.csv` (linhas `gb_puro_top*`).
+
+| Papéis | CAGR | Sem 2020 | Excesso vs. BOVA11 (16,9%; 10,8% sem 2020) |
+|---|---:|---:|---:|
+| Top 5 | 30,4% | 10,7% | +13,5 p.p.; −0,1 p.p. sem 2020 |
+| Top 6 | 24,1% | 6,5% | +7,2 p.p.; −4,3 p.p. sem 2020 |
+| Top 10 | 29,4% | 9,2% | +12,5 p.p.; −1,6 p.p. sem 2020 |
+| Top 20 | 21,9% | 7,9% | +5,0 p.p.; −2,9 p.p. sem 2020 |
+
+Régua diferente do drift top 20 de 18/12 (31,4%, sem rebalancear,
+vende só ao sair do top 20): aqui há rebalanceamento equiponderado
+anual. Sem 2020, nenhum tamanho do puro bate o BOVA11; o excesso
+histórico mora em 2020.
+
+Carteiras fictícias ADVFN montadas em 20/12/2026, a pedido:
+
+- **Quant_fund** (nova, R$ 100.000 fictícios): espelho estático do
+  paper trading, 9 posições do top 10 GB com sinal positivo
+  (RAIZ55 724, ALLD3 1.315, POSI3 3.030, RIAA3 1.919, LJQQ3 9.345,
+  HBOR3 8.620, HAPV3 1.776, BRAV3 952, JALL3 4.950), R$ 89.974,42
+  investidos e R$ 10.025,58 em caixa (vaga da JSLG3). A ADVFN não
+  segue o sinal da logística sozinha: sem atualização manual, ela
+  diverge do paper quando um sinal virar.
+- **VLPA** (carteira de 2019 do valuation VPA/LPA, planilha
+  `VALUATION LPA VG` no Drive): posições antigas vendidas a preço
+  atual; caixa real era R$ 15.848,91 (não os ~R$ 798 da tela), total
+  R$ 94.495,91 ao custo. Remontada como braço agressivo e diferente
+  da Quant_fund: **top 5 puro do GB, exposição total, sem timing**
+  (RAIZ55 1.368, ALLD3 2.486, POSI3 5.727, RIAA3 3.627,
+  LJQQ3 17.666; caixa R$ 25,52; R$ 94.359,11 a mercado). Regra:
+  não vender por sinal da logística; revisar só no corte anual de
+  abril de 2027. Concentrar compra variância e chance de cruzar os
+  R$ 100 mil, não excesso esperado maior — registrado a pedido
+  como experimento A/B: mesma seleção GB, Quant_fund com timing e
+  caixa, VLPA concentrada e sempre exposta.
+
+
+## Varejo festivo e sazonalidades clássicas, 20/12/2026 (pacote v4)
+
+Perguntas registradas depois do pacote v3. Scripts:
+`varejo_festivo.py` e `sazonalidades.py`; linhas
+`varejo_festivo_*` e `sazonal_*` em `resultados_2026-12-20.csv`.
+Recortes próprios, diferentes do abr/2020–abr/2026 do placar:
+varejo jan/2015–abr/2026 (BOVA11 13,4% de CAGR), sazonalidades
+no BOVA11 2009–abr/2026 (buy & hold 9,7%). Caixa a 10%/ano
+quando fora; sem custos de giro. Nada disso desloca o melhor
+pelo maior excesso; é material de estudo/post, a pedido.
+
+Varejo festivo (cesta MGLU3, LREN3, CEAB3, VIVA3, LJQQ3, SBFG3,
+ALPA4, AMER3): excesso mensal nov–dez +0,16%, dezembro +1,40%,
+maio +3,78%, junho −0,57%. Como estratégia (cesta só no mês,
+caixa no resto): só maio CAGR 12,0% (Sharpe 0,22, DD −17,0%),
+nov–dez 12,0% (DD −47,5%), só dezembro 12,1%, maio+dezembro
+14,2% (Sharpe 0,32). O excesso de maio vem em boa parte de o
+BOVA11 ir mal em maio (sell in May), não de o varejo subir:
+excesso relativo não é retorno absoluto.
+
+Sazonalidades no BOVA11: sell in May (dentro nov–abr) CAGR
+10,6% com 49% de exposição vs. 9,7% do buy & hold — funciona
+no sentido fraco; maio é o pior mês (−1,64% médio), julho o
+melhor (+2,92%). Efeito janeiro 10,4% e Santa rally 10,1% são
+caixa com um mês de bolsa. Fora às segundas 12,2%; só segundas
+7,5%. Fora em outubro 8,3% (outubro aqui é bom, +2,01%).
+Destaque: turn of month (dias corridos 28–31 e 1–3) CAGR 14,8%,
+Sharpe 0,44, DD −14,9%, exposição 21% — ressalvas: janela em
+dias corridos é aproximação grosseira e custos de giro mensal
+não estão descontados. A intenção é usar a série no repo/site
+GitHub no futuro; rascunho em `rascunho_post_mitos_sazonais.md`,
+nada publicado.
+
+
+## VMCM como termômetro e filtro de tendência com freio, 20/12/2026
+
+Duas rodadas posteriores ao pacote v4 que estavam no CSV de
+20/12/2026 e no chat, mas ainda não nesta seção do placar.
+Registro fechado em 20/12/2026 à tarde, sem mudar nenhum número.
+
+| Teste | Resultado | Leitura |
+|---|---|---|
+| VMCM/PSBe como termômetro de exposição (`vmcm_termometro.py`) | 97 meses, z-score expansivo da razão mediana VM/PSBe, caixa a 10%/ano: regra binária CAGR 18,8%, Sharpe 0,61, drawdown −12,2%, exposição 63%; regra linear 17,9%, Sharpe 0,59, −11,7%, exposição 61%; BOVA11 sempre 10,5% no mesmo recorte | Valuation agregado modulando exposição funcionou no recorte, mas a base PSBe não é especial: P/VP mediano do universo, na mesma regra linear, fez 20,6%, Sharpe 0,93, −9,6%. Um ciclo só, caixa alto ajuda quem fica fora, sobrevivência residual |
+| Filtro de tendência com freio sobre GB top 10 + logística (`filtro_tendencia_freio.py`) | Exposição só com logística ligada E SMA50 subindo contra 10 pregões atrás, fechamento acima da SMA50 e inclinação por barra ≥ 0,05×ATR14 (limiar fixado antes): CAGR 12,6% (10,0% sem 2020), exposição ~14%, contra base 26,6% (16,6% sem 2020), exposição ~49%. Sensibilidade 0,10×ATR14: 13,0% (11,4% sem 2020), exposição ~8% | O freio destrói o excesso: nas ações baratas e voláteis do top 10, a recuperação começa antes de a SMA50 confirmar. Não adotado; nada desloca GB top 10 + logística base pelo maior excesso |
+
+## Fila de hipóteses registrada em 20/12/2026 (não testadas)
+
+Origem: post de lista de papers trazido em
+20/12/2026 e análise dos posts públicos de @ojeffymotta no
+mesmo dia. A conta mistura reposts de terceiros, análise macro
+própria e metodologia quant; é fonte de hipóteses, não de
+evidência. Nada abaixo entra no placar de "melhor" antes de
+teste com a régua de sempre: maior excesso vs. BOVA11, com e
+sem 2020 quando aplicável, custos, exposição e ressalvas.
+
+1. **Cointegração / pairs trading (Engle & Granger).** Família
+   ortogonal à nossa, que é direcional. Desenho mínimo antes de
+   rodar: pares só dentro do universo líquido já usado, formação
+   e teste em janelas separadas sem reutilizar o teste para
+   escolher pares, meia-vida do spread registrada, custos nas
+   duas pontas e regra de saída por tempo máximo. Risco central:
+   escolher pares cointegrados na amostra inteira é lookahead.
+2. **Insider clusters (Cohen, Malloy & Pomorski).** Compras de
+   administradores em grupo via dados da CVM, como sinal de
+   evento na linha do prêmio do anúncio. Desenho mínimo: data
+   em que a informação ficou pública, não a data da operação;
+   cluster definido antes do teste; janela e vaga fixadas
+   antes; comparar contra BOVA11 e contra o mesmo sinal sem
+   exigir cluster.
+3. **Fama & French** entra como fundamentação e vocabulário de
+   fatores, não como teste novo: o GB fundamentalista já é um
+   modelo de fatores não linear. Avellaneda & Stoikov (market
+   making) e Heston (volatilidade estocástica) ficam fora do
+   escopo atual, sem infraestrutura de latência nem opções.
+
+Nota de registro do mesmo dia: a VLPA original (valuation
+VPA/LPA de 2019, comprada e esquecida por cerca de 7 anos na
+ADVFN) terminou a virada de 20/12/2026 em R$ 94.495,91 ao
+custo, apesar do pico perto de R$ 145 mil no início de 2020.
+É o contraponto empírico ao "comprar boa e esquecer" sem
+rebalanceamento discutido a propósito do fórum
+do Bastter: nos nossos testes, a manutenção anual é parte do
+resultado, não detalhe operacional.
+
+## Teste nulo ajustado pela seleção de técnicas (21/12/2026)
+
+Pergunta: a evidência de timing da logística (p=0,022 no CAGR,
+p=0,047 no Sharpe, teste de 19/12) sobrevive quando cada
+repetição nula também pode escolher a melhor técnica entre as
+candidatas comparadas no laboratório? Conjunto confirmado pelo
+Candidatas: logística, tendência por médias 20/100, reversão à
+média z20, combinada por Efficiency Ratio de Kaufman,
+meta-labeling, cruzamento EMA 9/21 e aceleração fracionária,
+todas como filtro sobre o GB top 10 (cortes de abril
+2020-2025, vaga de 10%, caixa a 10%/ano, custo de 10 bps,
+hiperparâmetros da logística fixos). Script:
+`teste_nulo_selecao_tecnicas.py`; resultados em
+`teste_nulo_selecao_resultado.csv`, distribuição em
+`teste_nulo_selecao_distribuicao.csv` e candidatas reais em
+`teste_nulo_selecao_tecnicas_reais.csv`.
+
+Desenho: 1.000 repetições, seed 42; em cada uma, a exposição
+de cada candidata é deslocada circularmente por papel-ano,
+como no teste original, e registra-se a melhor candidata pelo
+maior CAGR (maior excesso) no recorte completo. Auditoria da
+primeira execução: sem normalizar a dose, tendência/EMA
+venciam quase sempre com CAGR nulo mediano de 32,8%, porque a
+exposição delas se concentra nos anos bons e o deslocamento
+dentro do ano preserva essa dose anual, misturando dose com
+timing (p ajustado 0,985 no CAGR). Na versão registrada, cada
+candidata, real e nula, é escalada fracionariamente em cada
+ano para a mesma exposição anual da logística, média total de
+44,97% como no teste original; é normalização estatística de
+mesma régua, não carteira operável.
+
+| Métrica | Real (logística) | Nulo com seleção: mediana | Nulo p5-p95 | P ajustado | P original |
+|---|---:|---:|---:|---:|---:|
+| CAGR | 25,67% | 28,57% | 24,10-35,31% | 0,852 | 0,022 |
+| Sharpe sobre caixa | 0,912 | 1,100 | 0,840-1,386 | 0,874 | 0,047 |
+| Drawdown | -17,04% | -17,12% | -27,24 a -11,25% | 0,495 | 0,220 |
+
+Vencedoras nas repetições nulas: tendência por médias 503,
+cruzamento de EMAs 177, meta-labeling 175, combinada Kaufman
+110, aceleração 19, logística 12, reversão 4. O mecanismo é
+transparente: técnicas de blocos longos e baixo giro pagam
+muito menos custo que a logística e, com a dose anual
+preservada nos anos bons, o acaso entre sete candidatas
+produz CAGR maior que o real na maioria das repetições.
+
+Excesso da logística real, critério maior excesso: recorte
+completo, CAGR 25,67%, +8,93 p.p. contra BOVA11 (16,73%) e
+-3,30 p.p. contra buy & hold do top 10 (28,97%); sem a
+carteira de 2020, CAGR 15,54%, +4,72 p.p. contra BOVA11
+(10,82%) e +4,18 p.p. contra buy & hold do top 10 (11,36%).
+
+Leitura honesta: a evidência de timing NÃO sobrevive ao ajuste
+pela seleção entre as sete candidatas, nem na versão
+normalizada (p=0,852) nem na sem normalizar (p=0,985). O que
+o teste original media era o alinhamento das entradas da
+logística contra o acaso dela mesma; cobrando o preço de ter
+escolhido a vencedora entre técnicas, o resultado real fica
+abaixo da mediana do acaso com seleção. Isso não prova que a
+logística seja inútil, prova que seis carteiras anuais não
+distinguem timing real de seleção entre técnicas. Pesquisa
+sem dinheiro real, não é recomendação de investimento.
+
+## Auditoria de saltos no yfinance (21/12/2026)
+
+70 empresas do corte 2026 + BOVA11, 2015 a 18/12/2026: 102 retornos
+ajustados extremos (|ret| >= 25%), dos quais 27 em 26/10/2026
+(circuit breaker pós-eleição) e 23 em março/2020, fatos reais.
+Nenhum ajuste sem evento. Erros de emenda de série confirmados:
+RAIZ55 em nov/2026 (+3.511% e +118% artificiais pela troca de
+ticker/fator de cotação de 100; contamina a feature do sinal atual
+do paper, não o P&L desde a entrada nem os backtests até
+abr/2026), UGPA3 jun/2021 (+119%), DASA3 abr/2021 (-50%) e NATU3
+jul/2025 (-72%). Detalhe e decisão pendente sobre o sinal da
+RAIZ55 em `auditoria_saltos_yfinance_2026-12-21.md`; eventos em
+`auditoria_saltos_yfinance_resultado.csv`.
+
+## Correção RAIZ55 no paper (21/12/2026)
+
+Decisão registrada após a auditoria de saltos: série da RAIZ55
+corrigida localmente só para as features do sinal (03 a
+06/11/2026 x 2/100; de 09/11/2026 em diante /100; execução,
+marcação e P&L intactos na convenção por 100). Sinal recalculado:
+probabilidade contaminada 1,000 (dentro) contra corrigida 0,297
+(fora) no fechamento de 18/12/2026; 0,184 intradiário em
+21/12/2026. A rotina das 19h20 monta a carteira sem RAIZ55 e sem
+JSLG3, oito posições e duas vagas em caixa; espelho ADVFN vende
+RAIZ55 ao reportar. Detalhe em `correcao_raiz55_2026-12-21.md`.
+
+## Auditoria preço x ações do painel e reexecução (21/12/2026)
+
+Decisão registrada: auditar preço vezes ações de todo o painel de
+treino e reexecutar a cadeia. Diagnóstico: o preço do painel é o
+Close do yfinance, retroajustado por splits/bonificações
+posteriores ao corte, multiplicado por número de ações
+contemporâneo (DFP/LPA); units (ALUP11/KLBN11/TAEE11) multiplicavam
+preço da unit pelo total de ações. 473 linhas auditadas (403 do
+painel 2016-2025 + 70 do corte 2026); 133 afetadas (129 no painel,
+38 tickers; 4 no corte 2026: 3 units e ESPA3 pelo grupamento de
+jun/2026). Correção na fonte com fator verificável em 131 linhas;
+UGPA3 2016-2017 com fator de emenda empírico 2,1933 (confiança
+média, preço contemporâneo de abr/2016 ~R$ 72 confirma). A escala
+x1000 de carregar_painel era falso positivo em ETER3 2021 e PCAR3
+2024 (ações conferem com LPA); as 2 linhas voltam ao treino.
+Scripts `auditoria_painel_preco_acoes.py`,
+`reexecutar_cadeia_corrigida.py`, `gb_logistica_corrigido.py`;
+CSVs `auditoria_painel_preco_acoes.csv`,
+`reexecucao_cadeia_corrigida_resultado.csv`,
+`gb_logistica_corrigido_resultado.csv`, `selecao_2026_*.csv`;
+painel corrigido em `notebooks-fundamentalistas/painel_valor_intrinseco_corrigido.csv`.
+Os números fundamentalistas anteriores ficam substituídos pelos
+desta seção; o histórico acima permanece como registro.
+
+Mesma régua (walk-forward abr/2020-2025, top10 equiponderado,
+custo 25 bps, CAGR geométrico; BOVA11 16,88%, universo corrigido
+14,70%), maior excesso contra BOVA11 no recorte completo:
+
+| Variante | CAGR antes | CAGR corrigido | Sem 2020 corrigido | Excesso BOVA11 |
+|---|---:|---:|---:|---:|
+| Eleitas-60+DCF OLS | 28,67% | 27,54% | 7,76% | +10,66 p.p. |
+| GB+DY+div/patrimônio | 28,97% | 26,54% | 7,35% | +9,66 p.p. |
+| GB log(EV) base | 28,84% | 25,25% | 6,05% | +8,37 p.p. |
+| Eleitas-60+DCF GB | 28,72% | 22,70% | 5,31% | +5,82 p.p. |
+| OLS log(EV) | 21,19% | 21,91% | 5,84% | +5,04 p.p. |
+| Random Forest log(EV) | 28,50% | 20,23% | 4,36% | +3,35 p.p. |
+| PSBe seletor | 23,57% | 18,40% | 3,18% | +1,52 p.p. |
+
+Sem 2020 nenhum fundamentalista corrigido bate o BOVA11 do recorte
+(10,82% na régua anual; RF não é mais o melhor sem 2020). Beta do
+GB base 2,12. Sensibilidade: só o tratamento das 2 linhas UGPA3
+move o GB base para 27,39% (fator de emenda 2,0) ou 29,31%
+(excluir as linhas); fragilidade de amostra pequena declarada.
+
+GB+logística diária (vaga 10%, caixa 10%/ano, custo 10 bps):
+CAGR 20,06% (antes 25,67%), sem 2020 12,97% (antes 15,54%),
+Sharpe sobre caixa 0,66, drawdown -17,23%, exposição média
+41,98%. Excesso completo +2,93 p.p. contra BOVA11 (17,12%) e
+-3,51 p.p. contra buy & hold do top10 corrigido (23,57%); sem
+2020 +1,96 p.p. contra BOVA11 e +5,42 p.p. contra o buy & hold.
+O teste nulo ajustado (p=0,852) foi calculado sobre o top10
+antigo e precisaria ser refeito para valer sobre o corrigido;
+a leitura de timing não estabelecida não muda de sinal.
+
+Seleção 2026 muda. GB base corrigido top10: ALLD3, RIAA3, HBOR3,
+CSED3, HAPV3, POSI3, TASA4, ESPA3, JALL3, BRAV3 (RAIZ55 cai para
+11º, LJQQ3 para 12º, JSLG3 sai do top15). Contra o paper em curso
+(ALLD3, RAIZ55, LJQQ3, HAPV3, JALL3, POSI3, JSLG3, RIAA3, BRAV3,
+HBOR3), saem RAIZ55, LJQQ3 e JSLG3 e entram CSED3, TASA4 e ESPA3.
+Modelo evoluído corrigido top10: ALLD3, HAPV3, RIAA3, POSI3,
+CASH3, JALL3, TASA4, LJQQ3, BRAV3, CSED3. Nenhuma operação nem
+alteração na ADVFN foi feita por esta auditoria; trocar a seleção
+do paper é decisão registrada. Pesquisa sem dinheiro real.
+
+## Ajuste do paper para seleção corrigida (21/12/2026, 17:34)
+
+Decisão registrada após a auditoria preço x ações: o paper passa ao
+top 10 corrigido do mesmo seletor (GB+DY+div/patrimônio): ALLD3,
+HAPV3, RIAA3, POSI3, CASH3, JALL3, TASA4, LJQQ3, BRAV3, CSED3.
+Saem RAIZ55, JSLG3 e HBOR3; entram CASH3, TASA4 e CSED3. A seleção
+da estreia fica registrada como corrigida por auditoria em
+ajuste_paper_selecoes_corrigidas_2026-12-21.md. Pelos sinais
+intradiários, a rotina das 19h20 monta 8 posições e 20% em caixa.
+Carteiras ADVFN a ajustar no navegador: Paper_Trade espelhando o
+paper corrigido e paper agressiva para o top 5 base corrigido
+(ALLD3, RIAA3, HBOR3, CSED3, HAPV3). Pesquisa sem dinheiro real.
+
+## Teste nulo ajustado pela seleção, dados corrigidos (24/12/2026)
+
+Reexecução do teste nulo ajustado sobre o top 10 anual do GB
+base no painel corrigido de 21/12/2026, mesma régua: cortes de
+abril 2020-2025, vaga de 10%, caixa a 10%/ano, custo de 10 bps,
+sete técnicas, dose anual normalizada para a exposição da
+logística corrigida (41,94%), 1.000 repetições, seed 42,
+critério de maior CAGR geométrico no recorte completo.
+Relatório: `teste_nulo_selecao_corrigido_2026-12-24.md`.
+
+Veredito: timing não estabelecido, com margem maior que na
+lista antiga (superseded). Logística real com CAGR de 19,75%
+contra mediana nula com seleção de 28,35%, percentil 0,0,
+p ajustado de 1,000; Sharpe 0,644 contra 1,148, p de 1,000;
+drawdown -17,94% contra -13,12%, p de 0,848. Sem 2020,
+12,44% contra mediana nula de 17,01%, p de 0,926. Excesso
+completo de +3,01 p.p. contra BOVA11 e -3,82 p.p. contra o
+buy & hold do top 10 corrigido; sem 2020, +1,63 p.p. e
++5,19 p.p. Alfa de Jensen completo de +5,61%/ano contra
+BOVA11 e +2,79%/ano contra o buy & hold; sem 2020, +1,97%/ano
+e +2,58%/ano. Pesquisa sem dinheiro real, paper não alterado.
