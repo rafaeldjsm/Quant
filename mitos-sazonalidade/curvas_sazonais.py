@@ -22,7 +22,8 @@ Régua, igual à dos testes originais (`sazonalidades.py` e
   a regra é conhecida antes, não há lookahead.
 
 Saídas: `curvas_sazonalidades_bova11.png`,
-`curvas_varejo_festivo.png` e `curvas_sazonais_resultado.csv`,
+`curvas_varejo_festivo.png` (e `.svg` para o GitHub) e
+`curvas_sazonais_resultado.csv`,
 com CAGR bruto e líquido lado a lado para o arrasto do custo ficar
 explícito. Pesquisa sem dinheiro real, sem recomendação.
 """
@@ -160,6 +161,7 @@ def plotar(ret_ativo: pd.Series, ret_bova: pd.Series,
              fontsize=8, color="0.35")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97))
     fig.savefig(arquivo, dpi=150)
+    fig.savefig(arquivo.with_suffix(".svg"))  # SVG é o que o GitHub renderiza no post
     plt.close(fig)
     return registros
 

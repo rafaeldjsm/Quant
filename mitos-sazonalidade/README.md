@@ -14,7 +14,7 @@ janeiro": cada mito testado com a mesma régua e as ressalvas na mesa.
 - `curvas_sazonais.py` e `mitos_sazonalidade.ipynb` — curva de cada
   estratégia e do BOVA11 na mesma origem, base 100, líquido de
   custos de 10 bps por entrada e por saída; gráficos em
-  `curvas_sazonalidades_bova11.png` e `curvas_varejo_festivo.png`,
+  `curvas_sazonalidades_bova11.svg` e `curvas_varejo_festivo.svg`,
   números em `curvas_sazonais_resultado.csv`.
 
 Resumo: Natal não paga prêmio a quem compra na época; o excesso de

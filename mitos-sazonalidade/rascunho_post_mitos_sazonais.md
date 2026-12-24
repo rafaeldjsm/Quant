@@ -57,9 +57,9 @@ visual é a curva da estratégia e a do BOVA11 partindo juntas, base
 100, escala log, com o custo dentro da plotagem
 (`curvas_sazonais.py`, números em `curvas_sazonais_resultado.csv`).
 
-![Sazonalidades no BOVA11 contra buy & hold, líquido de custos](curvas_sazonalidades_bova11.png)
+![Sazonalidades no BOVA11 contra buy & hold, líquido de custos](curvas_sazonalidades_bova11.svg)
 
-![Varejo festivo contra BOVA11, líquido de custos](curvas_varejo_festivo.png)
+![Varejo festivo contra BOVA11, líquido de custos](curvas_varejo_festivo.svg)
 
 A leitura honesta do gráfico:
 
