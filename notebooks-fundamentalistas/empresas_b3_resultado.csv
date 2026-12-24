@@ -1,0 +1,5 @@
+estrategia,top_n,spearman,cagr_%,cagr_sem_2020_%,excesso_universo_pp,excesso_bova11_pp
+earnings_yield_no_cluster,10,0.093,19.2,6.4,4.6,2.3
+earnings_yield_no_cluster,20,0.093,16.2,3.7,1.7,-0.6
+earnings_yield_puro,10,0.191,20.8,7.9,6.3,4.0
+earnings_yield_puro,20,0.191,14.5,4.2,-0.0,-2.4
