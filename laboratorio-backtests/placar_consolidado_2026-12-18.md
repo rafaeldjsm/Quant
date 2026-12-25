@@ -238,7 +238,7 @@ CSV próprio). Caixa a 10%/ano quando fora, salvo indicação contrária.
 | Técnicos em outros mercados, 2019–2026 (`outros_mercados.py`) | EMA 9/21: bitcoin 42,6% (B&H 32,5%), petróleo 20,5% (9,7%); tendência 20/100: ouro 20,9% (20,0%), USD/BRL 4,9% (3,4%); nenhum método bateu B&H em S&P 500 (15,2%) nem BOVA11 (11,6%) | Tendência simples funciona onde há tendência persistente; reversão z20 foi a pior em quase tudo |
 | Classificadores em outros mercados, 2019–2026 (`classificadores_mercados.py`) | Logística/RF/GB atrás da EMA em bitcoin (23,0/27,2/26,2% vs. 42,6%) e petróleo; GB liderou em USD/BRL (9,6%) e BOVA11 (13,5% vs. B&H 11,6%); RF no ouro defensivo (15,8%, Sharpe 0,75, drawdown −9%, exposição 19%) | Rótulo de 5 pregões é curto demais para tendências de meses; classificador adiciona onde o sinal é fraco e multidimensional, como nas ações brasileiras |
 | LSTM como entrada no GB top 10 (`lstm_entrada.py`) | CAGR 12,1%, Sharpe sobre caixa 0,30, drawdown −7,9%, contra 25,3%, 0,90 e −17,0% da logística | Defensiva demais, perto do caixa; implementação enxuta (16 unidades, 3 variáveis, sem ajuste fino) — direção esperada com amostra pequena |
-| Limiares da logística, entrada/saída (`limiares_logistica.py`) | Atual 0,55/0,45: CAGR 27,0%, sem 2020 17,0% (melhor sem 2020), 54–128 ops/ano; 0,55/0,35 empata no cheio (27,4%) com 9–22 ops/ano, mas cai sem 2020 (13,7%); sem histerese piora (23,6%, 227–462 ops/ano) | Exploração registrada, sem adoção: hiperparâmetros seguem fixos por decisão registrada; pelo maior excesso sem 2020, 0,55/0,45 continua |
+| Limiares da logística, entrada/saída (`limiares_logistica.py`) | Atual 0,55/0,45: CAGR 27,0%, sem 2020 17,0% (melhor sem 2020), 54–128 ops/ano; 0,55/0,35 empata no cheio (27,4%) com 9–22 ops/ano, mas cai sem 2020 (13,7%); sem histerese piora (23,6%, 227–462 ops/ano) | Exploração registrada, sem adoção: hiperparâmetros seguem fixos por decisão do Rafael; pelo maior excesso sem 2020, 0,55/0,45 continua |
 
 Conclusão pós-v5: nada desloca o placar. Pelo maior excesso, o melhor
 segue GB top 10 + logística de entrada com vaga de 10% (CAGR 25,3%
@@ -268,7 +268,7 @@ abr/2020–abr/2026.
 | Inclinação das médias na logística (`logistica_inclinacao.py`) | Inclinação 5d de EMA9/21/50 e SMA20: CAGR 27,4% vs. 26,8–27,0% da base; sem 2020, 16,7% vs. 16,8–17,0% | Ganho pequeno e só com 2020; sinal já capturado por variáveis correlacionadas |
 | Inclinação longa + volume (`logistica_inclinacao_longa.py`) | Inclinações 10/20d + inclinação do volume: CAGR 27,6%; sem 2020, 16,3% | Piora sem 2020; tendência pagou em 2020–2021 e cobrou depois |
 
-Decisão registrada em 20/12/2026: **manter a estratégia anterior**
+Decisão do Rafael em 20/12/2026: **manter a estratégia anterior**
 (GB top 10 + logística base, sem inclinação), que é a do paper
 trading a partir de 21/12/2026. Conclusão da rodada: pelo maior
 excesso, o melhor segue GB top 10 + logística com vaga de 10%
@@ -323,7 +323,7 @@ Carteiras fictícias ADVFN montadas em 20/12/2026, a pedido dele:
 
 ## Varejo festivo e sazonalidades clássicas, 20/12/2026 (pacote v4)
 
-Perguntas depois do pacote v3. Scripts:
+Perguntas do Rafael depois do pacote v3. Scripts:
 `varejo_festivo.py` e `sazonalidades.py`; linhas
 `varejo_festivo_*` e `sazonal_*` em `resultados_2026-12-20.csv`.
 Recortes próprios, diferentes do abr/2020–abr/2026 do placar:
@@ -675,3 +675,14 @@ o sinal mais forte e não bate a paper; contra a soma de
 ranks top10 sozinha (21,94%/10,40%) é empate prático, com
 sem 2020 favorável à soma de ranks. Nenhuma troca executada,
 pesquisa sem dinheiro real.
+
+Complemento 25/12/2026: votação do corte de abril de 2026
+gerada (DCF, PSBe, Eleitas-60+DCF OLS e checklist calculados
+do painel atual, validados contra 2025 com diferença nula).
+Mais votadas por aparições em top10 de 11 métodos: ALLD3 com
+10, RIAA3 com 9, CSED3 com 7, BEEF3/POSI3/MGLU3 com 6.
+Top5: ALLD3, RIAA3, CSED3, BEEF3, POSI3. Top10 acrescenta
+MGLU3, POMO4, MYPK3, GRND3, AUAU3. Composição vigente, retorno
+desconhecido; veredito histórico inalterado, nenhuma troca
+executada. Relatório `soma_votos_corte2026_2026-12-25.md`,
+script e CSVs `soma_votos_corte2026.*`.

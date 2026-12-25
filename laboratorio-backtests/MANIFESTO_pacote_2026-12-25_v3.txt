@@ -1,0 +1,5 @@
+Pacote completo de 2026-12-25 (pacote_completo_2026-12-25_v3.zip)
+Mudanças nesta rodada: soma de votos corte abril 2026: DCF, PSBe, eleitas-60+DCF OLS e checklist gerados e validados contra 2025; ALLD3 10/11, RIAA3 9/11; top5 e top10 de aparições; sem troca executada
+
+Regras: a fonte da verdade é o workspace do Muse; este zip é uma foto datada. Substitua o pacote anterior por este, não misture versões. Caches brutos (CVM/preços) ficam fora por serem regeneráveis.
+No GitHub sobem os arquivos de texto novos/alterados da rodada em laboratorio-backtests/, arquivo por arquivo; o zip binário fica entregue no chat.
