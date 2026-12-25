@@ -1,0 +1,49 @@
+ticker,mes_referencia,n_cargos,cargos,n_compras,volume_compras,cluster,data_publica_assumida
+TASA4,2025-01,1,Conselho de Administração ou Vinculado,1,10426.0,False,2025-02-10
+LJQQ3,2025-02,2,Conselho de Administração ou Vinculado; Diretor ou Vinculado,4,3147615.7000063593,True,2025-03-10
+TASA4,2025-02,2,Conselho de Administração ou Vinculado; Controlador ou Vinculado,3,32441638.0,True,2025-03-10
+LJQQ3,2025-03,1,Diretor ou Vinculado,3,1302446.0,False,2025-04-10
+CASH3,2025-04,4,Conselho Fiscal ou Vinculado; Conselho de Administração ou Vinculado; Controlador ou Vinculado; Diretor ou Vinculado,161,14531326.340010518,True,2025-05-10
+POSI3,2025-04,1,Controlador ou Vinculado,3,4997252.99999721,False,2025-05-10
+LJQQ3,2025-05,1,Diretor ou Vinculado,1,80000.0,False,2025-06-10
+CASH3,2025-07,1,Conselho de Administração ou Vinculado,1,1268.0,False,2025-08-10
+MGLU3,2025-08,1,Diretor ou Vinculado,1,4999200.0000052,False,2025-09-10
+TASA4,2025-10,1,Controlador ou Vinculado,1,3757902.0599849983,False,2025-11-10
+CASH3,2025-11,3,Conselho Fiscal ou Vinculado; Controlador ou Vinculado; Diretor ou Vinculado,4,231740.0,True,2025-12-10
+HAPV3,2025-11,3,Conselho de Administração ou Vinculado; Controlador ou Vinculado; Diretor ou Vinculado,10,128249515.0,True,2025-12-10
+LJQQ3,2025-11,1,Diretor ou Vinculado,1,33000.0,False,2025-12-10
+CASH3,2025-12,1,Diretor ou Vinculado,1,148.0,False,2026-01-10
+HAPV3,2025-12,1,Controlador ou Vinculado,3,4271700.0,False,2026-01-10
+AUAU3,2026-01,2,Controlador ou Vinculado; Diretor ou Vinculado,2,2000531.9999775,True,2026-02-10
+HAPV3,2026-01,1,Controlador ou Vinculado,1,1992302.0,False,2026-02-10
+TASA4,2026-01,1,Controlador ou Vinculado,1,536372.0,False,2026-02-10
+AUAU3,2026-02,2,Conselho de Administração ou Vinculado; Controlador ou Vinculado,7,4865502.28000507,True,2026-03-10
+TASA4,2026-02,1,Diretor ou Vinculado,1,459325.0,False,2026-03-10
+AUAU3,2026-03,2,Conselho de Administração ou Vinculado; Controlador ou Vinculado,9,18417926.4599979,True,2026-04-10
+RIAA3,2026-03,1,Conselho Fiscal ou Vinculado,1,17860.0,False,2026-04-10
+AUAU3,2026-04,1,Controlador ou Vinculado,8,32600392.05004739,False,2026-05-10
+AUAU3,2026-05,1,Controlador ou Vinculado,7,27444931.99995866,False,2026-06-10
+LJQQ3,2026-05,2,Conselho de Administração ou Vinculado; Diretor ou Vinculado,9,1353201.00000344,True,2026-06-10
+ALLD3,2026-06,1,Diretor ou Vinculado,1,19448.0,False,2026-07-10
+AUAU3,2026-06,2,Conselho de Administração ou Vinculado; Controlador ou Vinculado,6,13032967.0,True,2026-07-10
+LJQQ3,2026-06,1,Diretor ou Vinculado,1,25900.0,False,2026-07-10
+POSI3,2026-06,1,Controlador ou Vinculado,11,8504291.85005267,False,2026-07-10
+RIAA3,2026-06,1,Conselho Fiscal ou Vinculado,1,24600.0,False,2026-07-10
+ALLD3,2026-07,1,Conselho de Administração ou Vinculado,1,80940.0000006,False,2026-08-10
+CASH3,2026-07,1,Conselho de Administração ou Vinculado,1,10310616.0,False,2026-08-10
+RIAA3,2026-07,1,Conselho Fiscal ou Vinculado,1,15740.0,False,2026-08-10
+ALLD3,2026-08,1,Conselho de Administração ou Vinculado,1,11500006.5,False,2026-09-10
+AUAU3,2026-08,1,Conselho de Administração ou Vinculado,2,6282092.0,False,2026-09-10
+CASH3,2026-08,1,Conselho de Administração ou Vinculado,1,12425.0,False,2026-09-10
+HAPV3,2026-08,2,Controlador ou Vinculado; Diretor ou Vinculado,4,1046500.0,True,2026-09-10
+POSI3,2026-08,1,Controlador ou Vinculado,6,2011558.4200082002,False,2026-09-10
+ALLD3,2026-09,1,Diretor ou Vinculado,1,53000.0,False,2026-10-10
+ALLD3,2026-10,1,Conselho de Administração ou Vinculado,3,864904.99999904,False,2026-11-10
+CASH3,2026-10,1,Diretor ou Vinculado,9,633001.4,False,2026-11-10
+LJQQ3,2026-10,1,Diretor ou Vinculado,1,81091.9999995,False,2026-11-10
+MGLU3,2026-10,1,Controlador ou Vinculado,1,19872.0,False,2026-11-10
+POSI3,2026-10,1,Controlador ou Vinculado,3,28100.0,False,2026-11-10
+TASA4,2026-10,1,Controlador ou Vinculado,2,178998525.0,False,2026-11-10
+ALLD3,2026-11,1,Conselho de Administração ou Vinculado,2,235666.00000094,False,2026-12-10
+POSI3,2026-11,1,Controlador ou Vinculado,6,3315721.0000011697,False,2026-12-10
+TASA4,2026-11,1,Conselho de Administração ou Vinculado,1,10000.0,False,2026-12-10

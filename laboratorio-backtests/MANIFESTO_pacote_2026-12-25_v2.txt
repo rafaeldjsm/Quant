@@ -1,0 +1,4 @@
+Pacote completo de 2026-12-25 (pacote_completo_2026-12-25_v2.zip)
+Mudanças nesta rodada: soma de votos de todos os metodos fundamentalistas: aparições top10 22,21%/9,73% sem 2020, nao bate top10 EV 31,40%/10,54%; script, CSVs, relatorio e placar atualizados
+
+Regras: a fonte da verdade é o workspace do Muse; este zip é uma foto datada. Substitua o pacote anterior por este, não misture versões. Caches brutos (CVM/preços) ficam fora por serem regeneráveis.
