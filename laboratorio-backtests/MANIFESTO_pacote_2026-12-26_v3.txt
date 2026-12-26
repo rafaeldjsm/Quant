@@ -1,0 +1,5 @@
+Pacote completo de 2026-12-26 (pacote_completo_2026-12-26_v3.zip)
+Mudanças nesta rodada: clusters de insiders com a data real de entrega do formulário na CVM contra o dia 10 assumido (26/12/2026): data real muda quase nada (diferença pareada de centésimos), janela pré-divulgação negativa, chamar de informação privilegiada seria exagero; artefato da data de reapresentação identificado e registrado
+
+Regras: a fonte da verdade é o workspace do Muse; este zip é uma foto datada. Substitua o pacote anterior por este, não misture versões. Caches brutos (CVM/preços) ficam fora por serem regeneráveis.
+No GitHub sobem os arquivos de texto novos/alterados da rodada em laboratorio-backtests/, arquivo por arquivo; o zip binário e o PNG ficam entregues no chat.
