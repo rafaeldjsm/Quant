@@ -1,0 +1,25 @@
+grupo,horizonte_pregoes,placebo,n_eventos,real_media_pct,placebo_mediana_pct,placebo_p5_pct,placebo_p95_pct,percentil_real,p_unilateral
+cluster 2+ cargos,21,datas aleatorias,427,-0.22,-0.58,-1.42,0.29,74.3,0.258
+cluster 2+ cargos,21,"datas aleatorias, queda parecida",427,-0.22,-0.72,-1.53,0.16,83.0,0.171
+cluster 2+ cargos,21,"datas aleatorias, mesmo ano",427,-0.22,-0.54,-1.32,0.28,73.0,0.271
+cluster 2+ cargos,21,"datas aleatorias, mesmo ano e queda parecida",427,-0.22,-0.26,-1.01,0.45,54.2,0.459
+cluster 2+ cargos,63,datas aleatorias,419,1.11,-1.67,-3.04,-0.24,99.9,0.002
+cluster 2+ cargos,63,"datas aleatorias, queda parecida",419,1.11,-1.43,-2.75,-0.11,99.9,0.002
+cluster 2+ cargos,63,"datas aleatorias, mesmo ano",419,1.11,-1.18,-2.5,0.18,99.9,0.002
+cluster 2+ cargos,63,"datas aleatorias, mesmo ano e queda parecida",419,1.11,-0.45,-1.46,0.54,99.7,0.004
+cluster 2+ cargos,126,datas aleatorias,403,0.17,-3.25,-5.14,-1.29,100.0,0.001
+cluster 2+ cargos,126,"datas aleatorias, queda parecida",403,0.17,-1.93,-3.81,-0.16,97.0,0.031
+cluster 2+ cargos,126,"datas aleatorias, mesmo ano",403,0.17,-1.86,-3.35,-0.46,98.8,0.013
+cluster 2+ cargos,126,"datas aleatorias, mesmo ano e queda parecida",403,0.17,-0.98,-2.19,0.3,93.4,0.067
+compra isolada 1 cargo,21,datas aleatorias,1394,0.22,-0.45,-0.93,0.01,99.3,0.008
+compra isolada 1 cargo,21,"datas aleatorias, queda parecida",1394,0.22,-0.41,-0.84,0.04,98.8,0.013
+compra isolada 1 cargo,21,"datas aleatorias, mesmo ano",1394,0.22,-0.53,-0.96,-0.1,99.8,0.003
+compra isolada 1 cargo,21,"datas aleatorias, mesmo ano e queda parecida",1394,0.22,-0.28,-0.66,0.06,98.9,0.012
+compra isolada 1 cargo,63,datas aleatorias,1354,-0.39,-1.33,-2.05,-0.57,97.7,0.024
+compra isolada 1 cargo,63,"datas aleatorias, queda parecida",1354,-0.39,-1.17,-1.86,-0.5,96.9,0.032
+compra isolada 1 cargo,63,"datas aleatorias, mesmo ano",1354,-0.39,-1.48,-2.23,-0.8,99.1,0.01
+compra isolada 1 cargo,63,"datas aleatorias, mesmo ano e queda parecida",1354,-0.39,-1.07,-1.63,-0.53,97.9,0.022
+compra isolada 1 cargo,126,datas aleatorias,1270,-1.27,-2.5,-3.6,-1.47,97.6,0.025
+compra isolada 1 cargo,126,"datas aleatorias, queda parecida",1270,-1.27,-2.1,-3.15,-1.12,92.4,0.077
+compra isolada 1 cargo,126,"datas aleatorias, mesmo ano",1270,-1.27,-2.78,-3.59,-1.87,99.8,0.003
+compra isolada 1 cargo,126,"datas aleatorias, mesmo ano e queda parecida",1270,-1.27,-1.84,-2.49,-1.18,91.7,0.084

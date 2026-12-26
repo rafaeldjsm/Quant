@@ -1,0 +1,5 @@
+Pacote completo de 2026-12-26 (pacote_completo_2026-12-26_v4.zip)
+Mudanças nesta rodada: clusters de insiders desde o dia exato da primeira compra (26/12/2026): entrada no fechamento do dia da compra, excesso contra BOVA11 +0,08%/+1,63%/+1,33% em 21/63/126 pregões na amostra cheia, compra na queda inclusive no dia 0 (-1,06%), placebo de datas aleatórias nas mesmas ações com controles de ano e queda parecida superado em 63 pregões (p=0,004) e não em 21 (p=0,458); medida de captura, não estratégia operável nem prova de informação privilegiada
+
+Regras: a fonte da verdade é o workspace do Muse; este zip é uma foto datada. Substitua o pacote anterior por este, não misture versões. Caches brutos (CVM/preços) ficam fora por serem regeneráveis.
+No GitHub sobem os arquivos de texto novos/alterados da rodada em laboratorio-backtests/, arquivo por arquivo; o zip binário e o PNG ficam entregues no chat.
