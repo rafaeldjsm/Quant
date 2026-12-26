@@ -1,0 +1,5 @@
+Pacote completo de 2026-12-26 (pacote_completo_2026-12-26.zip)
+Mudanças nesta rodada: teste da linha de acumulação do Tesouro Prefixado (26/12/2026): âncora fixa contra móvel, custos completos, veredito de empate com segurar e derrota sem a alta de 2021-2022; placar atualizado
+
+Regras: a fonte da verdade é o workspace do Muse; este zip é uma foto datada. Substitua o pacote anterior por este, não misture versões. Caches brutos (CVM/preços) ficam fora por serem regeneráveis.
+No GitHub sobem os arquivos de texto novos/alterados da rodada em laboratorio-backtests/, arquivo por arquivo; o zip binário fica entregue no chat.

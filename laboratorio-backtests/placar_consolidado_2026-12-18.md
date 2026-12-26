@@ -686,3 +686,35 @@ MGLU3, POMO4, MYPK3, GRND3, AUAU3. Composição vigente, retorno
 desconhecido; veredito histórico inalterado, nenhuma troca
 executada. Relatório `soma_votos_corte2026_2026-12-25.md`,
 script e CSVs `soma_votos_corte2026.*`.
+
+## Tesouro Prefixado: linha de acumulação (26/12/2026)
+
+Régua separada da de ações (renda fixa, outro benchmark); entra no
+placar para não ser citada sem critério e recorte. Dados oficiais do
+Tesouro Transparente, 04/01/2010 a 23/12/2026, prefixado sem cupom de
+~3 anos, caixa em Tesouro Selic, spread pelos PUs oficiais, custódia
+de 0,20% a.a. e IR regressivo a cada giro. Relatório
+`tesouro_linha_acumulacao_2026-12-26.md`, script e CSVs
+`tesouro_linha_acumulacao.*` (com robustez `_inicio2015` e
+`_inicio2020`).
+
+| Critério | Estratégia | CAGR líquido | Sem alta 2021–2022 | Excesso vs. segurar | Drawdown |
+|---|---|---:|---:|---:|---:|
+| Maior excesso vs. segurar, período cheio | Âncora fixa margem 2 p.p. (2 giros) | 8,94% | 9,20% | +0,10 p.p. | −2,72% |
+| Âncora móvel, melhor limiar | Limiar 10% (6 giros) | 8,93% | 9,55% | +0,09 p.p. | −6,00% |
+| Referência | Segurar rolando no vencimento | 8,84% | 10,22% | — | −14,65% |
+| Referência | Tesouro Selic | 8,50% | 8,69% | −0,34 p.p. | −0,19% |
+| Girar por qualquer desvio | Âncora fixa margem 0 (29 giros) | 8,28% | 8,42% | −0,56 p.p. | −4,36% |
+
+Veredito pelo maior excesso: empate prático das melhores variantes
+com segurar no período cheio e derrota clara sem o episódio de alta
+de 2021–2022 (segurar 10,22%, nenhuma variante acima de 9,55%). A
+variante vencedora muda com o dia de início (2015: fixa margem 0,5,
++0,30 p.p.; 2020: fixa reancorada margem 2, +0,94 p.p. vs. segurar
+mas só +0,33 p.p. vs. Selic), assinatura de parâmetro minerado. O
+ganho real da regra é defensivo: drawdown de −3% a −4% contra
+−14,65% do segurar, por passar a maior parte do tempo em Selic.
+Mesmo sem custos o giro não bate segurar (10,54% e 10,40% contra
+10,66%); o custo extra de girar é pequeno perto do custo de
+oportunidade de esperar fora do prefixado. Hipótese de retorno
+reprovada neste desenho, sem dinheiro real.
