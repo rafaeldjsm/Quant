@@ -1,0 +1,4 @@
+Pacote completo de 2026-12-27 (pacote_completo_2026-12-27.zip)
+Mudanças nesta rodada: placar consolidado atualizado rodadas 26-12
+
+Regras: a fonte da verdade é o workspace do Muse; este zip é uma foto datada. Substitua o pacote anterior por este, não misture versões. Caches brutos (CVM/preços) ficam fora por serem regeneráveis.

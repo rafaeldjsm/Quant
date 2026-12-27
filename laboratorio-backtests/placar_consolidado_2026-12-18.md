@@ -718,3 +718,59 @@ Mesmo sem custos o giro não bate segurar (10,54% e 10,40% contra
 10,66%); o custo extra de girar é pequeno perto do custo de
 oportunidade de esperar fora do prefixado. Hipótese de retorno
 reprovada neste desenho, sem dinheiro real.
+
+
+---
+
+# Rodadas da noite de 26/12/2026 (incorporado em 27/12/2026)
+
+## Régua comum das comparações de carteira
+
+- Walk-forward com rebalanceamentos de abril de 2020 a 2025, top 10, custos de 25 bps e retornos em CAGR geométrico.
+- Benchmark principal: BOVA11, com CAGR de 16,88% no período completo e 10,78% sem 2020.
+- Critério padrão de Rafael para “melhor”: maior excesso contra o benchmark, declarando recorte completo e sem 2020. Sharpe, beta, volatilidade e drawdown são ressalvas, não critério silencioso.
+- Modelo vigente do paper: GB em log(EV), CAGR de 31,40% e excesso de +14,52 p.p. no completo; sem 2020, CAGR de 10,54% e excesso de −0,23 p.p.
+
+## O que a noite decidiu
+
+| Teste | Completo: CAGR / excesso vs. BOVA11 | Sem 2020: CAGR / excesso | Leitura |
+|---|---:|---:|---|
+| GB vigente em log(EV) | 31,40% / +14,52 p.p. | 10,54% / −0,23 p.p. | Continua sendo o modelo do paper e o maior excesso no recorte completo. |
+| GB com variáveis eleitas sobre log(EV) | 18,94% / +2,06 p.p. | 3,66% / −7,12 p.p. | Não trocar. A eleição sobre nível escolheu escala: log de receita e log de liquidez com 11 de 12 votos; ROE caiu para 3. |
+| GB todo em EBIT/EV | 15,77% / −1,11 p.p. | 2,49% / −8,29 p.p. | Não adotar. Ficou atrás até do múltiplo puro sem 2020, que fez 5,98% e −4,80 p.p. |
+| GB em log(valor de mercado), sem corte | 30,65% / +13,77 p.p. | 11,55% / +0,77 p.p. | Candidato, não troca automática. É a primeira variante da família acima do BOVA11 sem 2020, mas com beta 2,15, volatilidade de 74,8% ao ano e seis variantes testadas na mesma rodada. |
+| GB em log(valor de mercado), só teto p90 | 25,61% / +8,73 p.p. | 11,41% / +0,63 p.p. | Também candidato. Preserva o sinal sem 2020 com beta menor, 1,59, mas perde no completo. |
+| GB em log(valor de mercado), corte p10–p90 | 12,41% / −4,47 p.p. | 1,31% / −9,47 p.p. | Não adotar. O corte simétrico remove justamente a cauda de small caps com desconto extremo. |
+
+## DCF: o que melhorou e o que ficou misto
+
+| Variante de DCF puro | Completo: CAGR / excesso | Sem 2020: CAGR / excesso | Leitura |
+|---|---:|---:|---|
+| WACC atual, sem convergência do ROC | 19,35% / +2,48 p.p. | 7,44% / −3,34 p.p. | Controle. |
+| Só beta setorial realavancado por Hamada | 20,88% / +4,01 p.p. | 8,67% / −2,11 p.p. | Única peça que melhorou os dois recortes. |
+| WACC completo, com custo da dívida da despesa financeira | 18,36% / +1,49 p.p. | 8,86% / −1,92 p.p. | Sinal misto: melhora sem 2020 e reduz risco, mas piora o completo. Adoção continua sendo decisão de Rafael. |
+| WACC atual com ROC convergindo para o WACC em 10 anos | 20,79% / +3,91 p.p. | 9,26% / −1,52 p.p. | Melhor DCF puro da noite nos dois recortes, mas ainda abaixo do GB vigente. |
+| WACC completo com ROC convergindo em 10 anos | 16,61% / −0,27 p.p. | 6,92% / −3,86 p.p. | A combinação tecnicamente mais completa não foi a de melhor ranking; resultado instável. |
+
+A simulação de comprar o top 10 do DCF completo com convergência em 10 anos em 30/12/2020 e segurar sem rebalancear até 23/12/2026 rendeu +52,2% no total, 7,28% ao ano, contra +43,3% e 6,20% ao ano do BOVA11. É ilustração de um único ponto de entrada, carregada por PETR4, não evidência para trocar o modelo.
+
+## Testes fora da régua de carteira
+
+- Insider clusters: a data real de entrega à CVM mudou quase nada em relação ao dia 10 assumido. Do dia exato da compra, o excesso médio foi de +0,08% em 21 pregões e +1,63% em 63; o placebo confirmou só em 63 pregões. Não é prova de informação privilegiada e não é operável no dia da compra.
+- Tesouro prefixado pela linha de acumulação: melhor variante líquida fez 8,94% ao ano contra 8,84% de segurar rolando; sem o episódio de alta de 2021–2022, segurar venceu. Benefício defensivo, não excesso robusto.
+
+## Decisões que continuam abertas
+
+1. Se o GB em log(valor de mercado), sem corte ou só com teto p90, vira um segundo experimento distinto. O paper não mudou.
+2. Se o custo da dívida específico por empresa entra no DCF, dado o sinal misto. O beta Hamada foi a peça consistente.
+3. Se vale rodar a variante com beta individual de cada empresa, que não foi testada; a discussão da noite foi sobre ruído e iliquidez desse beta.
+
+## Fontes conferidas
+
+- `eleicao_logev_modelo.csv`
+- `modelo_ebit_ev.csv`
+- `modelo_valor_mercado.csv`
+- `dcf_wacc_empresa.csv`
+- `dcf_roc_convergencia.csv`
+- `dcf_buyhold_2020.csv`
+- Pacote vigente da noite: `pacote_completo_2026-12-26_v9.zip`
