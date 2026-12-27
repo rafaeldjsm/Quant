@@ -774,3 +774,25 @@ A simulação de comprar o top 10 do DCF completo com convergência em 10 anos e
 - `dcf_roc_convergencia.csv`
 - `dcf_buyhold_2020.csv`
 - Pacote vigente da noite: `pacote_completo_2026-12-26_v9.zip`
+
+---
+
+# Rodada 27/12/2026 (noite): fade 6–15 com beta setorial Hamada
+
+Variante que faltava, pedido de Rafael (o que a literatura recomenda):
+fade anos 6–15, ROIC terminal = WACC, WACC só-beta (Ke com beta
+setorial Hamada medido no universo, Kd presumido 8% pós-imposto,
+pesos a mercado). Mesma régua: cortes abril 2020–2025, top10
+equiponderado por desconto equity, sem caixa, 25 bps, CAGR
+geométrico. BOVA11 16,88%/10,78% sem 2020; universo 14,70%/2,64%.
+
+| Modelo | Completo CAGR / exc. BOVA11 | Sem 2020 CAGR / exc. | Leitura |
+|---|---:|---:|---|
+| Fade 6–15 só-beta Hamada | 21,48% / +4,60 p.p. | 10,11% / −0,66 p.p. | Segundo DCF; abaixo do fade atual nos dois recortes. |
+| Fade 6–15 WACC atual | 22,69% / +5,81 p.p. | 11,57% / +0,80 p.p. | Melhor DCF puro; único acima do BOVA11 sem 2020. |
+| Fade 6–15 WACC completo | 15,10% / −1,77 p.p. | 9,13% / −1,65 p.p. | Kd contábil é a peça que derruba. |
+| Só-beta Hamada sem fade | 20,88% / +4,01 p.p. | 8,67% / −2,11 p.p. | Fade ajudou o só-beta (+0,60/+1,44). |
+| GB vigente log(EV) | 31,40% / +14,52 p.p. | 10,54% / −0,23 p.p. | Maior excesso completo; paper inalterado. |
+
+Veredito pelo maior excesso: nada troca. Relatório
+`dcf_fade_beta_hamada_2026-12-27.md`, script/CSV/PNG homônimos.
