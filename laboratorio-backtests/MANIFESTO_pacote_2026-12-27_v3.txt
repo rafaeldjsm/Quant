@@ -1,0 +1,4 @@
+Pacote completo de 2026-12-27 (pacote_completo_2026-12-27_v3.zip)
+Mudanças nesta rodada: DCF fade dez anos 6-15: fatia terminal 76%->48%, fade WACC atual 22,69%/11,57% sem 2020, ablações cliff/so-g/so-roc, gráfico e CSVs
+
+Regras: a fonte da verdade é o workspace do Muse; este zip é uma foto datada. Substitua o pacote anterior por este, não misture versões. Caches brutos (CVM/preços) ficam fora por serem regeneráveis.
