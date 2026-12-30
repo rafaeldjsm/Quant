@@ -1109,3 +1109,19 @@ barato, evidência não pede incluir no protocolo (jan/2027
 limiar +22,97 p.p., inativo na estreia). Detalhe em
 `descasamento_positivo_aprendizados.md`. Nada adotado,
 protocolo intacto.
+
+## Descasamento top10 limiar >10 p.p. (30/12/2026)
+
+Pedido de Rafael na sequência do filtro >0: top10 só com
+descasamento >10 p.p./ano, vaga fixa caixa 10%/ano e
+renormalizado. Limiar morde 6/112 pernas (abr/2016-17,
+mai-jun/2021, jan/2020, trimestral mai/2021); jan/2027
+inativo (+22,97). Excesso BOVA11 completo/sem 1ª perna:
+abril idêntico +14,21/+3,56; longa +7,81/+8,92 vaga e
++9,05/+9,86 renorm vs +10,54/+10,14 sem filtro, pré-2020
+−0,73/+2,08 vs +5,51; trimestral +14,80/+13,93 vaga vs
++13,75/+12,84; janeiro +12,76/+14,14 vs +12,04/+14,15;
+média 12 meses +5,89/+1,37 vaga vs +5,70/+1,23. Leitura:
+ajuda em queda, atrapalha em alta, ganho médio dentro do
+ruído; evidência não pede incluir no protocolo. Detalhe em
+`descasamento_maior10_aprendizados.md`. Nada adotado.
