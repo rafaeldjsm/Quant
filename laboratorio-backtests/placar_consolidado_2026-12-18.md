@@ -1038,3 +1038,24 @@ repetem (janela, não método); outubro pior janela. 5-6
 carteiras/janela, janelas sobrepostas. Detalhe em
 `ttm_julho_outubro_aprendizados.md`. Nada adotado, paper e
 pré-registros intactos.
+
+## TTM anual 12 meses de entrada (30/12/2026)
+
+Pedido de Rafael: todos os meses, mesmo desenho TTM anual
+variante B, corte dia 15, janelas 6 carteiras
+15/mês/2020-15/mês/2026 (jul/out deslocados um ano vs rodada
+anterior; jan/abr ponte idêntica). Excesso vs BOVA11 da
+janela, completo/sem 1ª perna, médias dos 12 meses:
+descasamento +5,70/+1,23 (positivo 10/12 e 8/12; contra
+universo +10,35/+8,99, positivo 12/12 nos dois recortes),
+consenso -1,69/-5,04 (3/12 e 2/12), agressiva -2,53/-4,80,
+agressiva+D3 -2,26/-4,47, GB EV -2,88, GB VM -3,25, tilt
+-2,13 completo. Outubro não é vale isolado: set/nov/dez tão
+ruins para consenso/agressiva (consenso completo -2,39/-3,32/
+-4,55/-4,03); padrão é entrada de 2º semestre pior para a
+família GB (consenso 1S -0,01 vs 2S -3,38; agressiva +1,95
+vs -7,00 completo), descasamento sem vale em outubro
+(+2,18/+0,22), meses ruins jun/jul. Janelas sobrepostas,
+5-6 carteiras, benchmark próprio por janela. Detalhe em
+`ttm_12meses_aprendizados.md`. Nada adotado, paper e
+pré-registros intactos.
