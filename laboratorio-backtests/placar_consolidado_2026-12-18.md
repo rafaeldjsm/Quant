@@ -1139,3 +1139,30 @@ IBOV 9,35, S&P BRL 19,88. sr_fouquet votado nov/2018-dez/2023
 com retorno IBOV -0,10 mês e defasagens nulas; atividade segue
 ciclo próprio. Detalhe em `cafi_auditoria_aprendizados.md`.
 Nada adotado, nada postado.
+
+## Planilhas valuation Pense Rico (30/12/2026)
+39 planilhas de 480termopile/sr_fouquet copiadas ao Drive do Rafael e
+extraídas em JSON (45.985 fórmulas) ao Quant2 privado. FCFF Damodaran
+10a + perpetuidade ROC/reinvestimento e retornos excedentes p/
+financeiras; erros de fórmula catalogados (ano omitido, desconto não
+acumulado, múltiplos duplicados, cotação ao vivo em modelo datado).
+Teste proxy residual fade ROE→Ke Hamada 27,32/9,77 sem2020, excesso
++10,45/-1,00; FCFF vendas/capital 17,25/1,67. Não desloca líderes.
+Detalhe em `analise_planilhas_valuation_aprendizados.md`. Nada adotado.
+
+## PEG de Rafael log(1+g·P/L)/log(1+g) (30/12/2026)
+
+Variante do post dele no Pense Rico, top10 menor melhor,
+g=cresc. exponencial lucro, P/L<=0 fora dos métodos de P/L,
+g<=0 fora dos PEG (cobertura ~62% abril, ~50% jan/trim).
+Excesso BOVA11 completo/sem 1ª perna: abril PEG Rafael
++4,27/-4,69, clássico +5,01/-4,27, P/L -0,60/-10,02, Graham
++4,88/-4,72; longa +5,48/+4,74 vs clássico +3,82/+2,93 e
+Graham +8,00/+8,65, pré-2020 +7,21 vs +2,18/+12,54;
+trimestral +6,24/+6,21 vs +7,09/+6,91; janeiro +7,88/+8,85
+vs clássico +12,07/+14,86; média 12 meses -0,49/-4,70 vs
++1,36/-2,92. Hierarquia PEG>>P/L>>Graham não se confirma
+(Graham vence longa/abril, PEGs vencem jan/trim, P/L pior);
+log comprime prêmio de crescimento e perde do clássico fora
+da longa. Não desloca descasamento/consenso. Detalhe em
+`peg_rafael_aprendizados.md`. Nada adotado.
