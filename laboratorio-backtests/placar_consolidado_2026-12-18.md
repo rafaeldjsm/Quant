@@ -1093,3 +1093,19 @@ conferíveis (MOTV3 dívida/PL 2,09; HAPV3/DASA3 margem
 negativa, um critério cada). Rascunho de voto em
 `cafi_voto_janeiro2027_descasamento_top8.md`, nada postado.
 Detalhe em `descasamento_top8_aprendizados.md`.
+
+## Descasamento top10 só positivo (30/12/2026)
+
+Pedido de Rafael: top10 filtrado descasamento > 0, leituras
+vaga fixa com caixa a 10%/ano e renormalizado entre
+positivos, todas as janelas. Resultado: filtro ativo 1 vez
+em 112 pernas (abril/2016, n=23, 7 positivos); 12 meses,
+trimestral, janeiro e abril 2020-2026 idênticos ao top10
+sem filtro (caixa médio 0%). Longa 2016-2026 piora:
+completo +10,54 top10 vs +8,82 vaga vs +9,05 renormalizado;
+pré-2020 +5,51 vs +1,55 vs +2,08. Leitura: filtro
+redundante, ranking já seleciona positivos; como trava é
+barato, evidência não pede incluir no protocolo (jan/2027
+limiar +22,97 p.p., inativo na estreia). Detalhe em
+`descasamento_positivo_aprendizados.md`. Nada adotado,
+protocolo intacto.
