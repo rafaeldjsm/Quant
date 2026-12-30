@@ -1125,3 +1125,17 @@ média 12 meses +5,89/+1,37 vaga vs +5,70/+1,23. Leitura:
 ajuda em queda, atrapalha em alta, ganho médio dentro do
 ruído; evidência não pede incluir no protocolo. Detalhe em
 `descasamento_maior10_aprendizados.md`. Nada adotado.
+
+## Auditoria CAFI Pense Rico (30/12/2026)
+
+Reconstrução dos votos do tópico 93 (5.597 posts, API pública),
+dez/2016-nov/2026, top8 ponderado por votos, custo 25 bps/giro.
+Validação 7,44/8 vs oficial textual desde nov/2018; 2016-2018
+subconta votos do fórum InfoMoney. CAGR sem/com custo: completa
+CAFI 19,60/17,22, cadu 15,31/14,66, IBOV 11,16, S&P BRL 18,31,
+CDI 9,34; confiável 2019+ CAFI 17,20/15,13, cadu 9,39/9,05,
+IBOV 9,35, S&P BRL 19,88. sr_fouquet votado nov/2018-dez/2023
+12,54/12,03 vs IBOV 8,65. Votantes pico 74 mar/2020, correlação
+com retorno IBOV -0,10 mês e defasagens nulas; atividade segue
+ciclo próprio. Detalhe em `cafi_auditoria_aprendizados.md`.
+Nada adotado, nada postado.
