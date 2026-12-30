@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comparação de todos os modelos do laboratório com a mesma régua.
 
-Pedido registrado em (15/12/2026): sempre comparar contra o buy & hold da
+Pedido do Rafael (15/12/2026): sempre comparar contra o buy & hold da
 própria carteira E contra o IBOV (aqui, BOVA11 como proxy negociável).
 
 Régua única:

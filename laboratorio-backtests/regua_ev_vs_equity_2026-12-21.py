@@ -1,6 +1,6 @@
 """Régua de ranking: desconto de EV x desconto de equity (21/12/2026).
 
-Pergunta (proposta registrada): ordenar o top 10 por
+Pergunta (proposta de Rafael): ordenar o top 10 por
 Desconto % = (EV estimado - EV real) / EV real, em vez da régua
 histórica do backtest/paper, desconto de equity =
 equity estimado / valor de mercado - 1, muda o resultado?
@@ -176,7 +176,7 @@ def preparar() -> pd.DataFrame:
     for nome, (_, coluna) in MODELOS.items():
         equity_est = (1 + prev[coluna]) * prev["valor_mercado"]
         ev_est = equity_est + prev["divida_liquida"]
-        # Fórmula adotada, sem atalho:
+        # Fórmula de Rafael, sem atalho:
         prev[f"desc_ev_{nome}"] = ev_est / prev["ev"] - 1
         prev[f"desc_eq_{nome}"] = prev[coluna]
         print(f"{nome}: equity estimado <= 0 em "

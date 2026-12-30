@@ -1,6 +1,6 @@
 """Fibonacci sistematizado nas escolhas do Gradient Boosting.
 
-Ideia registrada em (18/12/2026): tirar a arbitrariedade do desenho
+Ideia de Rafael (18/12/2026): tirar a arbitrariedade do desenho
 manual. Topo e fundo são máxima/mínima de 60 pregões; a linha de
 retração é topo - nível*(topo-fundo). Compra quando o preço cruza
 a linha para cima em tendência (acima da EMA 50), sai se perder
@@ -40,7 +40,7 @@ def sinal_fibonacci(close: pd.Series, nivel: float = 0.618,
 
 if __name__ == "__main__":
     previsoes = pd.read_csv(
-        "../notebooks-fundamentalistas/"
+        "/home/hatch/workspace/your_files/notebooks-check/"
         "valor_intrinseco_previsoes.csv")
     escolhas = {ano: grupo.nlargest(10, "desconto_ev_gradient_boosting")
                 ["stock"].tolist()

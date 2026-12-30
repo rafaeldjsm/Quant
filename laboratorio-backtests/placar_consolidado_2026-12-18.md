@@ -796,3 +796,221 @@ geométrico. BOVA11 16,88%/10,78% sem 2020; universo 14,70%/2,64%.
 
 Veredito pelo maior excesso: nada troca. Relatório
 `dcf_fade_beta_hamada_2026-12-27.md`, script/CSV/PNG homônimos.
+
+## Três melhores estratégias fundamentalistas (registro de Rafael, 27/12/2026)
+
+Critério: maior excesso contra BOVA11, recorte completo e sem 2020.
+
+1. Descasamento preço-lucro por taxa suavizada: 31,52% CAGR, +14,65 p.p.; sem 2020 11,05%, +0,27 p.p.
+2. GB evoluído log(EV), vigente no paper: 31,40%, +14,52 p.p.; sem 2020 10,54%, -0,23 p.p.
+3. GB log(valor de mercado) sem corte: 30,65%, +13,77 p.p.; sem 2020 11,55%, +0,77 p.p. (uma de seis variantes testadas).
+4. Consenso top10 em ao menos 2 das três acima (27/12/2026): 35,83% CAGR, +18,95 p.p.; sem 2020 13,67%, +2,90 p.p.; n médio 8, beta 2,47, vol 90,9%. Melhor excesso nos dois recortes; risco e concentração maiores; seleção na mesma janela.
+
+---
+
+# Rodada 28/12/2026: escores abr/2026 e análise atualizada
+
+Pedido de Rafael: gerar escores do corte abr/2026 (DFP 2025, 70
+empresas) dos 17 métodos e atualizar a análise com a carteira
+desde abr/2026 até 23/12/2026. Scripts `escores_2026.py` e
+`analise_atualizada_2026.py`; CSVs `escores_2026*.csv`,
+`analise_atualizada_2026_*.csv`. Consenso validado contra
+`consenso_corte2026_escores.csv`: 7 papéis (ALLD3, RIAA3, CASH3,
+HAPV3, MGLU3, CSED3, TASA4). Correção declarada: RAIZ55 passou a
+fator de cotação 100 em 03/11/2026 sem ajuste no yfinance; preços
+posteriores divididos por 100 (sem isso, GB log(VM) e P/B
+mostravam +180% fictícios no período).
+
+Carteira abr/2026 até 23/12/2026 (0,69 ano, equiponderada, custo
+inicial 25 bps, proventos reinvestidos): BOVA11 -15,26%, universo
+2026 equiponderado -18,98%. Só 4 de 17 métodos acima do BOVA11:
+reverse DCF folga -6,92% (+8,34 p.p.), FCF yield ciclo -6,93%
+(+8,32), DCF fade 6-15a -10,72% (+4,54), qualidade persistente
+-11,18% (+4,08). Consenso -22,84% (-7,58 p.p.), GB log(EV)
+-20,19%, descasamento -25,76%, P/B barato -36,46% e GB log(VM)
+-32,79% na lanterna. Período parcial e fora da amostra do
+backtest: leitura é de realização, não de seleção de método.
+
+Buy-and-hold vs rebalanceamento com seleção nova abr/2026 na
+última perna: voltam a ser quatro os métodos parados que batem o
+giro nas duas janelas (earnings yield, P/B barato, qualidade
+persistente, qualidade checklist), como na comparação anterior
+sem escore 2026. Consenso girando: CAGR 26,58% na janela 2020 e
+6,93% na janela 2021 (antes 22,93%/3,31% com a carteira de
+abr/2025 esticada); os 13,67% sem 2020 registrados são a régua
+anual abr/2021-abr/2026, sem a perna de 2026 (-22,84%).
+
+## Pré-registro momentum + GB log(EV) (28/12/2026)
+
+Variante A da folha de decisão de momentum pré-registrada por decisão
+de Rafael como experimento (`PREREGISTRO_MOMENTUM_GB_LOG_EV_2027.md`):
+soma de ranks momentum 12-1 + desconto GB log(EV), top10
+equiponderado, corte 15/04/2027, 25 bps sobre giro, sucesso = excesso
+positivo contra BOVA11 e universo em 2027-2028, FAIL como FAIL.
+Histórico 31,46%/ano (+14,59 p.p. vs BOVA11), sem 2020 16,47%
+(+5,69 p.p.); teste nulo final com seleção entre 7 variantes cobrada:
+p = 0,694 cheio e 0,420 sem 2020, efeito não demonstrado. Filtro
+momentum > 0 no consenso não congelado. Consenso pré-registrado e
+paper inalterados.
+
+---
+
+# Rodada 29/12/2026: métodos do Bredda ainda não testados (segunda passagem)
+
+Pedido de Rafael, hipóteses §2.1–2.9 de `bredda_segunda_passagem.md`.
+Script `bredda_metodos_novos.py`, CSVs e aprendizados
+`bredda_metodos_novos_aprendizados.md`. Mesma régua: cortes abril
+2020–2025, top10 equiponderado salvo desenho declarado, 25 bps
+giro, CAGR geométrico. BOVA11 16,88%/10,78% sem 2020; universo
+14,70%/2,64%; consenso referência 35,83%/13,67%.
+
+| Método | Completo / exc. | Sem 2020 / exc. | Leitura |
+|---|---:|---:|---|
+| TIR Bredda g=5% top10 | 16,83% / −0,05 | 0,55% / −10,23 | Atrás do BOVA11; Spearman 0,848 com TIR DCF reverso, mesmo sinal, roupa pior. |
+| Bússola TIR no consenso | = consenso | = consenso | Exposição sempre 100% (TIR mediana 15,3–31,5%); não discrimina. |
+| TIR+duration | = TIR | = TIR | Proxy 1/(TIR−g) monotônica na TIR: desempate tautológico, desenho insuficiente. |
+| Payout×vol tilt consenso | 29,78% / +12,91 | 7,63% / −3,15 | Mecanismo de 40 anos não aparece em 6; piora consenso. |
+| Schloss defensiva barata | 18,69% / +1,81 | 11,59% / +0,82 | Achado defensivo: beta 0,75, vol 26,6%, DD anual −4,2%. |
+| Agressiva cap15%+caixa | 39,97% / +23,09 | 15,48% / +4,70 | Vs 20% puro 46,24%/16,72% (régua até abr/2026): troca retorno por metade do DD. |
+| Consenso + FCF>0 | 32,86% / +15,98 | 11,28% / +0,50 | Filtro de caixa custa excesso, n cai a 4,8. |
+| Consenso bienal | 25,96% / +9,08 | 3,83% / −6,95 | Consenso depende do giro anual. |
+
+Não rodados: fluxo contrarian (2.6) e macro/Treasury (2.7), exigem
+pré-registro, nulo de timing e séries point-in-time ausentes.
+Veredito pelo maior excesso: nada desloca o consenso nem os líderes
+atualizados; nada adotado, paper inalterado.
+
+---
+
+# Rodada 29/12/2026 (noite): filtro de deterioração
+
+Hipótese de Rafael: melhores modelos retirando empresas em
+deterioração. Definições mecânicas declaradas antes do resultado:
+D1 crescimento exponencial do lucro < 0; D2 = D1 + margem líquida
+caindo; D3 = lucro < metade do de 2 exercícios antes ou prejuízo
+após lucro. Filtro antes da seleção, próximo do ranking entra.
+Script `filtro_deterioracao.py`, aprendizados
+`filtro_deterioracao_aprendizados.md`. Mesma régua, BOVA11
+16,88%/10,78% sem 2020.
+
+| Modelo (completo/sem 2020) | Sem filtro | D1 | D2 | D3 |
+|---|---:|---:|---:|---:|
+| Consenso 2/3 | 35,83/13,67 | 25,80/5,14 | 28,06/5,92 | 34,63/12,47 |
+| Agressiva top5 | 46,24/16,72 | 42,42/13,07 | 40,92/11,65 | 49,55/19,90 |
+| Descasamento | 31,52/11,05 | = | = | 30,77/10,29 |
+| GB log(EV) | 31,40/10,54 | 23,41/3,72 | 25,95/5,07 | 28,37/7,50 |
+| GB log(VM) | 30,65/11,55 | 24,00/4,78 | 24,52/5,30 | 28,45/9,30 |
+| Tilt accruals | 37,15/15,81 | 28,88/8,96 | 35,02/13,66 | 36,17/14,83 |
+
+Veredito: filtrar deterioração piora quase tudo — o desconto mora
+nas empresas cujo lucro caiu. Descasamento já é o filtro (D1/D2 não
+mudam o top10 dele). D3 é cirúrgico (custa pouco, ajuda a agressiva)
+mas é 1 célula entre 18 comparações, definição escolhida depois de
+ver a carteira atual: hipótese fora da amostra, não conclusão.
+Corte 2026: D1 tira HAPV3+TASA4; D2/D3 tiram só TASA4. Nada adotado,
+paper inalterado.
+
+---
+
+# Rodada 29/12/2026 (noite): combinações acumuladas do filtro de deterioração
+
+Pedido de Rafael: D1+D3, D2+D3 e D1+D2+D3 acumulados (união).
+Correção de lógica declarada: D2 está contido em D1, logo
+D1+D2+D3 = D1+D3 (D2 redundante na união), não variante nova.
+Script `filtro_deterioracao_combinacoes.py`, tabela completa
+`filtro_deterioracao_combinacoes.md`. Mesma régua, BOVA11
+16,88%/10,78% sem 2020, universo 14,70%/2,64%.
+
+| Modelo (completo/sem 2020) | Sem filtro | D3 isolado | D1+D3 | D2+D3 |
+|---|---:|---:|---:|---:|
+| Agressiva top5 | 46,24/16,72 | 49,55/19,90 | 40,98/11,70 | 39,48/10,28 |
+| Consenso 2/3 | 35,83/13,67 | 34,63/12,47 | 26,64/5,98 | 26,94/4,81 |
+| Descasamento | 31,52/11,05 | 30,77/10,29 | = D3 | = D3 |
+| GB log(EV) | 31,40/10,54 | 28,37/7,50 | 23,96/4,27 | 24,59/3,71 |
+| GB log(VM) | 30,65/11,55 | 28,45/9,30 | 24,34/5,12 | 24,40/5,18 |
+| Tilt accruals | 37,15/15,81 | 36,17/14,83 | 28,35/8,43 | 32,71/11,33 |
+
+Veredito: acumular piora em todos os modelos contra sem filtro e
+contra o D3 isolado; o ganho da agressiva com D3 não sobrevive à
+soma com D1/D2. Corte 2026: D1+D3 = D1 no consenso/agressiva
+(saem HAPV3+TASA4, agressiva troca HAPV3 por CSED3); D2+D3 = D2
+(sai só TASA4, agressiva inalterada). Viés acumulado: 36 células
+na mesma janela. Nada adotado, paper inalterado.
+
+## TTM trimestral (30/12/2026)
+
+Refação com janela móvel de 12 meses via ITRs, cortes trimestrais
+15/abr, 20/mai, 20/ago, 20/nov, fundamento point-in-time por
+DT_RECEB, custo 25 bps/giro, abr/2020-abr/2026. BOVA11
+16,88%/10,78% sem 2020; universo TTM 11,36%/1,43%.
+
+| Método TTM | CAGR completo/sem 2020 | Exc. BOVA completo/sem 2020 |
+|---|---:|---:|
+| Descasamento | 30,63/14,15 | +13,75/+3,37 |
+| Consenso 2/3 | 25,63/16,11 | +8,75/+5,33 |
+| Agressiva top5 | 22,80/15,52 | +5,93/+4,74 |
+| Agressiva+D3 | 21,82/14,30 | +4,95/+3,52 |
+| GB log(EV) | 17,92/8,06 | +1,04/-2,71 |
+| GB log(VM) | 17,77/10,65 | +0,89/-0,13 |
+| Tilt accruals | 18,97/7,21 | +2,09/-3,57 |
+
+Leitura: TTM não supera o anual no completo, supera sem 2020 no
+consenso/descasamento com beta/vol muito menores, em parte
+mecânica do rebalanceamento trimestral equiponderado. Universo
+maior e features faltantes confundem a comparação; ponte anual e
+auditoria em `ttm_aprendizados.md`. Corte nov/2026 consenso:
+HAPV3, AMOB3, GMAT3, ESPA3, USIM5. Nada adotado, paper e
+pré-registros intactos, nada ao GitHub.
+
+## TTM anual em janeiro (30/12/2026)
+
+Variante de Rafael: fundamento TTM, rebalanceamento anual em
+15/jan (documento mais recente = ITR 3T do ano anterior),
+jan/2020-jan/2026, sem 2020 = jan/2021-jan/2026, custo
+25 bps/giro. BOVA11 na janela de janeiro 6,38%/7,02% sem 2020
+(janela deslocada vs abril; comparar excesso declarando).
+Duas variantes de treino GB: (A) só janeiros anteriores,
+amostra pequena; (B) todo painel TTM anterior.
+
+| Método | CAGR jan (A) | CAGR jan (B) | Exc. BOVA (B) |
+|---|---:|---:|---:|
+| Descasamento | 18,41/21,17 | idem | +12,04/+14,15 |
+| Consenso 2/3 | 3,42/10,12 | 15,01/18,99 | +8,63/+11,97 |
+| Agressiva top5 | 1,35/4,49 | 12,01/16,88 | +5,64/+9,86 |
+| Agressiva+D3 | 1,35/4,49 | 11,83/16,65 | +5,45/+9,63 |
+| GB log(EV) | -1,83/2,19 | 9,22/10,63 | +2,85/+3,61 |
+| GB log(VM) | 3,61/9,55 | 10,13/13,01 | +3,75/+5,99 |
+| Tilt accruals | 4,40/7,40 | 7,87/11,02 | +1,49/+4,00 |
+
+Leitura: janeiro sem 2020 lidera em excesso (descasamento e
+consenso B) com giro ~1,5/ano contra ~5/ano do trimestral;
+completo atrás do anual de abril por janela (jan/2020 entra
+antes da queda). Resultado sensível ao treino GB e à perna
+2025 (+75% a +91%). Corte jan/2027 simulado (28/12/2026):
+consenso B VULC3, RIAA3, AZZA3, BRST3, HAPV3, MDIA3, USIM5;
+agressiva B top5 sem MDIA3/USIM5; D3 não retira nenhum.
+Detalhe em `ttm_janeiro_aprendizados.md`. Nada adotado, paper
+e pré-registros intactos, nada ao GitHub.
+
+## Descasamento preço-lucro janela longa (30/12/2026)
+
+Pedido de Rafael: vários anos. Base DFP+ITR 2011-2026 da
+rodada TTM; primeiro corte honesto abr/2016 (5 DFPs
+2011-2015 + preço 4a). Anual 10 carteiras abr/2016-abr/2026;
+TTM trimestral 40 cortes. Top10 equiponderado, 25 bps/giro,
+CAGR geométrico. Ponte janela 2020-2026: anual 31,08% vs
+registrado 31,52%; trimestral 30,60% vs 30,63%.
+
+| Desenho | Completo | Pré-2020 | Sem 2020 |
+|---|---:|---:|---:|
+| Anual abril | 24,67 (+10,54 vs BOVA) | 15,63 (+5,51) | 14,34 (+3,56) |
+| TTM trimestral | 20,95 (+6,83) | 7,81 (-2,32) | 14,15 (+3,37) |
+
+BOVA11 14,13/10,12/10,78. Excesso vs universo pré-2020:
+anual +1,41 p.p., trimestral -6,83 p.p. Leitura: fora da
+janela explorada o excesso é modesto e o trimestral perde;
+o grande excesso mora em 2020 (+159,6%) e 2025.
+Sobrevivência infla o passado (universo atual, n válido 23
+em 2016); sensibilidades sem clip/5 pontos em
+`descasamento_longo_aprendizados.md`. Nada adotado, paper e
+pré-registros intactos, nada ao GitHub.

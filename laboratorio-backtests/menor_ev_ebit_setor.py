@@ -1,7 +1,7 @@
 """Menor EV/EBIT por setor, uma empresa por setor, anual."""
 import numpy as np, pandas as pd, yfinance as yf
 from ema_crossover import portfolio_metrics
-prev = pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 print(prev.columns.tolist())
 
 painel = prev[(prev.ano >= 2020) & (prev.ano <= 2025)].copy()

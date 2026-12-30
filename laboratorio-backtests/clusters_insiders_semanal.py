@@ -51,17 +51,14 @@ from pathlib import Path
 
 import pandas as pd
 
-# GB top 10 vigente do paper (desconto % de EV, decisão de 22/12/2026).
+# Consenso 2/3 vigente no paper (decisão de Rafael em 28/12/2026).
 # CNPJ conferido em notebooks-check/corte_2026_corrigido.csv.
 # Atualizar manualmente a cada novo corte (próximo: abril/2027).
 TOP10: dict[str, str] = {
     "ALLD3": "20.247.322/0001-47",  # Allied Tecnologia
     "RIAA3": "08.402.943/0001-52",  # Guararapes Confecções
     "CASH3": "14.110.585/0001-07",  # Méliuz
-    "LJQQ3": "96.418.264/0218-02",  # Lojas Quero-Quero
     "HAPV3": "05.197.443/0001-38",  # Hapvida
-    "AUAU3": "53.153.938/0001-08",  # União Pet (Petz + Cobasi)
-    "POSI3": "81.243.735/0001-48",  # Positivo Tecnologia
     "CSED3": "62.984.091/0001-02",  # Cruzeiro do Sul Educacional
     "TASA4": "92.781.335/0001-02",  # Taurus Armas
     "MGLU3": "47.960.950/0001-21",  # Magazine Luiza

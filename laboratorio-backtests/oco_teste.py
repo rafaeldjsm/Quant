@@ -1,6 +1,6 @@
 """Teste completo da estrategia ombro-cabeca-ombro (OCO de topo).
 
-Pergunta registrada em 23/12/2026: a figura OCO, detectada
+Pergunta de Rafael em 23/12/2026: a figura OCO, detectada
 matematicamente com parametros fixos declarados antes, preve queda
 apos o rompimento da linha de pescoco nas 70 empresas do universo,
 abr/2020-abr/2026, precos ajustados do yfinance?
@@ -187,7 +187,7 @@ def resumo(ev: pd.DataFrame, placebo: pd.DataFrame) -> pd.DataFrame:
 
 if __name__ == "__main__":
     universo = pd.read_csv(
-        "../notebooks-fundamentalistas/"
+        "/home/hatch/workspace/your_files/notebooks-check/"
         "corte_2026_corrigido.csv")
     tickers = universo["stock"].tolist()
     print(f"{len(tickers)} empresas")
@@ -197,7 +197,7 @@ if __name__ == "__main__":
     tab = resumo(ev, pl)
     pd.set_option("display.width", 200)
     print(tab.round(3).to_string(index=False))
-    tab.to_csv(""
+    tab.to_csv("/home/hatch/workspace/your_files/backtest-lab/"
                "oco_teste.csv", index=False)
-    ev.to_csv(""
+    ev.to_csv("/home/hatch/workspace/your_files/backtest-lab/"
               "oco_teste_eventos.csv", index=False)

@@ -1,6 +1,6 @@
 # Ajuste do paper e das carteiras para seleções corrigidas — 21/12/2026
 
-Decisão registrada em 21/12/2026 às 17:34, após a auditoria preço x
+Decisão de Rafael em 21/12/2026 às 17:34, após a auditoria preço x
 ações do painel de treino
 (`auditoria_painel_preco_acoes_2026-12-21.md`) e a folha de decisão
 (`~/workspace/proactivity/decisao_paper_selecao_corrigida_2026-12-21.md`).

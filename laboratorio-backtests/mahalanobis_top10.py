@@ -1,7 +1,7 @@
 """Distância de Mahalanobis entre as 10 do paper, covariância do universo 2026."""
 import numpy as np, pandas as pd
 from scipy.spatial.distance import mahalanobis
-df=pd.read_csv('../notebooks-fundamentalistas/corte_2026_novo_modelo.csv')
+df=pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/corte_2026_novo_modelo.csv')
 top=['ALLD3','RAIZ55','LJQQ3','HAPV3','JALL3','POSI3','JSLG3','RIAA3','BRAV3','BRST3']
 feats=['roe','div_liq_ebit','log_receita','log_liquidez','mrg_ebit','cresc_receita','dy','div_bruta_patrimonio','earnings_yield']
 X=df[feats].replace([np.inf,-np.inf],np.nan)

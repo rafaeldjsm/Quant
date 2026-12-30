@@ -1,6 +1,6 @@
 """Varredura diária da cauda de canguru em todo o universo.
 
-Ideia registrada em (19/12/2026): sinal raro no top 10 pode virar
+Ideia de Rafael (19/12/2026): sinal raro no top 10 pode virar
 carteira se varrermos todas as empresas disponíveis. Vaga de 10%
 por sinal até acabar o saldo, prazo de 3 pregões, stop no meio
 do pavio, caixa a 10%/ano, custo de 10 bps.
@@ -11,7 +11,7 @@ from ema_crossover import portfolio_metrics
 
 import sys
 PESO = float(sys.argv[1]) if len(sys.argv) > 1 else 0.10
-corte = pd.read_csv('../notebooks-fundamentalistas/corte_2026.csv')
+corte = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/corte_2026.csv')
 universo = sorted(corte.stock.unique())
 print('universo:', len(universo), 'empresas')
 bruto = yf.download([f'{t}.SA' for t in universo] + ['BOVA11.SA'],

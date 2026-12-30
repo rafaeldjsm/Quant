@@ -6,7 +6,7 @@ antes de qualquer decisão (ver `investigacao_alld3_2026-12-21.md`).
 
 ## Conclusão primeiro
 
-Critério padrão adotado: **maior excesso vs BOVA11**, CAGR geométrico,
+Critério padrão de Rafael: **maior excesso vs BOVA11**, CAGR geométrico,
 top 10 equiponderado, cortes de abril 2020-2025 walk-forward, custo de
 25 bps sobre o giro, painel corrigido preço×ações.
 
@@ -34,7 +34,7 @@ top 10 equiponderado, cortes de abril 2020-2025 walk-forward, custo de
 
 Antes de olhar a régua EV, a régua equity foi reproduzida a partir das
 previsões walk-forward salvas da cadeia corrigida
-(`notebooks-fundamentalistas/valor_intrinseco_previsoes_corrigido.csv`, saída de
+(`notebooks-check/valor_intrinseco_previsoes_corrigido.csv`, saída de
 `reexecutar_cadeia_corrigida.py` sobre o painel corrigido). Desvios
 contra o publicado (placar consolidado e `campeao_sem2020_2026-12-21.md`),
 tolerância 0,05 p.p.: GB base 25,25%/6,05%/excesso +8,37 (desvios
@@ -52,7 +52,7 @@ Método sem retreino: o treino continua log(EV) com hiperparâmetros
 fixos; o EV estimado é recuperado por identidade exata do desconto de
 equity gravado, `EV estimado = (1 + desconto_equity) × valor de mercado
 + dívida líquida`, e `desconto_EV = EV estimado / EV real − 1`
-(fórmula adotada). Equivalentemente,
+(fórmula de Rafael). Equivalentemente,
 `desconto_EV = desconto_equity × valor de mercado / EV real`: empresa
 alavancada (dívida líquida > 0) tem o desconto de equity amortecido na
 régua EV; empresa com caixa líquido, amplificado. É esse fator, e só
@@ -141,13 +141,14 @@ justamente o evoluído, 1,99 → 2,18).
    (o mais perto é o evoluído, −0,23 p.p.); contra o universo, todos
    batem nos dois recortes. O excesso completo continua concentrado
    em 2020.
-4. A favor da régua EV, fora do backtest: é a fórmula proposta para leitura (percentual sobre o EV, denominador que não
+4. A favor da régua EV, fora do backtest: é a fórmula que Rafael
+   propôs para leitura (percentual sobre o EV, denominador que não
    explode com alavancagem) e remove um prêmio mecânico a empresas
    muito alavancadas no topo do ranking. Contra: trocar a régua do
    paper muda a seleção de 2026 (saem JALL3/BRAV3, entram AUAU3/MGLU3
    no evoluído, conforme a investigação ALLD3) sem que este estudo
    diga nada sobre esses nomes especificamente.
-5. Decisão de trocar ou não a régua do paper/painel é registrado; este
+5. Decisão de trocar ou não a régua do paper/painel é de Rafael; este
    estudo só remove o obstáculo metodológico ("reexecutar o backtest
    nessa régua antes de mexer no paper" — feito, com validação).
 

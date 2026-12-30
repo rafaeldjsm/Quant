@@ -8,7 +8,7 @@ a melhor técnica entre as candidatas que foram comparadas no
 laboratório? Quem escolhe o vencedor depois do fato infla
 qualquer p-valor; este script cobra esse preço.
 
-Candidatas confirmadas em 21/12/2026, todas como
+Candidatas confirmadas por Rafael em 21/12/2026, todas como
 filtro de exposição diária sobre o mesmo GB top 10 anual
 (cortes de abril 2020-2025, vaga de 10% por papel, caixa a
 10%/ano, custo de 10 bps por mudança de exposição):
@@ -33,8 +33,8 @@ teste original. Isso preserva exatamente, por técnica, os dias
 expostos de cada papel-ano (logo a exposição média da técnica;
 a da logística é os 44,97% do teste original), a estrutura dos
 blocos e o número de transições/custo. Depois do deslocamento,
-a repetição registra a MELHOR candidata pelo critério adotado,
-maior excesso, aqui maior CAGR no recorte completo
+a repetição registra a MELHOR candidata pelo critério do
+Rafael, maior excesso, aqui maior CAGR no recorte completo
 (excesso contra qualquer benchmark fixo ordena igual). O
 p-valor ajustado é a fração de repetições em que essa melhor
 candidata nula iguala ou supera o resultado real da logística.

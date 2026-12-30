@@ -1,6 +1,6 @@
 """Método Bazin: DY trailing 12m >=6%, top10 por DY, cortes abril, equiponderado."""
 import numpy as np, pandas as pd, yfinance as yf
-prev=pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev=pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 stocks=sorted(prev.stock.unique())
 divs={}
 for t in stocks:

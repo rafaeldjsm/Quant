@@ -1,6 +1,6 @@
 # Correção da série RAIZ55 no paper — 21/12/2026
 
-Decisão registrada em 21/12/2026, após a auditoria de saltos:
+Decisão de Rafael em 21/12/2026, após a auditoria de saltos:
 corrigir a série localmente, recalcular o sinal e registrar antes
 da rotina das 19h20.
 

@@ -9,7 +9,7 @@ desde 2010. Regras fixadas:
   (hipótese) e, como controle, ao VENCEDOR;
 - sucesso da hipótese: excesso positivo contra o universo
   equiponderado nos mesmos anos.
-Janela de 5 anos (pergunta registrada): medir o cluster vencedor
+Janela de 5 anos (pergunta do Rafael): medir o cluster vencedor
 em 5 anos e segurar as similares por 5 anos, carteiras
 sobrepostas, retorno anualizado. Viés de sobrevivência maior
 nos anos antigos: universo é a lista atual de tickers.

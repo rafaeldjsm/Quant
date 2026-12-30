@@ -1,6 +1,6 @@
 # Auditoria preço x ações do painel de treino — 21/12/2026
 
-Decisão registrada: auditar preço vezes ações de todo o painel e
+Decisão de Rafael: auditar preço vezes ações de todo o painel e
 reexecutar a cadeia, em vez de só registrar ressalva sobre UGPA3.
 
 ## Diagnóstico
@@ -46,9 +46,9 @@ de 1,03 para 1,20 e o p90 cai de 3,63 para 3,19; no corte 2026 as
 
 Arquivos: `auditoria_painel_preco_acoes.py/.csv`,
 `auditoria_painel_splits_yfinance.csv`,
-`notebooks-fundamentalistas/painel_valor_intrinseco_corrigido.csv`,
-`notebooks-fundamentalistas/corte_2026_corrigido.csv`,
-`notebooks-fundamentalistas/valor_intrinseco_previsoes_corrigido.csv`,
+`notebooks-check/painel_valor_intrinseco_corrigido.csv`,
+`notebooks-check/corte_2026_corrigido.csv`,
+`notebooks-check/valor_intrinseco_previsoes_corrigido.csv`,
 `reexecutar_cadeia_corrigida.py`,
 `reexecucao_cadeia_corrigida_resultado.csv`,
 `gb_logistica_corrigido.py/.csv` (resultado),
@@ -86,7 +86,7 @@ Sharpe sobre caixa 0,66; drawdown -17,23%; exposição 41,98%.
 Excesso completo +2,93 p.p. vs BOVA11 e -3,51 p.p. vs buy & hold
 do top10 corrigido (23,57%); sem 2020 +1,96 e +5,42 p.p. O teste
 nulo ajustado (p=0,852) vale para o top10 antigo; refazê-lo sobre
-o corrigido é o próximo passo para manter a leitura.
+o corrigido é o próximo passo se Rafael quiser manter a leitura.
 
 ## Seleção 2026 e paper
 
@@ -101,5 +101,5 @@ preço errado das linhas de 2026.
 
 Nenhuma operação nem alteração na ADVFN foi feita. Trocar a
 seleção do paper (e do espelho Paper_Trade e da agressiva top5,
-que também carrega RAIZ55/LJQQ3) é decisão registrada.
+que também carrega RAIZ55/LJQQ3) é decisão de Rafael.
 Pesquisa sem dinheiro real, não é recomendação de investimento.

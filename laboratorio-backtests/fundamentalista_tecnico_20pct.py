@@ -1,6 +1,6 @@
 """Escolhas GB top 10 com posição de 20% por sinal positivo.
 
-Regra pedida: a cada sinal positivo, comprar 20% da
+Regra pedida por Rafael: a cada sinal positivo, comprar 20% da
 carteira no papel enquanto houver saldo; sem saldo, esperar até
 liberar caixa. Prioridade pela ordem do ranking fundamentalista.
 Sinal negativo vende a posição. Na troca anual das escolhas, só
@@ -85,7 +85,7 @@ def simular(fechamento: pd.DataFrame, escolhas: dict,
 
 if __name__ == "__main__":
     previsoes = pd.read_csv(
-        "../notebooks-fundamentalistas/"
+        "/home/hatch/workspace/your_files/notebooks-check/"
         "valor_intrinseco_previsoes.csv")
     escolhas = {ano: corte.nlargest(10, "desconto_ev_gradient_boosting")
                 ["stock"].tolist()

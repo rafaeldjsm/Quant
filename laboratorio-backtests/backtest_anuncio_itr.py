@@ -2,7 +2,7 @@
 import glob
 import numpy as np, pandas as pd, yfinance as yf
 from ema_crossover import portfolio_metrics
-prev = pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 mapa = prev.drop_duplicates('CD_CVM').set_index('CD_CVM').stock.to_dict()
 partes = []
 for arquivo in sorted(glob.glob('/tmp/itr_cia_aberta_*.csv')):

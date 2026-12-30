@@ -2,7 +2,7 @@
 """
 Fórmula Mágica com EBIT suavizado por média móvel de 3 e 5 anos.
 
-Hipótese registrada em 14/12/2026): usar a média de 3+ anos do lucro
+Hipótese (do Rafael, 14/12/2026): usar a média de 3+ anos do lucro
 operacional no numerador reduz a seleção de cíclicas no pico do lucro,
 que aparecem baratas (EBIT/EV alto) e rentáveis (ROC alto) justamente
 antes de reverter. É a lógica do CAPE de Shiller aplicada ao ranking.

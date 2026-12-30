@@ -1,6 +1,6 @@
 """Auditoria preço x ações de todo o painel de treino (21/12/2026).
 
-Decisão registrada: auditar preço vezes ações de todo o painel e
+Decisão de Rafael: auditar preço vezes ações de todo o painel e
 reexecutar a cadeia, em vez de só registrar ressalva sobre UGPA3.
 
 Diagnóstico (verificado nos arquivos):
@@ -39,7 +39,7 @@ painel corrigido elas voltam, declaradas.
 
 Saídas: auditoria_painel_preco_acoes.csv (todas as linhas, painel
 2016-2025 + corte 2026), painel_valor_intrinseco_corrigido.csv e
-corte_2026_corrigido.csv em notebooks-fundamentalistas/.
+corte_2026_corrigido.csv em notebooks-check/.
 """
 
 from __future__ import annotations

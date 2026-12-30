@@ -66,7 +66,7 @@ class LSTM:
                     self.params[k] -= lr * (m[k]/(1-0.9**passo)) / (np.sqrt(v_[k]/(1-0.999**passo)) + 1e-8)
             self.W, self.U, self.b, self.v = self.params
 
-prev = pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 esc = {a: g.nlargest(10, 'desconto_ev_gradient_boosting').stock.tolist()
        for a, g in prev.groupby('ano') if 2020 <= a <= 2025}
 universo = sorted({t for l in esc.values() for t in l})

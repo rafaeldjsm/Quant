@@ -1,7 +1,7 @@
 """Checklist de qualidade estilo Status Invest, painel corrigido.
 
 Recalculo de 23/12/2026 do teste de 18/12/2026
-(../notebooks-fundamentalistas/qualidade_statusinvest.py), mesma régua:
+(notebooks-check/qualidade_statusinvest.py), mesma régua:
 walk-forward cortes de abril 2020-2025, top 10 por votos
 equiponderado (desempate por earnings yield), variantes todas
 com 9+ e 10+ votos, custo 25 bps ao ano, CAGR geométrico,

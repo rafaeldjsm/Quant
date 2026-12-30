@@ -18,7 +18,7 @@ def com_inclinacao(close, volume=None):
 
 ml_classifier.make_models = lambda: {'logistica_C0.1': make_pipeline(
     StandardScaler(), LogisticRegression(C=0.1, max_iter=1000))}
-prev = pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 ano = int(sys.argv[1])
 lista = prev[prev.ano == ano].nlargest(10, 'desconto_ev_gradient_boosting').stock.tolist()
 bruto = yf.download([f'{t}.SA' for t in lista], start='2015-01-01',

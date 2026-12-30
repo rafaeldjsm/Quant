@@ -9,7 +9,8 @@ painel ele foi tratado como diferença de logs e convertido com
 `exp(desconto) - 1`, exponencial aplicada duas vezes:
 
 - ALLD3 evoluído: 7,3295 gravado → exp(7,3295)-1 = 1.523,68 (152.368%).
-  Correto em equity: 733,0%. Correto em EV, pela fórmula pedida, (EV estimado - EV real)/EV real: 689,5%.
+  Correto em equity: 733,0%. Correto em EV, pela fórmula pedida por
+  Rafael, (EV estimado - EV real)/EV real: 689,5%.
 - HAPV3 evoluído: 2,6581 → 1.326,9% exibido; equity 265,8%; EV 145,0%.
 - RIAA3 evoluído: 2,6426 → 1.304,9% exibido; equity 264,3%; EV 256,8%.
 
@@ -60,8 +61,8 @@ extrapolação menor e mais defensável.
 ## Conclusão e correção
 
 Erro corrigível de exibição, corrigido localmente no painel (CSV, JSON
-e página, sem publicar): desconto percentual de EV pela fórmula adotada,
-ranks recalculados por essa régua. Atenção: desconto de EV e
+e página, sem publicar): desconto percentual de EV pela fórmula de
+Rafael, ranks recalculados por essa régua. Atenção: desconto de EV e
 desconto de equity ordenam diferente quando há alavancagem (Spearman
 0,978). Top 10 por EV evoluído: ALLD3, RIAA3, CASH3, LJQQ3, HAPV3,
 AUAU3, POSI3, CSED3, TASA4, MGLU3 — saem JALL3 e BRAV3, entram AUAU3 e

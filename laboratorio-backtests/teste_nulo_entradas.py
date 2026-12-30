@@ -99,7 +99,7 @@ ml_classifier.make_models = lambda: {  # noqa: E731
 CAIXA_DIA = 1.10 ** (1 / 252) - 1  # caixa a 10%/ano, como no desenho
 CUSTO = 0.0010  # 10 bps por mudança de exposição
 PREVISOES = Path(
-    "../notebooks-fundamentalistas/"
+    "/home/hatch/workspace/your_files/notebooks-check/"
     "valor_intrinseco_previsoes.csv")
 
 

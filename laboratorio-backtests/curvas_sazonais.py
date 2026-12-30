@@ -1,6 +1,6 @@
 """Curvas das estratégias sazonais contra o BOVA11, mesma origem.
 
-Sugestão registrada em 24/12/2026: plotar a curva da estratégia e a
+Sugestão de Rafael em 24/12/2026: plotar a curva da estratégia e a
 do IBOV (aqui o BOVA11, mesmo benchmark dos testes) partindo da
 mesma origem, base 100, com os custos dentro da plotagem. É a
 verificação visual que a tabela de CAGR não dá: dá para ver onde a

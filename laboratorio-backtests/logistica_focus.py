@@ -5,7 +5,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
 from ml_classifier import build_features, hysteresis_signal
 from ema_crossover import portfolio_metrics
-prev=pd.read_csv('../notebooks-fundamentalistas/gb_dy_liquidez_previsoes.csv')
+prev=pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/gb_dy_liquidez_previsoes.csv')
 selecoes={ano:g.nlargest(10,'desconto_dy_div_patrimonio').stock.tolist()
           for ano,g in prev.groupby('ano') if 2020<=ano<=2025}
 tickers=sorted({t for v in selecoes.values() for t in v})

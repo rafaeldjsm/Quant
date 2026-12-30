@@ -1,7 +1,7 @@
 """Seleção top10 com penalidade de redundância (Mahalanobis) vs top10 puro."""
 import numpy as np, pandas as pd, yfinance as yf
 from scipy.spatial.distance import mahalanobis
-prev=pd.read_csv('../notebooks-fundamentalistas/gb_dy_liquidez_previsoes.csv')
+prev=pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/gb_dy_liquidez_previsoes.csv')
 feats=['roe','div_liq_ebit','log_receita','log_liquidez','mrg_ebit','cresc_receita','dy','div_bruta_patrimonio','earnings_yield']
 def selecionar(df,lam):
     X=df[feats].replace([np.inf,-np.inf],np.nan)

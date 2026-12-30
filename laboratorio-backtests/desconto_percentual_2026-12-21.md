@@ -1,6 +1,6 @@
 # Desconto percentual no painel e no ranking — 21/12/2026
 
-Decisão registrada: o treino continua em log(EV), com
+Decisão de Rafael: o treino continua em log(EV), com
 `log(EV estimado) = f(variáveis)`, pois o log comprime a cauda das empresas
 grandes e estabiliza o erro. A exibição e a leitura do ranking passam a usar
 

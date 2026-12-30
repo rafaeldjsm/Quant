@@ -1,4 +1,4 @@
-"""Qualidade primeiro, desconto depois (pedido registrado, 23/12/2026).
+"""Qualidade primeiro, desconto depois (pedido de Rafael, 23/12/2026).
 
 A cada corte de abril 2020-2025: 50 melhores em qualidade pelo
 checklist Status Invest de 12 votos (votos salvos por

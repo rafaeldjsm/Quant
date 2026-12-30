@@ -1,6 +1,6 @@
 """Trades tecnicos: resultado so no tempo dentro da operacao.
 
-Pergunta registrada em 23/12/2026: computando so os trades tecnicos,
+Pergunta de Rafael em 23/12/2026: computando so os trades tecnicos,
 considerando so o tempo dentro das operacoes, qual metodo tem o
 melhor resultado absoluto e qual o percentual de trades com sucesso?
 
@@ -37,7 +37,7 @@ INICIO, FIM = '2020-04-15', '2026-04-15'
 CUSTO = 0.001
 
 corte = pd.read_csv(
-    '../notebooks-fundamentalistas/corte_2026.csv')
+    '/home/hatch/workspace/your_files/notebooks-check/corte_2026.csv')
 universo = corte.sort_values('liquidez', ascending=False).stock.tolist()
 bruto = yf.download([f'{t}.SA' for t in universo] + ['BOVA11.SA'],
                     start='2015-01-01', end='2026-04-16',

@@ -1,6 +1,6 @@
 """Cesta de varejo em épocas festivas: excesso e estratégia completa.
 
-Pergunta registrada em 20/12/2026: comprar varejo nas épocas festivas
+Pergunta do Rafael em 20/12/2026: comprar varejo nas épocas festivas
 gera bom excesso? Cesta equiponderada diária (média dos retornos
 diários) de MGLU3, LREN3, CEAB3, VIVA3, LJQQ3, SBFG3, ALPA4 e
 AMER3, jan/2015 a abr/2026, preços ajustados via yfinance.

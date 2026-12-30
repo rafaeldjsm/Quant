@@ -65,9 +65,9 @@ lstm_entrada_gb_top10,consolidado_LSTM,Sharpe_sobre_caixa,0.3,,abr/2020-abr/2026
 lstm_entrada_gb_top10,consolidado_logistica,Sharpe_sobre_caixa,0.9,,abr/2020-abr/2026,lstm_entrada.py,
 lstm_entrada_gb_top10,consolidado_LSTM,drawdown,-7.9,%,abr/2020-abr/2026,lstm_entrada.py,
 lstm_entrada_gb_top10,consolidado_logistica,drawdown,-17.0,%,abr/2020-abr/2026,lstm_entrada.py,
-limiares_logistica_gb_top10,0.50/0.50 sem histerese,CAGR,23.6,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 13.6%; operacoes/ano: 227-462; exploracao sem adocao (hiperparametros fixos por decisao registrada)
-limiares_logistica_gb_top10,0.55/0.45 atual,CAGR,27.0,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 17.0%; operacoes/ano: 54-128; exploracao sem adocao (hiperparametros fixos por decisao registrada)
-limiares_logistica_gb_top10,0.60/0.40,CAGR,25.5,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 14.4%; operacoes/ano: 19-45; exploracao sem adocao (hiperparametros fixos por decisao registrada)
-limiares_logistica_gb_top10,0.55/0.35,CAGR,27.4,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 13.7%; operacoes/ano: 9-22; exploracao sem adocao (hiperparametros fixos por decisao registrada)
-limiares_logistica_gb_top10,0.65/0.45,CAGR,18.9,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 10.7%; operacoes/ano: 6-45; exploracao sem adocao (hiperparametros fixos por decisao registrada)
-limiares_logistica_gb_top10,0.60/0.50,CAGR,17.8,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 11.8%; operacoes/ano: 29-117; exploracao sem adocao (hiperparametros fixos por decisao registrada)
+limiares_logistica_gb_top10,0.50/0.50 sem histerese,CAGR,23.6,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 13.6%; operacoes/ano: 227-462; exploracao sem adocao (hiperparametros fixos por decisao do Rafael)
+limiares_logistica_gb_top10,0.55/0.45 atual,CAGR,27.0,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 17.0%; operacoes/ano: 54-128; exploracao sem adocao (hiperparametros fixos por decisao do Rafael)
+limiares_logistica_gb_top10,0.60/0.40,CAGR,25.5,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 14.4%; operacoes/ano: 19-45; exploracao sem adocao (hiperparametros fixos por decisao do Rafael)
+limiares_logistica_gb_top10,0.55/0.35,CAGR,27.4,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 13.7%; operacoes/ano: 9-22; exploracao sem adocao (hiperparametros fixos por decisao do Rafael)
+limiares_logistica_gb_top10,0.65/0.45,CAGR,18.9,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 10.7%; operacoes/ano: 6-45; exploracao sem adocao (hiperparametros fixos por decisao do Rafael)
+limiares_logistica_gb_top10,0.60/0.50,CAGR,17.8,%,abr/2020-abr/2026,limiares_logistica.py,sem 2020: 11.8%; operacoes/ano: 29-117; exploracao sem adocao (hiperparametros fixos por decisao do Rafael)

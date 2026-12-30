@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial.distance import mahalanobis
 
-CACHE = "../notebooks-fundamentalistas/resultados_magic/cvm_cache"
+CACHE = "/home/hatch/workspace/your_files/notebooks-check/resultados_magic/cvm_cache"
 ALVOS = {"019615": "GRND3", "020257": "TAEE11", "020010": "EQTL3"}
 CONTAS = {  # demonstrativo -> {CD_CONTA: nome}
     "DRE": {"3.01": "receita", "3.05": "ebit", "3.11": "lucro"},
@@ -72,7 +72,7 @@ perfil_medio = perfil_empresa.mean()
 print("\nperfil médio 2014-2018 por empresa:\n", perfil_empresa.round(3).to_string())
 print("\nperfil médio das três:\n", perfil_medio.round(3).to_string())
 
-atual = pd.read_csv("../notebooks-fundamentalistas/corte_2026_corrigido.csv")
+atual = pd.read_csv("/home/hatch/workspace/your_files/notebooks-check/corte_2026_corrigido.csv")
 atual = derivar(atual)  # cresc_receita já existe no corte
 X = atual[FEATS].replace([np.inf, -np.inf], np.nan)
 X = X.clip(X.quantile(.01), X.quantile(.99), axis=1)
@@ -109,10 +109,10 @@ saida = pd.concat(resultados, ignore_index=True)
 # anexa o perfil das referências como linhas de contexto no CSV
 perfis = perfil_empresa.copy()
 perfis.loc["PERFIL_MEDIO_3"] = perfil_medio
-saida.to_csv(""
+saida.to_csv("/home/hatch/workspace/your_files/backtest-lab/"
              "mahalanobis_grendene_taesa_equatorial.csv", index=False)
-perfis.round(4).to_csv(""
+perfis.round(4).to_csv("/home/hatch/workspace/your_files/backtest-lab/"
                        "mahalanobis_grendene_taesa_equatorial_perfil.csv")
-hist.to_csv(""
+hist.to_csv("/home/hatch/workspace/your_files/backtest-lab/"
             "mahalanobis_grendene_taesa_equatorial_historico.csv", index=False)
 print("\nCSVs salvos.")

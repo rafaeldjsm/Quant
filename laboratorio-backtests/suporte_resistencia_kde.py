@@ -1,6 +1,6 @@
 """Suporte/resistencia matematicos: KDE de extremos contra placebo.
 
-Pergunta registrada em 23/12/2026: como determinar suporte e
+Pergunta de Rafael em 23/12/2026: como determinar suporte e
 resistencia matematicamente, e os niveis assim definidos revertem
 mais que niveis placebo deslocados?
 
@@ -66,7 +66,7 @@ INICIO_TESTE = pd.Timestamp('2020-04-15')
 FIM = pd.Timestamp('2026-04-15')
 
 corte = pd.read_csv(
-    '../notebooks-fundamentalistas/corte_2026.csv')
+    '/home/hatch/workspace/your_files/notebooks-check/corte_2026.csv')
 universo = corte.sort_values('liquidez', ascending=False).stock.tolist()
 bruto = yf.download([f'{t}.SA' for t in universo],
                     start='2019-01-01', end='2026-04-16',

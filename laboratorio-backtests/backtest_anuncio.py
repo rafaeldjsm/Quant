@@ -2,7 +2,7 @@
 vende 5 depois, vaga de 10% até saldo, caixa a 10%/ano."""
 import numpy as np, pandas as pd, yfinance as yf
 from ema_crossover import portfolio_metrics
-prev = pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 eventos = prev[['stock','DT_RECEB']].dropna().drop_duplicates()
 eventos['DT_RECEB'] = pd.to_datetime(eventos.DT_RECEB)
 universo = sorted(eventos.stock.unique())

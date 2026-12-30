@@ -1,6 +1,6 @@
 """Logistica com entrada mais exigente: raridade versus certeza.
 
-Pergunta registrada em 23/12/2026: ajustando a regra de entrada da
+Pergunta de Rafael em 23/12/2026: ajustando a regra de entrada da
 logistica, da para melhorar o retorno considerando so o tempo
 dentro, mesmo que a estrategia fique rara, mais "certeira"?
 
@@ -47,7 +47,7 @@ CUSTO = 0.001
 SAIDA = 0.45
 
 corte = pd.read_csv(
-    '../notebooks-fundamentalistas/corte_2026.csv')
+    '/home/hatch/workspace/your_files/notebooks-check/corte_2026.csv')
 universo = corte.sort_values('liquidez', ascending=False).stock.tolist()
 bruto = yf.download([f'{t}.SA' for t in universo],
                     start='2015-01-01', end='2026-04-16',

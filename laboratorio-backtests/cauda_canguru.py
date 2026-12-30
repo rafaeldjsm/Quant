@@ -111,7 +111,7 @@ def cagr(serie: pd.Series) -> float:
 
 if __name__ == "__main__":
     previsoes = pd.read_csv(
-        "../notebooks-fundamentalistas/"
+        "/home/hatch/workspace/your_files/notebooks-check/"
         "valor_intrinseco_previsoes.csv")
     escolhas = {ano: corte.nlargest(10, "desconto_ev_gradient_boosting")
                 ["stock"].tolist()

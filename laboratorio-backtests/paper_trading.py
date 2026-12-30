@@ -1,15 +1,37 @@
-"""Paper trading fictício, combinado em 18/12/2026.
+"""Paper trading fictício, combinado com Rafael em 18/12/2026.
 
-DESENHO VIGENTE desde a noite de 22/12/2026 (decisão registrada):
-top 10 por desconto percentual de EV do GB evoluído
+DESENHO VIGENTE desde 28/12/2026 (decisão de Rafael, adoção
+antecipada do consenso pré-registrado): consenso 2 de 3 do corte
+de abril/2026 — papéis no top 10 de ao menos 2 das três
+estratégias (descasamento preço-lucro por taxa suavizada, GB
+evoluído log(EV), GB log(valor de mercado) sem corte),
+equiponderados, vaga de 1/n por papel (n=7, cerca de 14,29%),
+exposição total, SEM filtro técnico/logística. Composição:
+ALLD3, RIAA3, CASH3, HAPV3 (3 votos), MGLU3, CSED3, TASA4
+(2 votos); escores, ranks e votos em
+consenso_corte2026_escores.csv (script consenso_corte2026.py).
+Transição local executada em 28/12/2026 aos preços de fechamento
+de 23/12/2026 (28/12 ainda sem fechamento na hora da rodada,
+declarado): vendas de POSI3, LJQQ3 e AUAU3 antes das compras de
+completar a vaga dos 7 mantidos, custo de 10 bps por operação,
+caixa residual zero; detalhe em
+transicao_paper_consenso_2026-12-28.md. A ADVFN não foi alterada
+nesta rodada local. O critério de sucesso do pré-registro
+(PREREGISTRO_CONSENSO_2027.md) segue o mesmo; a adoção no paper
+é antecipada e não substitui o corte de 15/04/2027. Os
+parágrafos abaixo registram os desenhos anteriores (GB log(EV)
+top 10 desde 22/12/2026 e, antes, desconto de equity +
+logística) e suas correções, como histórico — não são a regra
+atual.
+
+Desenho de 22/12/2026 a 27/12/2026 (decisão de Rafael): top 10
+por desconto percentual de EV do GB evoluído
 (GB+DY+dívida bruta/patrimônio), vaga de 10% por papel, exposição
 total, SEM filtro técnico/logística. Seleção: ALLD3, RIAA3, CASH3,
 LJQQ3, HAPV3, AUAU3, POSI3, CSED3, TASA4, MGLU3. A transição já
 foi executada na ADVFN (Paper_Trade) na madrugada de 23/12/2026;
 a transição do paper local na rodada seguinte é acerto atrasado e
-não deve ser replicada na ADVFN. Os parágrafos abaixo registram o
-desenho original (desconto de equity + logística) e suas
-correções, como histórico — não são a regra atual.
+não deve ser replicada na ADVFN.
 
 Carteira fictícia de R$ 100 mil a partir de 21/12/2026: top 10 do
 Gradient Boosting log(EV) do corte de abril/2026, vaga de 10% por
@@ -31,7 +53,7 @@ negativo, igual ao combinado. Também há trava de data de início e
 idempotência por pregão: rodar antes de 21/12/2026 ou duas vezes no
 mesmo pregão não opera.
 
-Correção de 20/12/2026 (antes da estreia, aprovada): as
+Correção de 20/12/2026 (antes da estreia, aprovada por Rafael): as
 vendas da rodada são processadas antes das compras. Na versão
 anterior, compras e vendas seguiam a ordem da lista TOP10, então
 numa troca no mesmo pregão a entrada podia ficar limitada ao caixa
@@ -40,7 +62,7 @@ completada) só porque o ticker que entra vinha antes do que sai.
 Com vendas primeiro, a vaga nova é 10% do patrimônio atual, limitada
 apenas pelo caixa depois das saídas da rodada.
 
-Verificação de proventos, pedida em 20/12/2026: cada
+Verificação de proventos, pedida por Rafael em 20/12/2026: cada
 rodada confere datas-com/ex anunciadas das 10 empresas e sinaliza
 eventos próximos no retorno e no histórico, para uma queda ex-provento
 não ser lida como sinal do modelo. As features usam preços ajustados
@@ -51,7 +73,7 @@ Eventos anunciados conhecidos ficam em ``PROVENTOS_ANUNCIADOS``
 23/12/2026, ex 28/12, JCP bruto de R$ 0,3633; ALLD3 data-com
 08/01/2027, ex 11/01, JCP bruto de R$ 0,4689; nenhum outro top 10 com
 data-com anunciada na semana do Natal nas fontes consultadas).
-Decisão registrada em 20/12/2026: creditar o provento LÍQUIDO no
+Decisão de Rafael em 20/12/2026: creditar o provento LÍQUIDO no
 caixa na data-ex, como cairia para pessoa física (JCP com IR retido
 na fonte de 17,5% desde 2026; dividendo sem retenção nesta
 contabilização). O crédito na data-ex é apropriação contábil para o
@@ -67,11 +89,11 @@ probabilidades vazia. No backtest vetorizado isso virava
 do último valor levantava ``IndexError`` e derrubaria a rodada
 inteira. Agora ``sinal_atual`` retorna sinal 0 (caixa, fiel ao
 backtest) e probabilidade NaN (ausente, não zero) nesse caso.
-Ficou aprovado em 21/12/2026 trocar a BRST3 pela HBOR3 (12ª do
+Rafael aprovou em 21/12/2026 trocar a BRST3 pela HBOR3 (12ª do
 corte, pois a 11ª, AUAU3, também não tem histórico); a proteção
 fica para nenhum papel futuro derrubar a rodada por falta de sinal.
 
-Correção de 21/12/2026 (decisão registrada, após auditoria de
+Correção de 21/12/2026 (decisão de Rafael, após auditoria de
 saltos): a série da RAIZ55 no yfinance emenda três regimes sem
 ajustar a troca RAIZ4 -> RAIZ55 com fator de cotação de 100 ações
 em 03/11/2026, gerando retornos artificiais de +3.511% em
@@ -84,7 +106,7 @@ convenção original por 100, sem alteração. Detalhe em
 aqui; correção genérica automática foi descartada por risco de
 "corrigir" fato real.
 
-Ajuste de 21/12/2026 às 17:34 (decisão registrada, antes da rotina
+Ajuste de 21/12/2026 às 17:34 (decisão de Rafael, antes da rotina
 das 19h20): a auditoria preço x ações do painel de treino
 (``auditoria_painel_preco_acoes_2026-12-21.md``) corrigiu a
 seleção do corte 2026. O paper passa ao top 10 corrigido do mesmo
@@ -116,15 +138,15 @@ from ml_classifier import HORIZON, HURDLE, build_features, hysteresis_signal
 PASTA = Path(__file__).parent
 ESTADO = PASTA / "paper_trading_estado.json"
 HISTORICO = PASTA / "paper_trading_historico.csv"
-TOP10 = ["ALLD3", "RIAA3", "CASH3", "LJQQ3", "HAPV3",
-         "AUAU3", "POSI3", "CSED3", "TASA4", "MGLU3"]  # GB+DY+div/patrim, desconto % de EV, sem filtro tecnico, decisao registrada em 22/12/2026
+TOP10 = ["ALLD3", "RIAA3", "CASH3", "HAPV3",
+         "MGLU3", "CSED3", "TASA4"]  # consenso 2/3 corte abr/2026, n=7 equiponderado, sem filtro tecnico, decisao Rafael 28/12/2026
 INICIO = pd.Timestamp("2026-12-21")
 CAPITAL_INICIAL = 100_000.0
 CUSTO = 0.001  # 10 bps por operação
 CAIXA_DIA = 1.10 ** (1 / 252) - 1
 IR_JCP = 0.175  # retenção na fonte do JCP desde 2026 (pessoa física)
 
-# Proventos anunciados das 10 empresas (data-com, data-ex, tipo,
+# Proventos anunciados das empresas da seleção (data-com, data-ex, tipo,
 # valor bruto por ação). Atualizar a cada anúncio novo; a rotina
 # sinaliza eventos com data-ex entre 7 dias antes e 14 dias depois
 # da rodada. Conferido em 20/12/2026 nas fontes de mercado/CVM.
@@ -256,21 +278,28 @@ def _estado_inicial() -> dict:
 
 def atualizar() -> dict:
     """Recalcula sinais, executa operações fictícias e salva estado."""
-    bruto = yf.download([f"{t}.SA" for t in TOP10 + ["JALL3", "BRAV3"]] + ["BOVA11.SA"],  # JALL/BRAV p/ venda na transicao EV
+    estado = (json.loads(ESTADO.read_text()) if ESTADO.exists()
+              else _estado_inicial())
+    # Inclui posições fora da seleção vigente, para precificar a
+    # venda de quem saiu numa troca de seleção.
+    tickers = TOP10 + [t for t in estado["posicoes"] if t not in TOP10]
+    bruto = yf.download([f"{t}.SA" for t in tickers] + ["BOVA11.SA"],
                         start="2015-01-01", auto_adjust=True,
                         progress=False, threads=True)
     fechamento = bruto["Close"].rename(columns=lambda c: c.replace(".SA", ""))
     volume = bruto["Volume"].rename(columns=lambda c: c.replace(".SA", ""))
     hoje = fechamento["BOVA11"].dropna().index[-1]
 
-    estado = (json.loads(ESTADO.read_text()) if ESTADO.exists()
-              else _estado_inicial())
     if hoje < INICIO:
         return {"data": str(hoje.date()), "status": "aguardando_inicio",
                 "inicio": str(INICIO.date()), "operacoes": ""}
-    if estado["ultima_data"] == str(hoje.date()):
+    # Sem fechamento novo (ex.: rodar em 28/12/2026 antes do
+    # fechamento, com a transição já datada de 28/12 aos preços de
+    # 23/12) não opera nem regride ultima_data/histórico.
+    if (estado["ultima_data"]
+            and hoje <= pd.Timestamp(estado["ultima_data"])):
         return {"data": str(hoje.date()), "status": "ja_atualizado",
-                "operacoes": ""}
+                "ultima_data": estado["ultima_data"], "operacoes": ""}
 
     operacoes = []
     # Rendimento do caixa desde a última atualização (dias úteis).
@@ -307,7 +336,7 @@ def atualizar() -> dict:
             if preco:
                 valor = estado["posicoes"].pop(ticker) * preco
                 estado["caixa"] += valor * (1 - CUSTO)
-                operacoes.append(f"VENDA {ticker} R$ {valor:,.0f} a {preco:.2f} (saiu da selecao EV)")
+                operacoes.append(f"VENDA {ticker} R$ {valor:,.0f} a {preco:.2f} (saiu da selecao)")
     for ticker in TOP10:
         sinal, prob, preco = sinais[ticker]
         if ticker in estado["posicoes"] and not sinal:
@@ -317,22 +346,26 @@ def atualizar() -> dict:
                 f"VENDA {ticker} R$ {valor:,.0f} a {preco:.2f} "
                 f"(prob {prob:.2f})")
 
-    # 3) Compras: vaga de 10% do patrimônio do início da rodada,
-    # sem deixar o caixa negativo depois do custo de 10 bps.
+    # 3) Compras: vaga equiponderada de 1/n do patrimônio do início
+    # da rodada (n = papéis da seleção vigente; consenso n=7 desde
+    # 28/12/2026), sem deixar o caixa negativo depois do custo de
+    # 10 bps. Posição já aberta não é completada nas rodadas
+    # diárias; o completar a vaga dos mantidos foi só a transição
+    # de adoção do consenso, registrada à parte.
     for ticker in TOP10:
         sinal, prob, preco = sinais[ticker]
         if ticker not in estado["posicoes"] and sinal:
-            valor = min(0.10 * patrimonio,
+            valor = min(patrimonio / len(TOP10),
                         estado["caixa"] / (1 + CUSTO))
             if valor > 100:
                 estado["posicoes"][ticker] = valor / preco
                 estado["caixa"] -= valor * (1 + CUSTO)
                 operacoes.append(
                     f"COMPRA {ticker} R$ {valor:,.0f} a {preco:.2f} "
-                    f"(prob {prob:.2f})")
+                    f"(consenso 2/3)")
 
     # 4) Proventos: direito pela posição ao fim da data-com, crédito
-    # líquido no caixa na data-ex (decisão registrada, 20/12/2026).
+    # líquido no caixa na data-ex (decisão de Rafael, 20/12/2026).
     operacoes.extend(processar_proventos(estado, hoje))
 
     patrimonio = patrimonio_atual()

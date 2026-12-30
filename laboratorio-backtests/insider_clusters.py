@@ -10,7 +10,7 @@ for f in sorted(glob.glob('/tmp/vlmo_cia_aberta_con_*.csv')):
     df=pd.read_csv(f,sep=';',encoding='latin1',low_memory=False)
     partes.append(df)
 vlmo=pd.concat(partes)
-prev=pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev=pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 # mapa CNPJ -> stock
 mapa=prev.drop_duplicates('CNPJ_CIA').set_index('CNPJ_CIA').stock.to_dict()
 vlmo['stock']=vlmo.CNPJ_Companhia.map(mapa)

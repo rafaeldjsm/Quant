@@ -44,7 +44,7 @@ CUSTO = 0.0010
 
 if __name__ == "__main__":
     previsoes = pd.read_csv(
-        "../notebooks-fundamentalistas/gb_dy_liquidez_previsoes.csv")
+        "/home/hatch/workspace/your_files/notebooks-check/gb_dy_liquidez_previsoes.csv")
     escolhas = {}
     for ano, corte in previsoes.groupby("ano"):
         if 2020 <= ano <= 2025:

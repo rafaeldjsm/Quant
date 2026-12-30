@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cruzamento de médias com filtro de alinhamento preço × volume.
 
-Ideia registrada em (15/12/2026): só aceitar o sinal do cruzamento de
+Ideia do Rafael (15/12/2026): só aceitar o sinal do cruzamento de
 médias quando a tendência do preço e a tendência do volume estão
 alinhadas, medindo tendência pela inclinação da reta de regressão
 (mínimos quadrados) sobre uma janela móvel.
@@ -24,7 +24,7 @@ Variantes comparadas (carteira equiponderada, sinal de t rende em t+1,
 custo de 10 bps por mudança de posição, caixa a 10%/ano ilustrativo):
   base            cruzamento EMA 9/21 puro
   preco_positivo  só entra com inclinação de preço > 0
-  alinhado        preço > 0 E volume > 0 (a hipótese registrada)
+  alinhado        preço > 0 E volume > 0 (a hipótese do Rafael)
   alinhado_forte  alinhado com t_preço > 1 e t_volume > 0
   volume_positivo só volume > 0 (controle: isola o efeito do volume)
   desalinhado     preço > 0 e volume < 0 (controle contrário: se a

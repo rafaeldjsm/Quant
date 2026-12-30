@@ -1,6 +1,6 @@
 """Soma de rankings de indicadores, estilo Magic Formula (23/12/2026).
 
-Proposta registrada: para cada indicador (estilo Fundamentus + mais
+Proposta de Rafael: para cada indicador (estilo Fundamentus + mais
 votados na eleição de variáveis), rankear as empresas dentro do
 corte, somar os rankings e escolher as 10 melhores, com equilíbrio
 entre "quanto maior melhor" e "quanto menor melhor".

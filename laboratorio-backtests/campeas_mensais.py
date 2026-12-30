@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-corte = pd.read_csv('../notebooks-fundamentalistas/corte_2026.csv')
+corte = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/corte_2026.csv')
 universo = corte.nlargest(50, 'liquidez').stock.tolist()
 bruto = yf.download([f'{t}.SA' for t in universo] + ['BOVA11.SA'],
                     start='2018-01-01', end='2026-04-16', auto_adjust=True,

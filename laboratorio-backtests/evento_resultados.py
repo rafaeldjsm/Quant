@@ -1,6 +1,6 @@
 """Estudo de evento: prêmio do anúncio de resultados (DFP)."""
 import numpy as np, pandas as pd, yfinance as yf
-prev = pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 eventos = prev[['stock','DT_RECEB']].dropna().drop_duplicates()
 eventos['DT_RECEB'] = pd.to_datetime(eventos.DT_RECEB)
 universo = sorted(eventos.stock.unique())

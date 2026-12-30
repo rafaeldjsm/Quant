@@ -1,5 +1,15 @@
 # Timing ou seleção? O teste nulo que cobra a escolha da técnica vencedora
 
+> **Atualização de 28/12/2026 (sem apagar o histórico abaixo):** os
+> números de manchete deste artigo (CAGR real de 25,67% e p ajustado
+> de 0,852) foram supersededos pela auditoria preço × ações de
+> 21/12/2026 e pelo teste refeito em 24/12/2026
+> (`teste_nulo_selecao_corrigido_2026-12-24.md`): CAGR real de
+> 19,75%, mediana nula com seleção de 28,35% e p ajustado de 1,000
+> (sem 2020, p de 0,926). O veredito não muda, ganha força. Detalhe
+> e a perna abr-dez/2026 no adendo datado ao fim do artigo. Não
+> cite os números antigos como resultado vigente.
+
 *Rafael de Jesus Silva Monteiro — laboratório quantitativo pessoal, dezembro de 2026. Pesquisa sem dinheiro real; não é recomendação de investimento.*
 
 ## Resumo
@@ -165,3 +175,52 @@ Scripts e resultados no laboratório quantitativo pessoal:
 - `auditoria_saltos_yfinance_2026-12-21.md` e `correcao_raiz55_2026-12-21.md`: auditoria da base de preços e correção da emenda RAIZ55.
 
 Pesquisa sem dinheiro real. Nenhum resultado deste artigo é recomendação de investimento.
+
+---
+
+## Adendo de 28/12/2026: números corrigidos e perna abr-dez/2026
+
+Critério, recorte e benchmarks declarados antes dos números:
+critério de maior excesso (maior CAGR geométrico contra benchmark
+fixo ordena igual); recorte do teste nulo de cortes de abril de
+2020 a 2025, top 10 anual do GB base sobre o painel corrigido na
+auditoria preço × ações de 21/12/2026, vaga de 10% por papel,
+caixa a 10%/ano, custo de 10 bps, sete técnicas candidatas, dose
+anual normalizada para a exposição da logística corrigida
+(41,94%), 1.000 repetições, seed 42. Benchmarks: BOVA11 e buy &
+hold equiponderado do próprio top 10 corrigido, recorte completo
+e sem 2020. Fonte: `teste_nulo_selecao_corrigido_2026-12-24.md` e
+`teste_nulo_selecao_corrigido_resultado.csv`
+(`teste_nulo_selecao_corrigido.py`).
+
+| Métrica | Real (logística) | Nulo com seleção: mediana | p ajustado | p no artigo original |
+|---|---:|---:|---:|---:|
+| CAGR completo | 19,75% | 28,35% | 1,000 | 0,852 |
+| CAGR sem 2020 | 12,44% | 17,01% | 0,926 | — |
+| Sharpe sobre caixa | 0,644 | 1,148 | 1,000 | 0,874 |
+| Drawdown | -17,94% | -13,12% | 0,848 | 0,495 |
+
+Excesso da logística real: completo, +3,01 p.p. contra o BOVA11
+(16,73%) e -3,82 p.p. contra o buy & hold do top 10 corrigido
+(23,57%); sem 2020, +1,63 p.p. contra o BOVA11 (10,82%) e
++5,19 p.p. contra o buy & hold (7,25%). Nenhuma das 1.000
+repetições nulas ficou abaixo do CAGR real: a correção do painel
+derrubou o resultado real mais que a mediana nula, que ficou
+praticamente igual. A conclusão do artigo permanece e fica mais
+forte: o timing do filtro continua não estabelecido.
+
+Perna nova, fora do teste nulo: a carteira do corte abr/2026 do
+GB log(EV), sem filtro técnico, equiponderada, custo inicial de
+25 bps e proventos reinvestidos, rendeu -20,19% de 15/04/2026 a
+23/12/2026, contra -15,26% do BOVA11 na mesma régua da análise
+(excesso de -4,93 p.p.) e -18,98% do universo 2026 equiponderado
+(`analise_atualizada_2026_carteira2026.csv`, escores em
+`escores_2026_selecoes.csv`). É realização parcial de 0,69 ano da
+camada de seleção, sem filtro e sem nova rodada do teste nulo;
+não é evidência nova sobre timing nem seleção de método. O teste
+nulo não foi refeito com a perna de 2026 porque ela ainda não
+completou um ano de corte e entraria como janela parcial fora do
+desenho declarado.
+
+Pesquisa sem dinheiro real. Nenhum resultado deste adendo é
+recomendação de investimento.

@@ -221,7 +221,7 @@ nem por busca randômica. São valores fixados a priori, por decisão
 anti-overfitting: logística direta com `C=0,1` (principal) e `C=1,0` como
 comparação, limiares de entrada/saída 0,55/0,45; meta-labeling só com
 `C=0,1`; random forest e gradient boosting rasos (profundidade 3 e 2).
-Ficou confirmado em 2026-12-12: manter os parâmetros fixos por enquanto,
+Rafael confirmou em 2026-12-12: manter os parâmetros fixos por enquanto,
 sem grade aninhada. Se um dia a amostra crescer ou o sinal ficar mais
 forte, o desenho a revisitar é grade aninhada dentro de cada janela de
 treino do walk-forward (validação temporal interna com purga, grade

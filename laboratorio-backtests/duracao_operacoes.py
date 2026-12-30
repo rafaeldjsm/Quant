@@ -7,7 +7,7 @@ import ml_classifier
 from ml_classifier import hysteresis_signal, walk_forward_ml
 ml_classifier.make_models = lambda: {'logistica_C0.1': make_pipeline(
     StandardScaler(), LogisticRegression(C=0.1, max_iter=1000))}
-prev = pd.read_csv('../notebooks-fundamentalistas/valor_intrinseco_previsoes.csv')
+prev = pd.read_csv('/home/hatch/workspace/your_files/notebooks-check/valor_intrinseco_previsoes.csv')
 esc = {a: g.nlargest(10, 'desconto_ev_gradient_boosting').stock.tolist()
        for a, g in prev.groupby('ano') if a in ([int(x) for x in __import__('sys').argv[1:]] or list(range(2020,2026)))}
 linhas, todas = [], []
