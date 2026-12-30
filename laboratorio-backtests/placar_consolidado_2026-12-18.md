@@ -1077,3 +1077,19 @@ HAPV3 RIAA3, top10 + DASA3 RAIL3 RADL3 NATU3 VULC3, os 10
 elegíveis CAFI nos critérios conferíveis. Detalhe em
 `descasamento_top5_top10_aprendizados.md`. Nada adotado,
 paper intacto até decisão dele.
+
+## Descasamento top8 para CAFI (30/12/2026)
+
+Pedido de Rafael: top8 (limite CAFI) contra top5/top10.
+Excesso vs BOVA11 completo/sem 1ª perna: top8 abril
++18,45/+5,38, longa +11,13/+12,73 (pré-2020 +1,42, atrás
+do top10 +5,51), TTM trimestral +16,21/+14,54, janeiro
++12,53/+12,75 (empata top10, sem colapso do top5), média
+12 meses +5,90/+1,38, positivo 10/12 e 9/12, contra
+universo +10,55/+9,14. Drawdown janeiro -15,0% vs -8,7%
+top10. Corte jan/2027 top8: AXIA3 YDUQ3 MOTV3 HAPV3 RIAA3
+DASA3 RAIL3 RADL3, os 8 elegíveis CAFI nos critérios
+conferíveis (MOTV3 dívida/PL 2,09; HAPV3/DASA3 margem
+negativa, um critério cada). Rascunho de voto em
+`cafi_voto_janeiro2027_descasamento_top8.md`, nada postado.
+Detalhe em `descasamento_top8_aprendizados.md`.
