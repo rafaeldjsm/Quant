@@ -1059,3 +1059,21 @@ vs -7,00 completo), descasamento sem vale em outubro
 5-6 carteiras, benchmark próprio por janela. Detalhe em
 `ttm_12meses_aprendizados.md`. Nada adotado, paper e
 pré-registros intactos.
+
+## Descasamento top5 contra top10 (30/12/2026)
+
+Pedido de Rafael, pensando em paper novo em jan/2027.
+Excesso vs BOVA11 completo/sem 1ª perna: anual abril
+2020-2026 top5 +17,09/+10,78 vs top10 +14,21/+3,56; longa
+2016-2026 +9,68/+10,92 vs +10,54/+10,14, pré-2020 top5
+-0,08 vs top10 +5,51; TTM trimestral +22,80/+20,77 vs
++13,75/+12,84; TTM janeiro +1,94/-0,45 vs +12,04/+14,15;
+média 12 meses +3,43/-0,96 (4/12 positivos sem 1ª perna) vs
++5,70/+1,23 (8/12). Drawdown médio 12 meses sem 1ª perna
+-14,1% vs -5,6%. Leitura: top10 é a concentração robusta;
+top5 ganha em abril/trimestral e perde em janeiro e
+pré-2020. Corte jan/2027 descasamento top5 AXIA3 YDUQ3 MOTV3
+HAPV3 RIAA3, top10 + DASA3 RAIL3 RADL3 NATU3 VULC3, os 10
+elegíveis CAFI nos critérios conferíveis. Detalhe em
+`descasamento_top5_top10_aprendizados.md`. Nada adotado,
+paper intacto até decisão dele.
