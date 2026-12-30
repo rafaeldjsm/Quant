@@ -1014,3 +1014,27 @@ Sobrevivência infla o passado (universo atual, n válido 23
 em 2016); sensibilidades sem clip/5 pontos em
 `descasamento_longo_aprendizados.md`. Nada adotado, paper e
 pré-registros intactos, nada ao GitHub.
+
+## TTM anual julho/outubro: teste de calendário (30/12/2026)
+
+Pedido de Rafael: entradas em julho e outubro completando
+janeiro e abril, TTM anual variante B (treino trimestral).
+Abril recalculado TTM B para mesma régua (não é o anual DFP).
+Janelas 6 carteiras: jan/2020-26, abr/2020-26, jul/2019-25,
+out/2019-25; sem 2020 = sem 1ª perna. Benchmark próprio por
+janela; comparar excesso vs BOVA11 (p.p./ano, completo/sem1ª):
+
+| Método | Jan | Abr TTM | Jul | Out |
+|---|---:|---:|---:|---:|
+| Descasamento | +12,04/+14,15 | +14,21/+3,56 | +4,00/+2,96 | +5,05/+3,88 |
+| Consenso | +8,63/+11,97 | +1,81/-2,80 | +1,60/-2,23 | -3,36/-6,30 |
+| Agressiva | +5,64/+9,86 | +1,78/-6,36 | -3,14/-6,28 | -8,22/-14,85 |
+| GB EV/VM | +2,85/+3,61, +3,75/+5,99 | -0,44/-3,06, +2,06/-5,68 | +2,64/-0,19, +0,74/-2,27 | -3,30/-6,40, -7,36/-10,66 |
+| Tilt accruals | +1,49/+4,00 | +5,33/-0,51 | +2,51/+2,44 | -3,50/-4,56 |
+
+Leitura: só o descasamento é positivo nas quatro janelas nos
+dois recortes; consenso/agressiva brilham em janeiro e não
+repetem (janela, não método); outubro pior janela. 5-6
+carteiras/janela, janelas sobrepostas. Detalhe em
+`ttm_julho_outubro_aprendizados.md`. Nada adotado, paper e
+pré-registros intactos.
