@@ -1227,3 +1227,15 @@ saida tempo 5d -0,32%, limite -2% -0,45%, confirmacao -0,49%, combo
 p selecao=0,69: nenhuma melhora robusta, geometria redistribui o
 zero, falta sinal. Detalhe `setup_cbl_melhorias_aprendizados.md`.
 Nada adotado.
+
+## CCI+estocastico+volume, tecnicas classicas (31/12/2026)
+Desenhos declarados, universo liquido, saida stop 1,5xATR/10 pregoes,
+25 bps/ponta, retorno medio liquido/trade: rompimento (max20, CCI
+cruza +100, estocastico 50-85, volume>1,5x) n=630 +0,61%, sem2020
++0,69%, metades +0,44/+0,76, p placebo individual 0,023; divergencia
+n=11 -0,08%; pullback n=205 -0,77%; reversao em tendencia n=381
+-0,89%. p selecao entre os 4 = 0,447: rompimento e o menos ruim e
+unico positivo nas duas metades, mas nao e efeito demonstrado.
+Indicadores servem como confirmacao de forca, nao detector de fundo.
+Detalhe `indicadores_cci_estocastico_volume_aprendizados.md`.
+Nada adotado.
