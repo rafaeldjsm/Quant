@@ -1166,3 +1166,19 @@ vs clássico +12,07/+14,86; média 12 meses -0,49/-4,70 vs
 log comprime prêmio de crescimento e perde do clássico fora
 da longa. Não desloca descasamento/consenso. Detalhe em
 `peg_rafael_aprendizados.md`. Nada adotado.
+
+## 31/12/2026 — SSRN 151 Trading Strategies
+Baixa vol defensiva (média 12m +2,12/+2,83, beta ~0,55); momentum residual e reversão 1m reprovados; combo descasamento+baixa vol trimestral +12,22/+13,35 com drawdown -6,0% vs -24,7% do descasamento. Nada adotado. Detalhe analise_ssrn3453295_aprendizados.md.
+
+## Modelo alvo retorno ano seguinte (31/12/2026)
+Eleição 12 votantes sobre retorno log 12m: nenhuma >60%; liquidez
+corrente 6/12, log patrimônio 5/12, margem EBIT e patrimônio/ativo
+circ. 4/12, DY 3/12; Boruta/knockoffs/lasso zero votos. Walk-forward
+sem vazamento de rótulo, top10 25bps. Excesso BOVA11 completo/sem
+1ª perna: GB todas abril -12,01/-13,54, trimestral -15,97/-16,68,
+janeiro -6,74/-5,65, média 12m -6,20/-8,80 (Spearman -0,075);
+logística melhor das novas +6,92/-2,30 abril, +8,00/+8,55 janeiro,
+-2,71/-2,91 trimestral, +0,54/-3,36 média 12m (Spearman +0,151);
+eleitas piores que todas mesmo com viés de seleção. Não desloca
+descasamento/consenso. Detalhe modelo_retorno_ano_seguinte_aprendizados.md.
+Nada adotado.
