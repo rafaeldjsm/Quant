@@ -1199,3 +1199,20 @@ não ajudam. Descasamento lidera todas as réguas/recortes;
 momentum+GB nesta ponte TTM +0,75/-2,74 abril. Logística fund+tec
 registrada como hipótese, sem adoção. Detalhe
 `modelo_fundamental_tecnico_anual_aprendizados.md`. Nada adotado.
+
+## Outliers no modelo fund+tec (31/12/2026)
+Desenhos declarados 1/99 e 5/95 sem otimizar: alvo winsorizado,
+remover treino fora dos percentis, features winsorizadas, seleção
+ranks 3-12 (pula top2). Rodada anterior já winsorizava alvo+features
+1/99; réplica reproduziu ao centésimo. Sem tratamento: GB abril
+-14,79/-15,10, OLS +6,22/-5,79, logística +4,61/-9,15 (Spearman
++0,213, maior dos modelos). Alvo winsor melhora GB mas segue
+desastre; remover treino 1/99 piora GB (-19,41), remover 5/95 salta
+(+2,98 abril, +4,37/+2,96 longa) — não monotônico, ruído. Pula top2
+é o tratamento mais consistente e só p/ GB (abril -4,59, longa
+-3,81, janeiro -10,86, 12m -6,43): maldição do vencedor no topo do
+ranking. Features w1/99 ajudam OLS/logística (OLS abril
++10,47/-2,00, longa +9,10/+10,44, mas janeiro -4,29 e 12m
+-5,46/-11,50, frágil de calendário); w5/95 destrói. Nenhuma das 30
+células desloca descasamento. Detalhe `modelo_outliers_aprendizados.md`.
+Nada adotado.
