@@ -1182,3 +1182,20 @@ logística melhor das novas +6,92/-2,30 abril, +8,00/+8,55 janeiro,
 eleitas piores que todas mesmo com viés de seleção. Não desloca
 descasamento/consenso. Detalhe modelo_retorno_ano_seguinte_aprendizados.md.
 Nada adotado.
+
+## Modelo fundamentalista + técnico anual (31/12/2026)
+21 fundamentalistas + 10 técnicas point-in-time (momentum 12-1/6-1,
+ret 1m, vol 12m/3m, dist. máxima 52s, RSI14, preço/MM50, MM50/MM200,
+volume relativo; cobertura 97,6-100%), alvos retorno log 12m e
+classificação bate BOVA11, GB/OLS/logística hiperparâmetros fixos,
+eleição 12 votantes conjunto e por família (nenhuma >60%; melhor
+técnica dist. máxima 4/12, na família preço/MM50 7/12), walk-forward
+treino <=t-12m. Excesso BOVA11 completo/sem 1ª perna: logística
+fund+tec abril +8,66/-5,45, longa +7,12/+8,66, janeiro
++8,86/+10,66, média 12m +0,96/-4,74, Spearman abril +0,203 (vs
++0,151 só fund, descasamento +0,236); GB fund+tec desastroso
+-16,13/-18,81 abril, pior que GB só fund; só técnica fraca; eleitas
+não ajudam. Descasamento lidera todas as réguas/recortes;
+momentum+GB nesta ponte TTM +0,75/-2,74 abril. Logística fund+tec
+registrada como hipótese, sem adoção. Detalhe
+`modelo_fundamental_tecnico_anual_aprendizados.md`. Nada adotado.
