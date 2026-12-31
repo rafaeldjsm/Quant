@@ -1216,3 +1216,14 @@ ranking. Features w1/99 ajudam OLS/logística (OLS abril
 -5,46/-11,50, frágil de calendário); w5/95 destrói. Nenhuma das 30
 células desloca descasamento. Detalhe `modelo_outliers_aprendizados.md`.
 Nada adotado.
+
+## Setup CBL melhorias (31/12/2026)
+Variantes de uma mudança, sem grade, família de 10, placebo cobrando
+seleção: stop 1xATR -0,20%/trade (bruto +0,30%, sem 2020 +0,04%),
+saida tempo 5d -0,32%, limite -2% -0,45%, confirmacao -0,49%, combo
+-0,46%, base -0,51%, alvo metade -0,56%, so liquido -0,59%, tendencia
+>MM200 -0,63%. Diagnostico: stop -0,72% = 0,18x ATR mediano (4,04%),
+88,5% stop, 77,7% no 1o pregao; bruto ~zero, custo faz o resto.
+p selecao=0,69: nenhuma melhora robusta, geometria redistribui o
+zero, falta sinal. Detalhe `setup_cbl_melhorias_aprendizados.md`.
+Nada adotado.
