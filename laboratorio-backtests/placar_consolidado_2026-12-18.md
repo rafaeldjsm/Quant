@@ -1255,3 +1255,13 @@ igual 32,61%/vol23,7/DD-25,9; Kelly frac 32,49/22,3/-22,8; HRP
 27,76/20,7/-22,1. Placebo aleatorio abril p=0,060 p/ melhor novo
 antes de cobrar busca. Nenhum desloca descasamento. Detalhe
 `localquant_testes_aprendizados.md`. Nada adotado.
+
+## Fronteira eficiente top10 descasamento (31/12/2026)
+Janela comum 03/07/2025-30/12/2026 (371 retornos, NATU3 sem serie
+2020-2025), mu geometrico historico, covariancia Ledoit-Wolf,
+long-only. Equiponderada -9,5%/vol37,6/Sharpe-0,52; minima variancia
+-6,5/29,9; HRP -7,0/32,0; maximo Sharpe +55,6/72,9 com 83% DASA3
+(maldicao do vencedor, N efetivo 1,4); teto25% +26,7/39,9; BOVA11
++13,3/23,3. Fronteira dominada por erro de estimacao de mu; uso
+defensavel e diagnostico de risco/teto, ponderacao so por risco se
+um dia. Detalhe `fronteira_eficiente_top10.md`. Nada adotado.
