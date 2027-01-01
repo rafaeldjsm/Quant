@@ -1,4 +1,5 @@
-"""Clusters de insiders (CVM VLMO) cruzados com o GB top 10 vigente.
+"""Clusters de insiders (CVM VLMO) cruzados com o top 10 vigente
+(descasamento preço-lucro desde 01/01/2027).
 
 Rotina semanal de pesquisa, sem dinheiro real. O cluster entra apenas como
 critério de desempate no laboratório, nunca como sinal isolado de compra.
@@ -51,17 +52,21 @@ from pathlib import Path
 
 import pandas as pd
 
-# Consenso 2/3 vigente no paper (decisão de Rafael em 28/12/2026).
-# CNPJ conferido em notebooks-check/corte_2026_corrigido.csv.
-# Atualizar manualmente a cada novo corte (próximo: abril/2027).
+# Descasamento preco-lucro top10 vigente no paper (decisão de
+# Rafael em 30/12/2026, montagem em 01/01/2027). CNPJ conferido
+# nas bases locais (ttm_painel.csv e corte_2026_corrigido.csv).
+# Atualizar manualmente a cada novo corte (próximo: janeiro/2028).
 TOP10: dict[str, str] = {
-    "ALLD3": "20.247.322/0001-47",  # Allied Tecnologia
-    "RIAA3": "08.402.943/0001-52",  # Guararapes Confecções
-    "CASH3": "14.110.585/0001-07",  # Méliuz
+    "AXIA3": "00.001.180/0001-26",  # Axia Energia
+    "YDUQ3": "08.807.432/0001-10",  # Yduqs Participações
+    "MOTV3": "02.846.056/0001-97",  # Motiva Infraestrutura de Mobilidade
     "HAPV3": "05.197.443/0001-38",  # Hapvida
-    "CSED3": "62.984.091/0001-02",  # Cruzeiro do Sul Educacional
-    "TASA4": "92.781.335/0001-02",  # Taurus Armas
-    "MGLU3": "47.960.950/0001-21",  # Magazine Luiza
+    "RIAA3": "08.402.943/0001-52",  # Guararapes Confecções
+    "DASA3": "61.486.650/0001-83",  # Diagnósticos da América
+    "RAIL3": "02.387.241/0001-60",  # Rumo
+    "RADL3": "61.585.865/0001-51",  # Raia Drogasil
+    "NATU3": "71.673.990/0001-77",  # Natura Cosméticos
+    "VULC3": "50.926.955/0001-42",  # Vulcabras
 }
 
 URL_BASE = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS"

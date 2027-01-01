@@ -1,7 +1,27 @@
 """Paper trading fictício, combinado com Rafael em 18/12/2026.
 
-DESENHO VIGENTE desde 28/12/2026 (decisão de Rafael, adoção
-antecipada do consenso pré-registrado): consenso 2 de 3 do corte
+DESENHO VIGENTE desde 01/01/2027 (decisão de Rafael em
+30/12/2026, PROTOCOLO_PAPER_DESCASAMENTO_2027.md): descasamento
+preço-lucro, corte anual de janeiro, principal top 10
+equiponderado (AXIA3, YDUQ3, MOTV3, HAPV3, RIAA3, DASA3, RAIL3,
+RADL3, NATU3, VULC3) e agressiva top 5 equiponderado (os cinco
+primeiros), capital fictício de R$ 100 mil por carteira, custo
+de 10 bps por ponta, caixa a 10%/ano, proventos líquidos na
+data-ex, rebalanceamento anual no corte de janeiro, sem timing
+nem troca discricionária. Montagem inicial em 01/01/2027
+(feriado) pelos fechamentos de 30/12/2026, declarada em
+transicao_paper_descasamento_2027-01-01.md; estado/histórico da
+principal em paper_trading_estado.json/paper_trading_historico.csv
+e da agressiva em paper_agressiva_estado.json/
+paper_agressiva_historico.csv. O paper consenso 2/3 anterior foi
+encerrado e arquivado (paper_consenso_*_arquivado_2026-12-30.*,
+fechamento_paper_2026.md) e o pré-registro do consenso ficou
+interrompido por decisão do dono. Os parágrafos abaixo registram
+os desenhos anteriores como histórico — não são a regra atual.
+
+Desenho de 28/12/2026 a 30/12/2026 (decisão de Rafael, adoção
+antecipada do consenso pré-registrado): consenso 2 de 3 (decisão de Rafael, adoção
+antecipada do consenso pré-registrado): do corte
 de abril/2026 — papéis no top 10 de ao menos 2 das três
 estratégias (descasamento preço-lucro por taxa suavizada, GB
 evoluído log(EV), GB log(valor de mercado) sem corte),
@@ -138,9 +158,12 @@ from ml_classifier import HORIZON, HURDLE, build_features, hysteresis_signal
 PASTA = Path(__file__).parent
 ESTADO = PASTA / "paper_trading_estado.json"
 HISTORICO = PASTA / "paper_trading_historico.csv"
-TOP10 = ["ALLD3", "RIAA3", "CASH3", "HAPV3",
-         "MGLU3", "CSED3", "TASA4"]  # consenso 2/3 corte abr/2026, n=7 equiponderado, sem filtro tecnico, decisao Rafael 28/12/2026
-INICIO = pd.Timestamp("2026-12-21")
+TOP10 = ["AXIA3", "YDUQ3", "MOTV3", "HAPV3", "RIAA3",
+         "DASA3", "RAIL3", "RADL3", "NATU3", "VULC3"]  # descasamento top10 corte jan/2027, decisao Rafael 30/12/2026
+AGRESSIVA = TOP10[:5]  # descasamento top5, missao declarada de recuperar a perda antiga
+ESTADO_AGRESSIVA = PASTA / "paper_agressiva_estado.json"
+HISTORICO_AGRESSIVA = PASTA / "paper_agressiva_historico.csv"
+INICIO = pd.Timestamp("2027-01-01")
 CAPITAL_INICIAL = 100_000.0
 CUSTO = 0.001  # 10 bps por operação
 CAIXA_DIA = 1.10 ** (1 / 252) - 1
@@ -151,9 +174,11 @@ IR_JCP = 0.175  # retenção na fonte do JCP desde 2026 (pessoa física)
 # sinaliza eventos com data-ex entre 7 dias antes e 14 dias depois
 # da rodada. Conferido em 20/12/2026 nas fontes de mercado/CVM.
 PROVENTOS_ANUNCIADOS: dict[str, list[tuple[str, str, str, float]]] = {
-    # JSLG3 saiu da seleção no ajuste de 21/12/2026; evento dela
-    # (JCP R$ 0,3633, ex 28/12/2026) não se aplica mais ao paper.
-    "ALLD3": [("2027-01-08", "2027-01-11", "JCP", 0.4689)],
+    # Conferido em 01/01/2027 no calendário do yfinance dos 10
+    # papéis do descasamento: nenhuma data-ex futura anunciada
+    # (últimas datas-ex todas em 2026 ou antes). Fonte fraca:
+    # atualizar a cada anúncio novo (CVM/mercado) antes da data-com.
+    # ALLD3 (JCP ex 11/01/2027) saiu com o encerramento do consenso.
 }
 
 
@@ -276,13 +301,21 @@ def _estado_inicial() -> dict:
             "posicoes": {}, "ultima_data": None, "bova11_inicio": None}
 
 
-def atualizar() -> dict:
-    """Recalcula sinais, executa operações fictícias e salva estado."""
-    estado = (json.loads(ESTADO.read_text()) if ESTADO.exists()
+def _atualizar_carteira(estado_path, historico_path,
+                        selecao: list[str], rotulo: str) -> dict:
+    """Marca uma carteira (principal ou agressiva) e salva estado.
+
+    Sem timing: posição da seleção sempre ligada. Troca de seleção
+    só no corte anual de janeiro, por script de transição datado
+    (vendas de quem saiu e compras de quem entrou a vaga 1/n);
+    nas rodadas diárias posição aberta não é completada nem
+    rebalanceada.
+    """
+    estado = (json.loads(estado_path.read_text()) if estado_path.exists()
               else _estado_inicial())
     # Inclui posições fora da seleção vigente, para precificar a
     # venda de quem saiu numa troca de seleção.
-    tickers = TOP10 + [t for t in estado["posicoes"] if t not in TOP10]
+    tickers = selecao + [t for t in estado["posicoes"] if t not in selecao]
     bruto = yf.download([f"{t}.SA" for t in tickers] + ["BOVA11.SA"],
                         start="2015-01-01", auto_adjust=True,
                         progress=False, threads=True)
@@ -316,7 +349,7 @@ def atualizar() -> dict:
     # 1) Sinais de todos os papéis, sem operar ainda.
     sinais: dict[str, tuple[int, float, float]] = {}
     probabilidades = {}
-    for ticker in TOP10:
+    for ticker in selecao:
         close = fechamento[ticker].dropna()
         # Sinal usa série corrigida na RAIZ55; execução/marcação
         # usam o preço original (close.iloc[-1] abaixo).
@@ -329,15 +362,15 @@ def atualizar() -> dict:
 
     # 2) Vendas antes das compras (correção de 20/12/2026): o caixa
     # liberado pelas saídas da rodada financia as entradas da mesma
-    # rodada, sem depender da ordem dos tickers na lista TOP10.
+    # rodada, sem depender da ordem dos tickers na lista selecao.
     for ticker in list(estado["posicoes"]):
-        if ticker not in TOP10:  # saiu da selecao: vende
+        if ticker not in selecao:  # saiu da selecao: vende
             preco = float(fechamento[ticker].dropna().iloc[-1]) if ticker in fechamento else 0
             if preco:
                 valor = estado["posicoes"].pop(ticker) * preco
                 estado["caixa"] += valor * (1 - CUSTO)
                 operacoes.append(f"VENDA {ticker} R$ {valor:,.0f} a {preco:.2f} (saiu da selecao)")
-    for ticker in TOP10:
+    for ticker in selecao:
         sinal, prob, preco = sinais[ticker]
         if ticker in estado["posicoes"] and not sinal:
             valor = estado["posicoes"].pop(ticker) * preco
@@ -347,22 +380,23 @@ def atualizar() -> dict:
                 f"(prob {prob:.2f})")
 
     # 3) Compras: vaga equiponderada de 1/n do patrimônio do início
-    # da rodada (n = papéis da seleção vigente; consenso n=7 desde
-    # 28/12/2026), sem deixar o caixa negativo depois do custo de
+    # da rodada (n = papéis da seleção vigente; descasamento
+    # n=10 principal e n=5 agressiva desde 01/01/2027), sem deixar
+    # o caixa negativo depois do custo de
     # 10 bps. Posição já aberta não é completada nas rodadas
     # diárias; o completar a vaga dos mantidos foi só a transição
     # de adoção do consenso, registrada à parte.
-    for ticker in TOP10:
+    for ticker in selecao:
         sinal, prob, preco = sinais[ticker]
         if ticker not in estado["posicoes"] and sinal:
-            valor = min(patrimonio / len(TOP10),
+            valor = min(patrimonio / len(selecao),
                         estado["caixa"] / (1 + CUSTO))
             if valor > 100:
                 estado["posicoes"][ticker] = valor / preco
                 estado["caixa"] -= valor * (1 + CUSTO)
                 operacoes.append(
                     f"COMPRA {ticker} R$ {valor:,.0f} a {preco:.2f} "
-                    f"(consenso 2/3)")
+                    f"(descasamento {rotulo})")
 
     # 4) Proventos: direito pela posição ao fim da data-com, crédito
     # líquido no caixa na data-ex (decisão de Rafael, 20/12/2026).
@@ -373,18 +407,29 @@ def atualizar() -> dict:
     if estado["bova11_inicio"] is None:
         estado["bova11_inicio"] = bova
     estado["ultima_data"] = str(hoje.date())
-    ESTADO.write_text(json.dumps(estado, indent=2))
+    estado_path.write_text(json.dumps(estado, indent=2))
     alertas = alertas_proventos(hoje)
     linha = {"data": str(hoje.date()), "patrimonio": patrimonio,
              "caixa": estado["caixa"], "posicoes": len(estado["posicoes"]),
              "bova11": bova, "operacoes": "; ".join(operacoes),
              "alertas_proventos": "; ".join(alertas)}
     pd.DataFrame([linha]).to_csv(
-        HISTORICO, mode="a", header=not HISTORICO.exists(), index=False)
+        historico_path, mode="a", header=not historico_path.exists(), index=False)
     return {**linha, "status": "atualizado",
             "probabilidades": probabilidades,
             "retorno_%": 100 * (patrimonio / CAPITAL_INICIAL - 1),
             "bova11_%": 100 * (bova / estado["bova11_inicio"] - 1)}
+
+
+def atualizar() -> dict:
+    """Atualiza principal top10 e agressiva top5 do descasamento."""
+    return {
+        "principal": _atualizar_carteira(
+            ESTADO, HISTORICO, TOP10, "principal top10"),
+        "agressiva": _atualizar_carteira(
+            ESTADO_AGRESSIVA, HISTORICO_AGRESSIVA, AGRESSIVA,
+            "agressiva top5"),
+    }
 
 
 if __name__ == "__main__":

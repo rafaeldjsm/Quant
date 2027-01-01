@@ -1,16 +1,21 @@
 {
-  "inicio": "2026-12-21",
+  "inicio": "2027-01-01",
   "caixa": 0.0,
   "posicoes": {
-    "ALLD3": 1829.672294071265,
-    "RIAA3": 2671.4605119647267,
-    "CASH3": 3881.735731660953,
-    "HAPV3": 2723.2332015340426,
-    "MGLU3": 1568.290496044388,
-    "CSED3": 4337.000883648885,
-    "TASA4": 3186.368115778784
+    "AXIA3": 202.22691662826324,
+    "YDUQ3": 1004.0211237700324,
+    "MOTV3": 627.5131873200083,
+    "HAPV3": 1943.5817606043097,
+    "RIAA3": 1906.4905393837873,
+    "DASA3": 3517.6092577214135,
+    "RAIL3": 621.6558917065533,
+    "RADL3": 625.9404740684371,
+    "NATU3": 2594.807853888351,
+    "VULC3": 1171.1618174377415
   },
-  "ultima_data": "2026-12-29",
-  "bova11_inicio": 165.0,
-  "proventos_a_receber": []
+  "ultima_data": "2026-12-30",
+  "bova11_inicio": 165.75,
+  "proventos_a_receber": [],
+  "desenho": "descasamento preco-lucro top10 equiponderado, corte jan/2027",
+  "montagem": "quantidades pelos fechamentos de 2026-12-30 (01/01/2027 feriado, exceção do protocolo)"
 }
