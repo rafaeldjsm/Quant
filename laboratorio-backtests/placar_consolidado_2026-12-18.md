@@ -1239,3 +1239,19 @@ unico positivo nas duas metades, mas nao e efeito demonstrado.
 Indicadores servem como confirmacao de forca, nao detector de fundo.
 Detalhe `indicadores_cci_estocastico_volume_aprendizados.md`.
 Nada adotado.
+
+## Modelos localquant.dev (31/12/2026)
+Declarados, top10, 25 bps, excesso completo/sem primeira perna:
+BAB menor beta abril -0,14/+1,52, longa +3,17/+2,26, janeiro
++8,95/+12,98, media 12m +3,13/+2,75, beta ~0,6: achado defensivo
+consistente entre calendarios, candidata ingrediente, sem adocao.
+Quality+value +4,34/+0,88, +4,27/+4,34, +2,88/+1,13, 12m
+-0,61/-2,76. TSMOM long-only e momentum 12-1 negativos em abril/
+janeiro/12m. Reversao 1m desastrosa. PEAD SUE sazonal: quintil
+sup. excesso 60 pregoes +0,77%, inf. -3,38%, mediana sup. negativa.
+Pairs distancia mensal CAGR -2,34%. Dimensionamento descasamento:
+igual 32,61%/vol23,7/DD-25,9; Kelly frac 32,49/22,3/-22,8; HRP
+29,37/20,2/-19,9; shrinkage 25,44/19,7/-18,6; vol target
+27,76/20,7/-22,1. Placebo aleatorio abril p=0,060 p/ melhor novo
+antes de cobrar busca. Nenhum desloca descasamento. Detalhe
+`localquant_testes_aprendizados.md`. Nada adotado.
