@@ -1,0 +1,14 @@
+Pacote quant enxuto de 2027-01-02 (pacote_quant_enxuto_2027-01-02.zip)
+687 arquivos, 20.805.906 bytes
+SHA-256: 78fac62a244ebaad576074cf8be9d658b812c8b74552da5668e644f052eef17c
+
+Rodada: organização dos repositórios quant. Auditoria backtest-lab
+x Quant (público) e Quant2 (privado), varredura de segredos limpa,
+subida dos textos/código/dados próprios faltantes ao Quant em
+laboratorio-backtests/ (112 caminhos, arquivos grandes em partes
+.parteNN) e do material de terceiros sem licença clara ao Quant2
+(15 caminhos). Leitura de volta conferida por hash de blob, zero
+divergência. Detalhe em organizacao_repositorios_2027-01-02.md.
+
+Pacote enxuto só quant, sem caches nem duplicação; o zip não sobe
+ao repositório, este manifesto sim.
